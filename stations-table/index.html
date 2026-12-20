@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>טבלת תחנות – שלהבות חב"ד</title>
+
+<style>
+@font-face{font-family:'Tamlil';src:url(../fonts/FbTamlil-Regular.otf) format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'Tamlil';src:url(../fonts/FbTamlil-Medium.otf) format('opentype');font-weight:500;font-display:swap}
+@font-face{font-family:'Tamlil';src:url(../fonts/FbTamlil-Bold.otf) format('opentype');font-weight:700;font-display:swap}
+@font-face{font-family:'TamlilCond';src:url(../fonts/FbTamlilCondensed-Black.otf) format('opentype');font-weight:900;font-display:swap}
+
+:root{
+  --indigo:#513996; --magenta:#AA479A; --pink:#EE2F62; --cyan:#1EBCD7;
+  --yellow:#FDB916; --lime:#BDCC32; --orange:#F36F29; --ink:#1B1533; --muted:#6B6486;
+  --g-brand:linear-gradient(120deg,#00C6FF 0%,#6A3BFF 50%,#F107A3 100%);
+  --shadow:0 14px 34px -18px rgba(40,50,110,.40),0 0 0 1px rgba(40,50,110,.06);
+  --gut:clamp(12px,2vw,28px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{
+  font-family:'Tamlil','Segoe UI',Arial,sans-serif;font-weight:500;color:var(--ink);background:#fff;
+  padding:clamp(8px,1.4vh,18px) var(--gut) 20px;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.page{margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(8px,1.4vh,16px)}
+button,input,select,textarea{font-family:'Tamlil',sans-serif}
+
+/* ---------- toolbar ---------- */
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.tools .logo{height:clamp(32px,4.6vh,50px);width:auto}
+.tools .btns{display:flex;flex-wrap:wrap;gap:8px}
+.tb{border:0;background:#fff;color:#2B1F66;border-radius:999px;padding:7px 16px;font:700 15px 'Tamlil',sans-serif;cursor:pointer;
+  box-shadow:0 6px 16px -6px rgba(8,58,110,.35);transition:.18s}
+.tb:hover{transform:translateY(-2px);box-shadow:0 12px 22px -8px rgba(8,58,110,.45)}
+.tb.main{background:var(--g-brand);color:#fff;box-shadow:0 10px 24px -8px rgba(106,59,255,.6)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;
+  padding:10px 18px;border-radius:12px;font-size:16px;transition:.3s;z-index:50;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- top: traffic light (right) · title + next button (middle) · timer (left) ---------- */
+.top{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(10px,2vw,26px);align-items:center}
+.top .noise{justify-self:start}
+.top .timer{justify-self:end}
+.box{background:#fff;border-radius:26px;box-shadow:var(--shadow)}
+.mid{display:flex;flex-direction:column;align-items:center;gap:clamp(4px,.8vh,10px);text-align:center}
+.mid h1{font:900 clamp(30px,5.4vh,58px)/1 'TamlilCond','Tamlil',sans-serif;color:var(--ink)}
+.now{font:700 clamp(15px,2.2vh,22px) 'Tamlil',sans-serif;color:var(--muted)}
+.now b{color:var(--pink);font-weight:700}
+.next{border:0;cursor:pointer;border-radius:999px;padding:10px 32px;font:900 clamp(20px,3vh,32px)/1 'TamlilCond','Tamlil',sans-serif;
+  color:#fff;background:var(--g-brand);box-shadow:0 14px 30px -10px rgba(106,59,255,.65);display:flex;align-items:center;gap:12px;transition:.2s}
+.next:hover{transform:translateY(-2px) scale(1.02)}
+.next .arr{display:inline-block;transition:transform .5s}
+.next.spin .arr{transform:translateX(-14px)}
+
+.noise{padding:10px 14px}
+.tlight{--d:clamp(46px,8vh,92px);display:flex;align-items:center;gap:clamp(6px,1vh,12px);padding:clamp(6px,1vh,12px);
+  border-radius:999px;background:linear-gradient(180deg,#2E2747,#1B1533)}
+.lamp{width:var(--d);aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;padding:0;
+  background:color-mix(in srgb,var(--lc) 22%,#14101F);box-shadow:inset 0 3px 8px rgba(0,0,0,.6);transition:background .25s,box-shadow .25s,transform .2s}
+.lamp:hover{transform:scale(1.05)}
+.lamp.on{background:radial-gradient(circle at 38% 32%,#fff 0 8%,color-mix(in srgb,var(--lc) 70%,#fff) 22%,var(--lc) 62%);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--lc) 45%,transparent),0 0 30px 8px var(--lc)}
+.noise.pop .lamp.on{animation:npop .45s ease}
+@keyframes npop{40%{transform:scale(1.15)}}
+
+.timer{display:flex;align-items:center;gap:clamp(8px,1.2vw,18px);padding:8px 18px 8px 10px}
+.dial{position:relative;flex:none;width:clamp(96px,15vh,170px);aspect-ratio:1;cursor:pointer}
+.dial svg{width:100%;height:100%;display:block;overflow:visible}
+.dial .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.dial .time{font:700 clamp(24px,4.2vh,46px)/1 'Tamlil',sans-serif;font-variant-numeric:tabular-nums;direction:ltr}
+#ring{transition:stroke-dashoffset .95s linear}
+.timer.run #glow{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.timer.end .dial{animation:shake .6s ease 6}
+.timer.end .time{color:var(--pink)}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.tside{display:flex;flex-direction:column;align-items:center;gap:8px}
+.tctl{display:flex;gap:6px}
+.tctl button{border:0;border-radius:999px;padding:6px 14px;cursor:pointer;font:700 16px 'Tamlil',sans-serif;white-space:nowrap;
+  background:#fff;color:var(--indigo);box-shadow:inset 0 0 0 1.5px rgba(81,57,150,.18)}
+.tctl button.go{background:var(--g-brand);color:#fff;min-width:86px;box-shadow:none}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:28px;height:28px;border-radius:50%;border:0;cursor:pointer;font:700 18px/1 'Tamlil',sans-serif;color:var(--indigo);background:#EDE7FA}
+.stepper button:disabled{opacity:.35;cursor:default}
+.stepper .val{white-space:nowrap;font:700 16px 'Tamlil',sans-serif}
+.stepper input{width:34px;border:0;background:transparent;text-align:center;font:inherit;color:inherit;border-bottom:2px solid #D8D1EE;-moz-appearance:textfield}
+.stepper input::-webkit-inner-spin-button{-webkit-appearance:none}
+.timer.run .stepper,.timer.run #resetBtn{display:none}
+
+/* ---------- the board (cyan frame, dashed inner line) ---------- */
+.board{background:var(--cyan);border-radius:clamp(26px,4vh,44px);padding:clamp(8px,1.4vh,16px);min-height:0;display:flex}
+.inner{flex:1;min-width:0;min-height:0;background:#fff;border-radius:clamp(20px,3.2vh,34px);border:3px dashed #2B1F66;
+  padding:clamp(8px,1.4vh,16px);overflow:auto;display:flex}
+.tbl{flex:1;display:grid;gap:clamp(6px,1vh,12px) clamp(6px,.9vw,14px);
+  grid-template-columns:clamp(86px,8vw,130px) repeat(var(--g),minmax(116px,1fr));
+  grid-template-rows:auto repeat(var(--r),minmax(0,1fr));min-width:calc(130px + var(--g) * 124px)}
+body.editing .tbl{grid-template-columns:clamp(86px,8vw,130px) repeat(var(--g),minmax(116px,1fr)) 46px;
+  grid-template-rows:auto repeat(var(--r),minmax(0,1fr)) 40px}
+
+.corner{display:flex;align-items:center;justify-content:center;font:900 clamp(24px,3.6vh,40px)/1 'TamlilCond','Tamlil',sans-serif;color:var(--ink)}
+
+/* group header */
+.gh{position:relative;background:var(--gc);color:#fff;border-radius:18px;padding:8px 10px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;
+  box-shadow:0 10px 20px -10px var(--gc);text-shadow:0 1px 2px rgba(0,0,0,.18);min-width:0}
+.gnum{background:rgba(255,255,255,.28);border-radius:999px;padding:1px 10px;font:700 clamp(11px,1.5vh,14px) 'Tamlil',sans-serif}
+.names{display:block;width:100%;text-align:center;font:700 clamp(15px,2.3vh,24px)/1.2 'Tamlil',sans-serif;min-height:1.2em;outline:none;
+  border-radius:10px;white-space:pre-wrap;overflow-wrap:break-word}
+.names:empty:before{content:attr(data-ph);opacity:.7;font-weight:500}
+body.present .names:empty:before{content:none}
+.editing .names:hover,.editing .names:focus{background:rgba(255,255,255,.18)}
+.gcol{position:absolute;top:6px;left:6px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.3);cursor:pointer;
+  font:700 12px/1 'Tamlil',sans-serif;color:#fff;padding:0}
+.gdel{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(255,255,255,.3);color:#fff;cursor:pointer;
+  font:700 15px/1 'Tamlil',sans-serif;opacity:0;transition:.15s;padding:0}
+.gh:hover .gdel,.gdel:focus{opacity:1}
+
+/* station label (right column) */
+.rl{position:relative;border:0;background:none;cursor:pointer;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  color:var(--ink);font:900 clamp(22px,3.4vh,36px)/1 'TamlilCond','Tamlil',sans-serif;transition:.3s;padding:4px}
+.rl small{font:700 clamp(13px,1.8vh,18px) 'Tamlil',sans-serif}
+.rl.cur{background:var(--pink);color:#fff;box-shadow:0 12px 26px -10px var(--pink)}
+.rl.done{color:#B8B2CC}
+.rdel{position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;border:0;background:#F1EEF8;color:var(--muted);cursor:pointer;
+  font:700 15px/1 'Tamlil',sans-serif;opacity:0;transition:.15s;padding:0}
+.rl:hover .rdel,.rdel:focus{opacity:1}
+.gdel:hover,.rdel:hover{background:var(--pink);color:#fff}
+@media (hover:none){.gdel,.rdel{opacity:1}}
+
+/* the station cell */
+.cell{position:relative;background:#fff;border-radius:18px;box-shadow:var(--shadow);border-top:8px solid var(--gc);
+  display:flex;flex-direction:column;align-items:center;padding:6px 6px 6px;min-width:0;min-height:150px;transition:opacity .5s,filter .5s,box-shadow .3s;
+  container-type:inline-size}
+.cell .mid2{flex:1;width:100%;min-height:0;display:flex;align-items:center;justify-content:center;gap:2px}
+.act{flex:1;min-width:0;height:100%;border:0;background:none;cursor:pointer;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:0}
+.editing .act:hover{background:#F8F6FE}
+.act img{max-height:88px;height:100%;max-width:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 8px rgba(40,30,90,.14))}
+.act.none{border:2px dashed #D8D1EE;color:var(--muted);font:700 13px 'Tamlil',sans-serif;flex-direction:column;gap:2px}
+.act.none .plus{width:28px;height:28px;border-radius:50%;background:var(--g-brand);color:#fff;display:flex;align-items:center;justify-content:center;font:700 20px/1 'Tamlil',sans-serif}
+body.present .act.none{visibility:hidden}
+.intel{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:none;cursor:pointer;border-radius:10px;padding:2px;align-self:stretch}
+.intel{--ih:clamp(40px,22cqi,66px)}
+.intel img{height:var(--ih);width:auto;display:block;margin:calc(var(--ih) * -.2) calc(var(--ih) * -.14)}
+.intel[data-n="3"]{--ih:clamp(34px,17cqi,52px)}
+.intel.none{border:2px dashed #D8D1EE;color:var(--muted);font:700 11px/1.1 'Tamlil',sans-serif;width:40px;align-self:center;padding:4px 2px}
+body.present .intel.none{display:none}
+body.present .act,body.present .intel,body.present .rl{cursor:default}
+.ttl{display:block;width:100%;text-align:center;color:#2B1F66;font:700 clamp(14px,min(2.4vh,13cqi),24px)/1.15 'Tamlil',sans-serif;
+  padding:2px 4px;min-height:1.2em;outline:none;border-radius:8px;overflow-wrap:break-word;white-space:pre-wrap}
+.editing .ttl:hover{background:rgba(81,57,150,.05)}
+.editing .ttl:focus{background:rgba(81,57,150,.08)}
+.ttl:empty:before{content:attr(data-ph);color:#B8B2CC;font-weight:400}
+body.present .ttl:empty:before{content:none}
+.fixnik{position:absolute;bottom:4px;left:4px;border:0;background:#F1EEF8;color:var(--indigo);border-radius:999px;padding:2px 8px;
+  font:700 11px 'Tamlil',sans-serif;cursor:pointer;opacity:0;transition:.15s}
+.cell:hover .fixnik,.fixnik:focus{opacity:1}
+.fixnik[hidden],body.present .fixnik,body.nikoff .fixnik{display:none}
+/* current row: pink frame · rows that ended: ✓ and pale */
+.cell.cur{box-shadow:0 0 0 3px var(--pink),0 14px 30px -14px var(--pink)}
+.cell.done{opacity:.42;filter:saturate(.55)}
+.cell.done::after{content:"✓";position:absolute;top:6px;left:6px;width:24px;height:24px;border-radius:50%;background:#8FCB9B;color:#fff;
+  font:700 15px/24px 'Tamlil',sans-serif;text-align:center}
+.flash{animation:flash .8s ease}
+@keyframes flash{30%{transform:scale(1.04)}}
+
+.add-g,.add-r{border:2px dashed #CFDDF0;border-radius:16px;background:#F7FAFE;cursor:pointer;font:700 13px/1.1 'Tamlil',sans-serif;color:#2B1F66;
+  display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;padding:4px}
+.add-g:hover,.add-r:hover{background:#fff;border-color:#9DB6E8}
+.add-g{writing-mode:vertical-rl}
+
+body.present .edit-only,body.present .gcol,body.present .gdel,body.present .rdel,body.present .add-g,body.present .add-r{display:none}
+
+.foot-note{text-align:center;color:#8A83A6;font-size:15px}
+body.present .foot-note{display:none}
+
+/* ---------- pickers ---------- */
+.pick{position:fixed;inset:0;background:rgba(27,21,51,.45);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
+.pick.show{display:flex}
+.panel{border-radius:28px;padding:22px;max-width:760px;width:100%;max-height:92vh;overflow-y:auto;
+  border:3px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--g-brand) border-box;
+  box-shadow:0 24px 60px rgba(27,21,51,.35);animation:pop .3s cubic-bezier(.2,1.2,.4,1)}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.panel h3{text-align:center;font:900 30px 'TamlilCond',sans-serif;margin-bottom:12px;color:var(--indigo)}
+.pnote{text-align:center;color:var(--muted);font-size:15px;margin:-4px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.grid button{position:relative;border:2px solid transparent;background:#F8F6FE;border-radius:18px;padding:8px 4px;cursor:pointer;transition:.15s;
+  display:flex;flex-direction:column;align-items:center;gap:4px;font:700 15px 'Tamlil',sans-serif;color:var(--ink)}
+.grid button:hover{transform:translateY(-2px);border-color:#C9B8F2}
+.grid button.sel{border-color:var(--magenta);background:#FFF5FD}
+.grid .big{height:96px;width:96px;object-fit:contain;display:block}
+.grid img{width:100%;display:block}
+#intelGrid button{padding:4px}
+#intelGrid button.sel::after{content:attr(data-o);position:absolute;top:6px;left:6px;width:26px;height:26px;border-radius:50%;
+  background:var(--magenta);color:#fff;font:700 15px/26px 'Tamlil',sans-serif;text-align:center}
+.colors{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.colors button{width:70px;height:70px;border-radius:50%;border:5px solid #fff;cursor:pointer;background:var(--gc);box-shadow:0 0 0 2px #E2DCF2;transition:.15s}
+.colors button:hover{transform:scale(1.08)}
+.colors button.sel{box-shadow:0 0 0 4px var(--ink)}
+.pfoot{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+/* ---------- desktop / projector: everything on one screen ---------- */
+@media (min-width:901px) and (min-height:560px){
+  html,body{height:100%}
+  body{height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+  .page{flex:1;min-height:0;width:100%;grid-template-rows:auto auto minmax(0,1fr) auto}
+  .cell{container-type:size;min-height:0}
+  .act img{max-height:none;height:min(62cqh,72cqi)}
+  .foot-note{display:none}
+}
+@media (max-width:900px){
+  .top{grid-template-columns:1fr 1fr}
+  .top .mid{grid-column:1 / -1;order:-1}
+  .top .noise,.top .timer{justify-self:center}
+}
+@media (max-width:620px){
+  .top{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media print{
+  .tools .btns,.tctl,.stepper,.next,.foot-note,.toast,.gcol,.gdel,.rdel,.add-g,.add-r,.fixnik,.noise{display:none!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{size:A4 landscape;margin:8mm}
+  .cell.done{opacity:1;filter:none}.cell.done::after{display:none}.cell.cur{box-shadow:var(--shadow)}
+  .rl.cur{background:none;color:var(--ink);box-shadow:none}.rl small{display:none}.rl.done{color:var(--ink)}
+}
+</style>
+</head>
+<body class="editing">
+<div class="page">
+
+  <div class="tools">
+    <img class="logo" src="../canva/assets/shalhevet-logo.png" alt="שלהבות חב&quot;ד">
+    <div class="btns">
+      <button class="tb main" id="presentBtn">מצב הקרנה</button>
+      <button class="tb main edit-only" id="botBtn" title="מדביקים את סיכום המערך מהשלהבוט – והטבלה מתמלאת לבד">📋 מילוי מהשלהבוט</button>
+      <button class="tb edit-only" id="rotBtn" title="תחנות 2 ואילך מתמלאות לבד: כל קבוצה עוברת לפעילות של הקבוצה שלידה">🔄 השלמת הסבב מתחנה 1</button>
+      <button class="tb edit-only nk-on" id="nikBtn">ניקוד: פועל</button>
+      <button class="tb edit-only" id="shareBtn">העתקת קישור לשיעור</button>
+      <button class="tb edit-only" id="clearBtn">ניקוי הטבלה</button>
+      <button class="tb edit-only" id="printBtn">הדפסה</button>
+    </div>
+  </div>
+
+  <section class="top">
+    <div class="box noise" id="noise">
+      <div class="tlight" id="tlight" role="radiogroup" tabindex="0" aria-label="מד רעש"></div>
+    </div>
+
+    <div class="mid">
+      <h1>טבלת תחנות</h1>
+      <div class="now" id="now"></div>
+      <button class="next" id="nextBtn"></button>
+    </div>
+
+    <div class="box timer" id="timer">
+      <div class="tside">
+        <div class="tctl">
+          <button class="go" id="goBtn">▶ הפעלה</button>
+          <button id="resetBtn">↺ איפוס</button>
+        </div>
+        <div class="stepper">
+          <button id="plus" aria-label="עוד דקה">+</button>
+          <span class="val"><input id="customMin" type="number" min="1" max="120" aria-label="דקות"> דק׳</span>
+          <button id="minus" aria-label="פחות דקה">−</button>
+        </div>
+      </div>
+      <div class="dial" id="dial" title="לחיצה: הפעלה / עצירה">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#1EBCD7"/><stop offset=".45" stop-color="#513996"/>
+              <stop offset=".72" stop-color="#AA479A"/><stop offset="1" stop-color="#EE2F62"/>
+            </linearGradient>
+            <linearGradient id="gw" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F36F29"/><stop offset="1" stop-color="#EE2F62"/>
+            </linearGradient>
+            <radialGradient id="fc" cx=".5" cy=".38" r=".7">
+              <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#F3EFFC"/>
+            </radialGradient>
+            <filter id="blur"><feGaussianBlur stdDeviation="6"/></filter>
+          </defs>
+          <circle id="glow" cx="100" cy="100" r="86" fill="none" stroke="url(#g)" stroke-width="16" opacity=".5" filter="url(#blur)"/>
+          <circle cx="100" cy="100" r="86" fill="url(#fc)" stroke="#ECE7F8" stroke-width="14"/>
+          <circle id="ring" cx="100" cy="100" r="86" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round" transform="rotate(-90 100 100)"/>
+          <g stroke="#CFC7E6" stroke-width="3" stroke-linecap="round" id="ticks"></g>
+        </svg>
+        <div class="face"><div class="time" id="time">10:00</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="board"><div class="inner"><section class="tbl" id="tbl"></section></div></div>
+
+  <p class="foot-note">כותבים בכותרת של כל קבוצה את שמות התלמידים · לוחצים על העיגול הקטן כדי לשנות צבע · בכל משבצת: לוחצים על התמונה, על הסמל ועל שם הפעילות · לוחצים על "תחנה N" כדי לסמן אותה כעכשווית · הכול נשמר אוטומטית במחשב הזה</p>
+</div>
+
+<div class="pick" id="pickEmoji">
+  <div class="panel">
+    <h3>בחירת תמונה לפעילות</h3>
+    <div class="grid" id="emojiGrid"></div>
+    <input type="file" id="uploadIn" accept="image/*" hidden>
+    <div class="pfoot"><button class="tb main" id="uploadBtn">📷 תמונה מהמחשב</button><button class="tb" data-clear="emoji">בלי תמונה</button><button class="tb main" data-close>סגירה</button></div>
+  </div>
+</div>
+<div class="pick" id="pickIntel">
+  <div class="panel">
+    <h3>בחירת אינטליגנציה לפעילות</h3>
+    <p class="pnote">אפשר לבחור עד 3 סמלים · לחיצה נוספת על סמל מבטלת אותו</p>
+    <div class="grid" id="intelGrid"></div>
+    <div class="pfoot"><button class="tb" data-clear="intels">בלי סמל</button><button class="tb main" data-close>סיום</button></div>
+  </div>
+</div>
+<div class="pick" id="pickColor">
+  <div class="panel" style="max-width:560px">
+    <h3>צבע הקבוצה</h3>
+    <div class="colors" id="colorGrid"></div>
+    <div class="pfoot"><button class="tb main" data-close>סגירה</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="../nikud.js"></script>
+<script src="../shalhebot.js"></script>
+<script>
+// ---------- data ----------
+// activity pictures – the same bank as lesson-map-a (../lesson-map-a/img/web2/<key>.webp)
+const EMOJI = [
+  ['board', 'לוח מחיק'], ['lgames', 'משחקי למידה'], ['games', 'משחק'], ['pc', 'מחשבים'], ['teacher', 'מורה'],
+  ['notebook', 'מחברת'], ['heb', 'ספר עברית אותיות'], ['math', 'ספר חשבון שבילים'], ['craft', 'תוצר יצירה- טושים ודפים'],
+  ['rug', 'שטיח'], ['read', 'פינת קריאה'], ['clay', 'פלסטלינה'], ['stickers', 'מדבקות'], ['car', 'מכונית'],
+  ['marker', 'מרקר+ דף'], ['cards', 'קלפים'], ['worksheets', 'דפי עבודה'],
+];
+const picHTML = (k, img, cls) => k === 'custom' && img ? `<img ${cls ? `class="${cls}"` : ''} src="${img}" alt="">`
+  : EMOJI.some(x => x[0] === k) ? `<img ${cls ? `class="${cls}"` : ''} src="../lesson-map-a/img/web2/${k}.webp" alt="">` : '';
+const INTEL = [
+  ['linguistic','לשונית'],['logical','לוגית מתמטית'],['spatial','מרחבית'],['bodily','גופנית תנועתית'],
+  ['musical','מוזיקלית'],['interpersonal','בין אישית'],['intrapersonal','תוך אישית'],['naturalist','נטורליסטית']
+];
+const MAX_INTEL = 3;
+const COLORS = ['#F36F29','#FDB916','#EE2F62','#BDCC32','#1EBCD7','#AA479A','#513996','#3DBB4E','#8B5A2B','#9AA0A6'];
+const KEY = 'shalhevet-stations-table';
+const MIN_G = 2, MAX_G = 8, MIN_R = 2, MAX_R = 8;
+const newCell = () => ({title:'', emoji:'', intels:[]});
+const newGroup = c => ({color:c, names:''});
+const blank = () => ({minutes:10, noise:'green', cur:0, plain:{}, keepBare:{},
+  groups:COLORS.slice(0, 6).map(newGroup), rows:[0,1,2,3].map(() => [0,1,2,3,4,5].map(newCell))});
+
+function decode(s){try{return JSON.parse(decodeURIComponent(escape(atob(s))))}catch(e){return null}}
+function encode(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+let state = null;
+try { state = JSON.parse(localStorage.getItem(KEY)) } catch(e) {}
+if (location.hash.length > 2) {
+  const got = decode(location.hash.slice(1));
+  if (got && got.rows && got.groups) state = got;
+  history.replaceState(null, '', location.pathname + location.search);
+}
+if (!state || !state.rows || !state.groups) state = blank();
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)) } catch(e) {} }
+save();
+
+// ---------- table ----------
+const tbl = document.getElementById('tbl');
+const present = () => document.body.classList.contains('present');
+const G = () => state.groups.length, R = () => state.rows.length;
+const hasHeb = s => /[א-ת]/.test(s || '');
+function render(){
+  const g = G(), r = R(), ed = !present();
+  state.cur = Math.min(Math.max(0, state.cur || 0), r);
+  tbl.style.setProperty('--g', g); tbl.style.setProperty('--r', r);
+  const at = (row, col) => `style="grid-row:${row};grid-column:${col}`;
+  let h = `<div class="corner" ${at(1, 1)}">קבוצה</div>`;
+  state.groups.forEach((gr, j) => {
+    h += `<div class="gh" ${at(1, j + 2)};--gc:${gr.color}">
+      <span class="gnum">קבוצה ${j + 1}</span>
+      <span class="names" contenteditable="${ed}" data-names="${j}" data-ph="שמות התלמידים"></span>
+      <button class="gcol" data-col="${j}" title="צבע הקבוצה" aria-label="צבע הקבוצה">🎨</button>
+      ${g > MIN_G ? `<button class="gdel" data-gdel="${j}" title="מחיקת קבוצה ${j + 1}" aria-label="מחיקת קבוצה">×</button>` : ''}
+    </div>`;
+  });
+  if (g < MAX_G) h += `<button class="add-g" id="addG" ${at(1, g + 2)}" title="הוספת קבוצה">+ קבוצה</button>`;
+  state.rows.forEach((row, i) => {
+    const st = i < state.cur ? 'done' : i === state.cur ? 'cur' : '';
+    h += `<button class="rl ${st}" ${at(i + 2, 1)}" data-row="${i}" title="לסמן את תחנה ${i + 1} כעכשווית">תחנה ${i + 1}${st === 'cur' ? '<small>עכשיו ▶</small>' : ''}
+      ${r > MIN_R ? `<span class="rdel" role="button" tabindex="0" data-rdel="${i}" title="מחיקת תחנה ${i + 1}" aria-label="מחיקת תחנה">×</span>` : ''}</button>`;
+    row.forEach((c, j) => {
+      const its = (c.intels || []).map(k => INTEL.find(x => x[0] === k)).filter(Boolean);
+      const lbl = (EMOJI.find(x => x[0] === c.emoji) || [])[1] || '';
+      const pic = picHTML(c.emoji, c.img);
+      h += `<div class="cell ${st}" data-r="${i}" data-g="${j}" ${at(i + 2, j + 2)};--gc:${state.groups[j].color}">
+        <div class="mid2">
+          <button class="act ${pic ? '' : 'none'}" data-emo title="${lbl || 'בחירת תמונה'}">${pic || '<span class="plus">+</span>תמונה'}</button>
+          <button class="intel ${its.length ? '' : 'none'}" data-int data-n="${its.length}" title="${its.length ? its.map(x => x[1]).join(' · ') : 'בחירת אינטליגנציה'}">
+            ${its.length ? its.map(x => `<img src="../entry-card/img/${x[0]}.png" alt="${x[1]}">`).join('') : '+ סמל'}</button>
+        </div>
+        <span class="ttl" contenteditable="${ed}" data-ph="שם הפעילות"></span>
+        <button class="fixnik" data-fix ${hasHeb(c.title) ? '' : 'hidden'}>תיקון ניקוד</button>
+      </div>`;
+    });
+  });
+  if (r < MAX_R) h += `<button class="add-r" id="addR" ${at(r + 2, '2 / ' + (g + 2))}">+ הוספת תחנה</button>`;
+  tbl.innerHTML = h;
+  // text goes in with innerText (never as HTML)
+  tbl.querySelectorAll('[data-names]').forEach(el => el.innerText = state.groups[+el.dataset.names].names || '');
+  tbl.querySelectorAll('.cell').forEach(el => el.querySelector('.ttl').innerText = state.rows[+el.dataset.r][+el.dataset.g].title || '');
+  renderNow();
+}
+const nextBtn = document.getElementById('nextBtn'), nowEl = document.getElementById('now');
+function renderNow(){
+  const r = R(), c = state.cur;
+  if (c >= r) {
+    nowEl.textContent = 'כל התחנות הסתיימו – כל הכבוד! 🎉';
+    nextBtn.innerHTML = 'מתחילים מחדש <span class="arr">↺</span>';
+  } else {
+    nowEl.innerHTML = `עכשיו: <b>תחנה ${c + 1}</b> מתוך ${r} · כל קבוצה מחפשת את הצבע שלה`;
+    nextBtn.innerHTML = c === r - 1 ? 'סיום התחנות <span class="arr">✓</span>' : 'לתחנה הבאה <span class="arr">⬅</span>';
+  }
+}
+render();
+
+function setCur(i){
+  state.cur = i; save(); render();
+  tbl.querySelectorAll('.rl.cur,.cell.cur').forEach(el => { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); });
+}
+nextBtn.onclick = () => {
+  const r = R();
+  if (state.cur >= r) { setCur(0); }
+  else {
+    setCur(state.cur + 1);
+    // a new station starts a new round of the timer (it keeps running if it was running)
+    if (state.cur < r) { const was = !!tick || timerEl.classList.contains('end'); setMinutes(state.minutes); if (was) start(); }
+    else { stop(); timerEl.classList.remove('run'); }
+  }
+  nextBtn.classList.add('spin'); setTimeout(() => nextBtn.classList.remove('spin'), 500);
+};
+
+const cellOf = el => { const c = el.closest('.cell'); return c ? state.rows[+c.dataset.r][+c.dataset.g] : null; };
+tbl.addEventListener('click', e => {
+  if (e.target.closest('#addG')) {
+    const c = COLORS.find(x => !state.groups.some(g => g.color === x)) || COLORS[0];
+    state.groups.push(newGroup(c)); state.rows.forEach(row => row.push(newCell())); save(); render(); return;
+  }
+  if (e.target.closest('#addR')) { state.rows.push(state.groups.map(newCell)); save(); render(); return; }
+  const gd = e.target.closest('[data-gdel]');
+  if (gd) {
+    const j = +gd.dataset.gdel;
+    if ((state.groups[j].names || state.rows.some(row => row[j].title || row[j].emoji)) && !confirm(`למחוק את קבוצה ${j + 1}?`)) return;
+    state.groups.splice(j, 1); state.rows.forEach(row => row.splice(j, 1)); save(); render(); return;
+  }
+  const rd = e.target.closest('[data-rdel]');
+  if (rd) {
+    const i = +rd.dataset.rdel;
+    if (state.rows[i].some(c => c.title || c.emoji) && !confirm(`למחוק את תחנה ${i + 1}?`)) return;
+    state.rows.splice(i, 1); if (state.cur > i) state.cur--; save(); render(); return;
+  }
+  const rl = e.target.closest('[data-row]'); if (rl) return setCur(+rl.dataset.row);
+  if (present()) return;
+  const col = e.target.closest('[data-col]'); if (col) return openPick('pickColor', {g:+col.dataset.col});
+  const f = e.target.closest('[data-fix]'); if (f) return Nikud.openFix(f.parentNode.querySelector('.ttl'));
+  const cell = e.target.closest('.cell'); if (!cell) return;
+  const at = {r:+cell.dataset.r, g:+cell.dataset.g};
+  if (e.target.closest('[data-emo]')) return openPick('pickEmoji', at);
+  if (e.target.closest('[data-int]')) return openPick('pickIntel', at);
+});
+tbl.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.names != null) { state.groups[+t.dataset.names].names = t.innerText.trim(); save(); return; }
+  if (t.matches('.ttl')) { cellOf(t).title = t.innerText.trim(); save(); t.parentNode.querySelector('.fixnik').hidden = !hasHeb(t.innerText); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.matches('.ttl')) { e.preventDefault(); e.target.blur(); }
+  if (e.key === 'Enter' && e.target.matches('[data-rdel]')) e.target.click();
+});
+document.addEventListener('paste', e => {
+  if (!e.target.closest('[contenteditable]')) return;
+  e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text'));
+});
+
+// ---------- automatic nikud for the activity names (../nikud.js) – not for the children's names ----------
+if (!state.plain) state.plain = {};
+if (!state.keepBare) state.keepBare = {};
+Nikud.init({
+  key: KEY + '-nikud', btn: document.getElementById('nikBtn'), say: t => say(t),
+  isField: el => el.matches && el.matches('.ttl'),
+  fields: () => [...tbl.querySelectorAll('.ttl')],
+  store: el => { cellOf(el).title = el.innerText.trim(); save(); el.parentNode.querySelector('.fixnik').hidden = !hasHeb(el.innerText); },
+  dict: () => { if (!state.plain) state.plain = {}; if (!state.keepBare) state.keepBare = {}; return state; },
+  saveDict: () => save(),
+});
+
+// ---------- pickers ----------
+let pickAt = null;
+const emojiGrid = document.getElementById('emojiGrid'), intelGrid = document.getElementById('intelGrid'), colorGrid = document.getElementById('colorGrid');
+emojiGrid.innerHTML = EMOJI.map(([k, n]) => `<button data-v="${k}" title="${n}">${picHTML(k, null, 'big')}<span>${n}</span></button>`).join('');
+intelGrid.innerHTML = INTEL.map(([k, n]) => `<button data-v="${k}" title="${n}"><img src="../entry-card/img/${k}.png" alt="${n}"></button>`).join('');
+colorGrid.innerHTML = COLORS.map(c => `<button data-v="${c}" style="--gc:${c}" aria-label="צבע"></button>`).join('');
+const atCell = () => pickAt && pickAt.r != null ? state.rows[pickAt.r][pickAt.g] : null;
+function mark(){
+  const c = atCell(); if (!c) return;
+  emojiGrid.querySelectorAll('button').forEach(b => b.classList.toggle('sel', b.dataset.v === c.emoji));
+  const list = c.intels || [];
+  intelGrid.querySelectorAll('button').forEach(b => { const o = list.indexOf(b.dataset.v); b.classList.toggle('sel', o >= 0); b.dataset.o = o >= 0 ? o + 1 : ''; });
+}
+function openPick(id, at){
+  pickAt = at;
+  if (id === 'pickColor') colorGrid.querySelectorAll('button').forEach(b => b.classList.toggle('sel', b.dataset.v === state.groups[at.g].color));
+  else mark();
+  document.getElementById(id).classList.add('show');
+}
+const closeAll = () => document.querySelectorAll('.pick').forEach(p => p.classList.remove('show'));
+document.querySelectorAll('.pick').forEach(p => p.addEventListener('click', e => { if (e.target === p || e.target.closest('[data-close]')) closeAll(); }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+emojiGrid.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const c = atCell(); c.emoji = b.dataset.v; delete c.img;
+  if (!c.title) c.title = b.title;              // the picture's name becomes the activity name (can be changed)
+  save(); render(); closeAll();
+});
+const uploadIn = document.getElementById('uploadIn');
+document.getElementById('uploadBtn').onclick = () => { uploadIn.value = ''; uploadIn.click(); };
+uploadIn.onchange = () => {
+  const f = uploadIn.files[0]; if (!f) return;
+  const c = atCell(), url = URL.createObjectURL(f), im = new Image();
+  im.onload = () => {
+    const M = 400, k = Math.min(1, M / Math.max(im.naturalWidth, im.naturalHeight));
+    const cv = document.createElement('canvas');
+    cv.width = Math.round(im.naturalWidth * k); cv.height = Math.round(im.naturalHeight * k);
+    cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+    URL.revokeObjectURL(url);
+    let d = cv.toDataURL('image/webp', .82);
+    if (!d.startsWith('data:image/webp')) d = cv.toDataURL('image/png');
+    c.emoji = 'custom'; c.img = d;
+    try { localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch(e) { delete c.img; c.emoji = ''; return say('אין מספיק מקום לשמור את התמונה – נסו תמונה קטנה יותר'); }
+    render(); closeAll();
+  };
+  im.onerror = () => { URL.revokeObjectURL(url); say('לא הצלחנו לפתוח את הקובץ – בחרו קובץ תמונה'); };
+  im.src = url;
+};
+intelGrid.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const c = atCell(), list = c.intels || [], k = b.dataset.v;
+  if (list.includes(k)) c.intels = list.filter(x => x !== k);
+  else if (list.length >= MAX_INTEL) return say(`אפשר עד ${MAX_INTEL} סמלים`);
+  else c.intels = [...list, k];
+  save(); render(); mark();
+});
+colorGrid.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const col = b.dataset.v, j = pickAt.g, other = state.groups.findIndex(g => g.color === col);
+  if (other >= 0 && other !== j) state.groups[other].color = state.groups[j].color;   // swap – two groups never share a colour
+  state.groups[j].color = col; save(); render(); closeAll();
+});
+document.querySelectorAll('[data-clear]').forEach(b => b.onclick = () => {
+  const c = atCell();
+  if (b.dataset.clear === 'emoji') { c.emoji = ''; delete c.img; } else c.intels = [];
+  save(); render(); closeAll();
+});
+
+// ---------- rotation: rows 2+ from row 1 (group j at station i does what group j+i did at station 1) ----------
+const copyCell = c => JSON.parse(JSON.stringify(c));
+function fillRotation(first){
+  const g = G();
+  state.rows = state.rows.map((row, i) => i === 0 ? first.map(copyCell) : first.map((_, j) => copyCell(first[(j + i) % g])));
+}
+document.getElementById('rotBtn').onclick = () => {
+  const first = state.rows[0];
+  if (!first.some(c => c.title || c.emoji)) return say('קודם ממלאים את שורת תחנה 1');
+  if (state.rows.slice(1).some(row => row.some(c => c.title || c.emoji || (c.intels || []).length)) && !confirm('למלא מחדש את תחנות 2 ואילך לפי תחנה 1?')) return;
+  fillRotation(first); save(); render(); say('הסבב הושלם – אפשר לתקן כל משבצת');
+};
+
+// ---------- timer (long ring at the end) ----------
+const ring = document.getElementById('ring'), glow = document.getElementById('glow'), C = 2 * Math.PI * 86;
+ring.style.strokeDasharray = C;
+const ticks = document.getElementById('ticks');
+for (let i = 0; i < 12; i++) {
+  const a = i * 30 * Math.PI / 180, r1 = 70, r2 = i % 3 ? 74 : 65;
+  ticks.insertAdjacentHTML('beforeend', `<line x1="${100+r1*Math.sin(a)}" y1="${100-r1*Math.cos(a)}" x2="${100+r2*Math.sin(a)}" y2="${100-r2*Math.cos(a)}"/>`);
+}
+const timerEl = document.getElementById('timer'), timeEl = document.getElementById('time'), goBtn = document.getElementById('goBtn'), customMin = document.getElementById('customMin');
+let total, left, endAt = 0, tick = null;
+const fmt = s => { s = Math.max(0, Math.ceil(s)); return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); };
+function draw(){
+  timeEl.textContent = fmt(left);
+  ring.style.strokeDashoffset = C * (1 - left / total);
+  const warn = left <= 60 && left > 0;
+  ring.setAttribute('stroke', warn ? 'url(#gw)' : 'url(#g)'); glow.setAttribute('stroke', warn ? 'url(#gw)' : 'url(#g)');
+}
+function setMinutes(m){
+  m = Math.min(120, Math.max(1, Math.round(m) || 10));
+  stop(); total = left = m * 60; state.minutes = m; save();
+  customMin.value = m; timerEl.classList.remove('end','run');
+  document.getElementById('minus').disabled = m <= 1; document.getElementById('plus').disabled = m >= 120;
+  goBtn.textContent = '▶ הפעלה';
+  ring.style.transition = 'none'; draw(); ring.getBoundingClientRect(); ring.style.transition = '';
+}
+function start(){
+  unlockAudio();
+  if (left <= 0) setMinutes(state.minutes);
+  endAt = Date.now() + left * 1000; timerEl.classList.remove('end'); timerEl.classList.add('run');
+  tick = setInterval(() => { left = (endAt - Date.now()) / 1000; if (left <= 0) { left = 0; draw(); finish(); return; } draw(); }, 250);
+  goBtn.textContent = '❚❚ עצירה';
+}
+function stop(){ if (tick) { clearInterval(tick); tick = null; } }
+function pause(){ stop(); timerEl.classList.remove('run'); goBtn.textContent = '▶ המשך'; }
+const toggle = () => tick ? pause() : start();
+function finish(){ stop(); timerEl.classList.remove('run'); timerEl.classList.add('end'); goBtn.textContent = '▶ שוב'; ring_(); }
+let ac = null;
+function unlockAudio(){
+  try {
+    if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state !== 'running') ac.resume();
+    const b = ac.createBuffer(1, 1, 22050), s = ac.createBufferSource(); s.buffer = b; s.connect(ac.destination); s.start(0);
+  } catch(e) {}
+}
+function ring_(){
+  try {
+    if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+    const play = () => {
+      const t0 = ac.currentTime + .05, LEN = 5;
+      for (let t = 0; t < LEN; t += .09) {
+        const at = t0 + t, fade = t > LEN - 1 ? (LEN - t) : 1;
+        [1046, 1318].forEach((f, j) => {
+          const o = ac.createOscillator(), g = ac.createGain();
+          o.type = 'triangle'; o.frequency.value = f;
+          g.gain.setValueAtTime(0, at);
+          g.gain.linearRampToValueAtTime(.32 * fade / (j + 1), at + .008);
+          g.gain.exponentialRampToValueAtTime(.001, at + .25);
+          o.connect(g).connect(ac.destination); o.start(at); o.stop(at + .27);
+        });
+      }
+    };
+    ac.state === 'running' ? play() : ac.resume().then(play);
+  } catch(e) {}
+}
+goBtn.onclick = toggle;
+document.getElementById('dial').onclick = toggle;
+document.getElementById('resetBtn').onclick = () => setMinutes(state.minutes);
+document.getElementById('plus').onclick = () => setMinutes(state.minutes + 1);
+document.getElementById('minus').onclick = () => setMinutes(state.minutes - 1);
+customMin.addEventListener('change', () => setMinutes(+customMin.value));
+setMinutes(state.minutes || 10);
+
+// ---------- noise meter: traffic light, no words ----------
+const NOISE = {red:'#EE2F62', orange:'#F36F29', green:'#3DBB4E'};
+const NKEYS = Object.keys(NOISE);
+const noiseEl = document.getElementById('noise'), tlight = document.getElementById('tlight');
+tlight.innerHTML = NKEYS.map(k => `<button class="lamp" data-n="${k}" style="--lc:${NOISE[k]}" role="radio" aria-label="${k}"></button>`).join('');
+function setNoise(k, anim){
+  if (!NOISE[k]) k = 'green';
+  const changed = k !== state.noise; state.noise = k; save();
+  tlight.querySelectorAll('.lamp').forEach(b => { const on = b.dataset.n === k; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+  if (anim && changed) { noiseEl.classList.remove('pop'); void noiseEl.offsetWidth; noiseEl.classList.add('pop'); }
+}
+tlight.addEventListener('click', e => { const b = e.target.closest('.lamp'); if (b) setNoise(b.dataset.n, true); });
+setNoise(state.noise);
+
+// ---------- toolbar ----------
+const toast = document.getElementById('toast');
+function say(t){ toast.textContent = t; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2400); }
+const presentBtn = document.getElementById('presentBtn');
+function setPresent(on){
+  document.body.classList.toggle('present', on); document.body.classList.toggle('editing', !on);
+  presentBtn.textContent = on ? 'חזרה לעריכה' : 'מצב הקרנה';
+  render();
+  if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+  if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+presentBtn.onclick = () => setPresent(!present());
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && present()) setPresent(false); });
+document.getElementById('printBtn').onclick = () => window.print();
+document.getElementById('clearBtn').onclick = () => {
+  if (!confirm('לנקות את כל הטבלה ולהתחיל מחדש?')) return;
+  state = blank(); save(); render(); setMinutes(state.minutes); setNoise(state.noise);
+};
+document.getElementById('shareBtn').onclick = async () => {
+  // pictures from the computer are too big for a link – they are left out of it
+  const hasOwn = state.rows.some(row => row.some(c => c.img));
+  const light = {...state, cur:0, rows: state.rows.map(row => row.map(c => c.img ? {...c, emoji:'', img:undefined} : c))};
+  const url = location.href.split('#')[0] + '#' + encode(light);
+  try { await navigator.clipboard.writeText(url); say(hasOwn ? 'הקישור הועתק (בלי התמונות שהועלו מהמחשב)' : 'הקישור הועתק – מי שיפתח אותו יקבל את הטבלה הזו'); }
+  catch(e) { prompt('העתיקו את הקישור:', url); }
+};
+
+// ---------- "מילוי מהשלהבוט": every station of the lesson becomes an activity, one group per activity, full rotation ----------
+Shalhebot.init({
+  btn: document.getElementById('botBtn'), say: t => say(t), pictures: EMOJI,
+  onFill: L => {
+    const has = state.rows.some(row => row.some(c => c.title || c.emoji || (c.intels || []).length));
+    if (has && !confirm('להחליף את הטבלה הנוכחית בטבלה מהשלהבוט?')) return false;
+    const acts = L.stations.slice(0, MAX_G).map(s => ({title:s.title, emoji:s.picture || '', intels:s.intels || []}));
+    while (acts.length < MIN_G) acts.push(newCell());
+    const n = acts.length;
+    state.groups = acts.map((_, j) => state.groups[j] || newGroup(COLORS.find(c => !state.groups.some(g => g.color === c)) || COLORS[j]));
+    state.groups.forEach((g, j) => { if (state.groups.findIndex(x => x.color === g.color) !== j) g.color = COLORS.find(c => !state.groups.some(x => x.color === c)); });
+    state.rows = acts.map(() => []); fillRotation(acts); state.cur = 0;
+    if (L.minutes) setMinutes(L.minutes);
+    save(); render(); Nikud.all();
+    say(`הטבלה מולאה – ${n} פעילויות ב-${n} תחנות. אפשר לתקן כל דבר`);
+  },
+});
+</script>
+</body>
+</html>
