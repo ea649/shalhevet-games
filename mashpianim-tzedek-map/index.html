@@ -64,6 +64,10 @@ svg{width:100%;height:100%;display:block}
 .pin{position:absolute;z-index:2;transform:translate(-50%,-100%);font-size:0;animation:drop .6s cubic-bezier(.3,1.6,.5,1)}
 .pin svg{width:54px;height:70px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
 .pin .tag{position:absolute;bottom:72px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--purple);color:#fff;border-radius:14px;padding:5px 14px;font-size:clamp(16px,1.3vw,24px);font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+#overlay.far .pin.mini .tag{display:none}
+#overlay.far .pin.mini:hover .tag{display:block}
+.pin.mini{pointer-events:auto;cursor:default}
+.pin.mini.below .tag{bottom:auto;top:46px}
 .pin.mini svg{width:34px;height:44px}.pin.mini .tag{bottom:46px;font-size:clamp(13px,1vw,18px);padding:3px 10px}
 @keyframes drop{0%{transform:translate(-50%,-260%);opacity:0}100%{transform:translate(-50%,-100%);opacity:1}}
 .illu{position:absolute;z-index:1;width:clamp(120px,12vw,210px);transform:translate(-50%,-50%) scale(0);animation:pop .55s forwards cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
@@ -264,7 +268,8 @@ function showRound() {
   document.getElementById('next').style.display = 'none';
   document.getElementById('next').textContent = round === ROUNDS.length - 1 ? 'לסיום ←' : 'לדמות הבאה ←';
   msg.className = ''; msg.innerHTML = '';
-  overlay.innerHTML = '';
+  overlay.innerHTML = ''; anchors = [];
+  pinsUpTo(round);
   if (paths) paths.classed('found', false).classed('hint', false).classed('wrong', false).classed('searched', false);
   world();
 }
@@ -297,10 +302,14 @@ function clickCountry(d, el) {
 }
 const PIN = '<svg viewBox="0 0 54 70"><path d="M27 2C13 2 3 12.5 3 26c0 17 24 41 24 41s24-24 24-41C51 12.5 41 2 27 2z" fill="#b95c9f" stroke="#fff" stroke-width="3"/><circle cx="27" cy="26" r="9" fill="#fff"/></svg>';
 let anchors = [];
-function drawPin(r, mini) {
+function pinsUpTo(n) {
+  const seen = new Set();
+  ROUNDS.slice(0, n).forEach((r, i) => { const rr = {...r}; if (seen.has(r.country)) rr.at = [r.at[0], r.at[1] - 4]; seen.add(r.country); const clash = n < ROUNDS.length && ROUNDS[n] && ROUNDS[n].country === r.country; drawPin(rr, true, clash ? 95 : 0); if (i % 2) anchors[anchors.length - 1].el.classList.add('below'); });
+}
+function drawPin(r, mini, dx = 0) {
   const el = document.createElement('div'); el.className = 'pin' + (mini ? ' mini' : '');
   el.innerHTML = PIN + `<div class="tag">${mini ? r.who : r.place}</div>`;
-  overlay.appendChild(el); anchors.push({el, at: r.at, dx: 0, dy: 0}); placeOverlay();
+  overlay.appendChild(el); anchors.push({el, at: r.at, dx, dy: 0}); placeOverlay();
 }
 function drawIllus(r) {
   const offs = [[-175, 75], [175, 75]];
@@ -312,6 +321,7 @@ function drawIllus(r) {
   placeOverlay();
 }
 function placeOverlay() {
+  overlay.classList.toggle('far', transform.k < 2.5);
   anchors = anchors.filter(a => a.el.isConnected);
   anchors.forEach(a => {
     const [x, y] = transform.apply(projection(a.at));
@@ -327,8 +337,7 @@ function finish() {
   overlay.innerHTML = ''; curCont = null; setCont();
   svg.transition().duration(800).call(zoom.transform, d3.zoomIdentity);
   paths.classed('found', d => ROUNDS.some(r => r.country === d.properties.en));
-  const seen = new Set();
-  ROUNDS.forEach(r => { const key = r.country; const rr = {...r}; if (seen.has(key)) rr.at = [r.at[0] + 0, r.at[1] - 4]; seen.add(key); drawPin(rr, true); });
+  anchors = []; pinsUpTo(ROUNDS.length);
   document.getElementById('dots').innerHTML = ROUNDS.map(() => '<i class="done"></i>').join('');
   document.getElementById('count').textContent = 'סיימנו!';
   document.getElementById('who').textContent = 'שליחות יהודית';
