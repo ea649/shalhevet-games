@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שליחות יהודית – להפיץ את הצדק בעולם | משפיעני מורשת</title>
+<style>
+@font-face{font-family:Tamlil;src:url(../fonts/FbTamlil-Regular.otf);font-weight:400}
+@font-face{font-family:Tamlil;src:url(../fonts/FbTamlil-Medium.otf);font-weight:500}
+@font-face{font-family:Tamlil;src:url(../fonts/FbTamlil-Bold.otf);font-weight:700}
+@font-face{font-family:TamlilBlack;src:url(../fonts/FbTamlilCondensed-Black.otf)}
+:root{--purple:#513996;--mag:#b95c9f;--pink:#e0405f;--lav:#f3eefb;--lav2:#d9cdf0;--cream:#fdf7ec;--sea:#cfe6f2;--sea2:#b6d8ea}
+*{box-sizing:border-box;font-family:Tamlil,sans-serif}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--lav);color:var(--purple)}
+button,input{font-family:Tamlil,sans-serif}
+#app{display:grid;grid-template-rows:auto 1fr;height:100vh}
+header{display:flex;align-items:center;gap:18px;padding:10px 22px 8px;background:#fff;box-shadow:0 2px 12px rgba(81,57,150,.12);position:relative;z-index:5}
+header .bh{position:absolute;top:6px;right:14px;font-size:15px;font-weight:500}
+header h1{margin:0 18px 0 0;font-family:TamlilBlack,Tamlil;font-size:clamp(24px,2.6vw,44px);color:var(--purple);line-height:1.1}
+header h1 span{color:var(--mag)}
+header .logos{margin-right:auto;display:flex;align-items:center;gap:16px}
+header .logos img{height:clamp(46px,5.4vw,86px);width:auto;display:block}
+main{display:grid;grid-template-columns:minmax(340px,31%) 1fr;min-height:0}
+#panel{padding:18px 20px;display:flex;flex-direction:column;gap:14px;overflow:auto;background:linear-gradient(180deg,#fff 0,var(--lav) 100%);border-left:3px solid var(--lav2)}
+.count{font-weight:700;color:var(--mag);font-size:clamp(16px,1.3vw,22px)}
+.dots{display:flex;gap:6px;margin-top:4px}.dots i{width:14px;height:14px;border-radius:50%;background:var(--lav2);display:block}.dots i.done{background:var(--mag)}.dots i.now{background:var(--purple);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--purple)}
+.card{background:#fff;border-radius:22px;padding:18px 20px 20px;box-shadow:0 6px 22px rgba(81,57,150,.14);border-top:10px solid var(--mag)}
+.card h2{margin:0 0 8px;font-family:TamlilBlack,Tamlil;font-size:clamp(30px,2.8vw,50px);color:var(--purple);line-height:1.05}
+.card p{margin:0;font-size:clamp(19px,1.55vw,28px);line-height:1.45;font-weight:500}
+.card p b{color:var(--mag)}
+.step{font-size:clamp(19px,1.5vw,27px);font-weight:700;color:var(--purple);display:flex;gap:10px;align-items:center}
+.step .n{background:var(--purple);color:#fff;border-radius:50%;width:1.6em;height:1.6em;display:inline-grid;place-items:center;flex:none;font-size:.85em}
+.step.off{opacity:.38}
+.conts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.conts button{border:3px solid var(--lav2);background:#fff;color:var(--purple);border-radius:16px;padding:9px 8px;font-size:clamp(17px,1.35vw,24px);font-weight:700;cursor:pointer;transition:.15s}
+.conts button:hover{border-color:var(--mag);transform:translateY(-2px)}
+.conts button.on{background:var(--purple);border-color:var(--purple);color:#fff}
+#msg{min-height:2.2em;font-size:clamp(20px,1.6vw,29px);font-weight:700;border-radius:16px;padding:10px 14px;display:none}
+#msg.ok{display:block;background:#e9f8ee;color:#1d7a44;border:3px solid #9fd8b3}
+#msg.no{display:block;background:#fdecef;color:#b02848;border:3px solid #f2b4c1;animation:shake .4s}
+#msg.info{display:block;background:#fff;color:var(--purple);border:3px solid var(--lav2)}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.big{border:0;border-radius:18px;padding:14px 22px;font-size:clamp(22px,1.8vw,32px);font-weight:700;cursor:pointer;background:var(--mag);color:#fff;box-shadow:0 5px 0 #8e3f78;transition:.12s}
+.big:hover{transform:translateY(-2px)}.big:active{transform:translateY(3px);box-shadow:0 2px 0 #8e3f78}
+#next{display:none}
+#mapwrap{position:relative;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,var(--sea) 0,var(--sea2) 100%);cursor:grab}
+#mapwrap:active{cursor:grabbing}
+svg{width:100%;height:100%;display:block}
+.country{fill:var(--cream);stroke:#b9a7d8;stroke-width:.7;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .2s}
+.country:hover{fill:#ffe7a8}
+.country.dim{fill:#efe8f6;stroke:#d7cdea}
+.country.dim:hover{fill:#f7efc8}
+.country.found{fill:var(--mag)!important;stroke:#fff}
+.country.wrong{fill:#f6a3b3!important}
+.country.hint{animation:hint 1s infinite}
+@keyframes hint{50%{fill:#ffd166}}
+.country.searched{stroke:var(--pink);stroke-width:3}
+.sphere{fill:none}
+.grat{fill:none;stroke:#fff;stroke-opacity:.45;stroke-width:.6;vector-effect:non-scaling-stroke}
+.lbl{font-weight:700;fill:var(--purple);text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;pointer-events:none;dominant-baseline:middle}
+.lbl.small{font-weight:500}
+#overlay{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;z-index:2;transform:translate(-50%,-100%);font-size:0;animation:drop .6s cubic-bezier(.3,1.6,.5,1)}
+.pin svg{width:54px;height:70px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+.pin .tag{position:absolute;bottom:72px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--purple);color:#fff;border-radius:14px;padding:5px 14px;font-size:clamp(16px,1.3vw,24px);font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.pin.mini svg{width:34px;height:44px}.pin.mini .tag{bottom:46px;font-size:clamp(13px,1vw,18px);padding:3px 10px}
+@keyframes drop{0%{transform:translate(-50%,-260%);opacity:0}100%{transform:translate(-50%,-100%);opacity:1}}
+.illu{position:absolute;z-index:1;width:clamp(120px,12vw,210px);transform:translate(-50%,-50%) scale(0);animation:pop .55s forwards cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+@keyframes pop{to{transform:translate(-50%,-50%) scale(1)}}
+#tools{position:absolute;top:14px;left:14px;display:flex;flex-direction:column;gap:8px;z-index:3}
+#tools button{width:52px;height:52px;border-radius:14px;border:0;background:#fff;color:var(--purple);font-size:30px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(81,57,150,.2)}
+#tools button.wide{width:auto;padding:0 12px;font-size:18px}
+#search{position:absolute;top:14px;right:14px;z-index:3;width:min(380px,45%)}
+#search input{width:100%;border:3px solid var(--lav2);border-radius:16px;padding:11px 16px 11px 44px;font-size:clamp(17px,1.3vw,23px);color:var(--purple);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%23513996' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M21 21l-6-6'/%3E%3C/svg%3E") no-repeat 14px center;outline:none;box-shadow:0 3px 10px rgba(81,57,150,.15)}
+#search input:focus{border-color:var(--mag)}
+#sugg{list-style:none;margin:6px 0 0;padding:6px;background:#fff;border-radius:14px;box-shadow:0 6px 18px rgba(81,57,150,.2);max-height:320px;overflow:auto;display:none}
+#sugg li{padding:8px 12px;border-radius:10px;cursor:pointer;font-size:clamp(16px,1.2vw,22px);font-weight:500}
+#sugg li:hover,#sugg li.act{background:var(--lav)}
+#sugg li small{color:var(--mag);margin-right:8px}
+.screen{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(81,57,150,.55);backdrop-filter:blur(3px)}
+.screen .box{background:#fff;border-radius:30px;padding:clamp(24px,3vw,50px);max-width:min(900px,92vw);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);border-top:14px solid var(--mag)}
+.screen h2{font-family:TamlilBlack,Tamlil;font-size:clamp(34px,3.6vw,64px);margin:0 0 12px;color:var(--purple);line-height:1.1}
+.screen p{font-size:clamp(20px,1.7vw,30px);line-height:1.5;margin:0 0 22px;font-weight:500}
+.screen .row{display:flex;justify-content:center;gap:14px;margin-bottom:24px}
+.screen .row img{height:clamp(80px,9vw,150px)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="bh">ב"ה</div>
+    <h1>שליחות יהודית – <span>להפיץ את הצדק בעולם</span></h1>
+    <div class="logos">
+      <img src="img/logo-shalhevet.png" alt="שלהבות חב&quot;ד">
+      <img src="img/logo-mashpianim.png" alt="משפיעני מורשת">
+    </div>
+  </header>
+  <main>
+    <section id="panel">
+      <div><div class="count" id="count"></div><div class="dots" id="dots"></div></div>
+      <div class="card"><h2 id="who"></h2><p id="what"></p></div>
+      <div class="step" id="s1"><span class="n">1</span>באיזו יבשת הוא פעל?</div>
+      <div class="conts" id="conts"></div>
+      <div class="step off" id="s2"><span class="n">2</span>לחצו על המדינה במפה</div>
+      <div id="msg"></div>
+      <button class="big" id="next">לדמות הבאה ←</button>
+    </section>
+    <section id="mapwrap">
+      <div id="search"><input id="q" type="search" placeholder="חיפוש מדינה..." autocomplete="off"><ul id="sugg"></ul></div>
+      <div id="tools">
+        <button id="zin" title="הגדלה">+</button>
+        <button id="zout" title="הקטנה">−</button>
+        <button id="zworld" class="wide" title="כל העולם">🌍 כל העולם</button>
+      </div>
+      <svg id="map"></svg>
+      <div id="overlay"></div>
+    </section>
+  </main>
+</div>
+
+<div class="screen" id="start">
+  <div class="box">
+    <h2>שליחות יהודית – להפיץ את הצדק בעולם</h2>
+    <p>בכל פעם יופיע מקרה של יהודי שעסק בצדק ויושר בעולם.<br>התאימו את הדמות למקום על כדור הארץ בו פעל.</p>
+    <button class="big" id="go">מתחילים!</button>
+  </div>
+</div>
+<div class="screen hidden" id="end">
+  <div class="box">
+    <h2>כל הכבוד!</h2>
+    <p>מצאתם את כל המקומות שבהם יהודים הפיצו צדק ויושר בעולם.</p>
+    <button class="big" id="again">משחק חוזר</button>
+  </div>
+</div>
+
+<script src="lib/d3.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+<script>
+// ===== תוכן — מועתק מטיוטת "שבט 1 - משחק דיגיטלי" =====
+const ROUNDS = [
+  {who:'אברהם אבינו', what:'לימד את העולם אמונה בה\' ודרך של <b>"צדקה ומשפט"</b>.', country:'Iraq', place:'אור כשדים (אזור עיראק של ימינו)', at:[46.10,30.96], img:['iraq-ziggurat','iraq-palms']},
+  {who:'משה רבנו', what:'יצא להגנת החלש כבר בצעירותו — העברי המוכה, ולאחר מכן בנות יתרו — והנהיג את עם ישראל על פי התורה והמשפט.', country:'Egypt', place:'מצרים', at:[31.6,30.6], img:['egypt-pyramids','egypt-nile']},
+  {who:'הרמב"ם', what:'פסק הלכות צדקה ובהן החובה לעזור לאדם לעמוד על רגליו, למשל באמצעות עבודה או הלוואה, ולא רק לתת לו מתנה.', country:'Egypt', place:'מצרים', at:[31.24,30.0], img:['egypt-pyramids','egypt-nile']},
+  {who:'אדמו"ר הזקן', what:'עסק רבות בצדקה, ואף ארגן מערכת מסודרת לאיסוף כספים עבור יהודים נזקקים; בהלכותיו הדגיש גם יושר במסחר ואיסור לנצל אדם אחר.', country:'Russia', place:'רוסיה', at:[31.6,54.75], img:['russia-house','russia-birch']},
+  {who:'משה מונטיפיורי', what:'פעל במשך שנים למען יהודים וקהילות שנפגעו מרדיפות ומעוולות במקומות שונים בעולם. גם מקור חב"די מתאר אותו כשליח ציבור ומגן על אחיו היהודים.', country:'United Kingdom', place:'אנגליה', at:[-0.12,51.5], img:['england-bigben','england-bus']},
+  {who:'הרבי מליובאוויטש', what:'הדגיש שלכל אדם יש יכולת ואחריות להוסיף בעולם צדקה ומשפט, ושאת השינוי יש לקדם בדרכי שלום.', country:'United States of America', place:'ארצות הברית', at:[-73.94,40.67], img:['usa-770','usa-skyline']}
+];
+const CONTS = [
+  {k:'Asia', he:'אסיה', box:[[26,-10],[150,58]]},
+  {k:'Africa', he:'אפריקה', box:[[-20,-36],[53,38]]},
+  {k:'Europe', he:'אירופה', box:[[-24,35],[60,70]]},
+  {k:'North America', he:'צפון אמריקה', box:[[-168,8],[-52,72]]},
+  {k:'South America', he:'דרום אמריקה', box:[[-85,-56],[-33,13]]},
+  {k:'Oceania', he:'אוקיאניה', box:[[112,-48],[180,2]]}
+];
+const ALIAS = {'United Kingdom':['אנגליה','בריטניה'], 'United States of America':['אמריקה','ארה"ב','ארהב'], 'Russia':['ברית המועצות']};
+const HE_FIX = {'United Kingdom':'בריטניה (אנגליה)', 'Palestine':'ישראל', 'Israel':'ישראל'};
+const ALWAYS = ['Israel'], NOLABEL = ['Palestine'];
+
+// ===== מפה =====
+const wrap = document.getElementById('mapwrap'), svg = d3.select('#map'), overlay = document.getElementById('overlay');
+let W = wrap.clientWidth, H = wrap.clientHeight;
+const projection = d3.geoNaturalEarth1();
+const path = d3.geoPath(projection);
+const g = svg.append('g');
+let countries = [], paths, labels, transform = d3.zoomIdentity;
+let round = 0, curCont = null, solved = false, wrongs = 0;
+
+const zoom = d3.zoom().scaleExtent([1, 60]).on('zoom', e => {
+  transform = e.transform; g.attr('transform', transform);
+  updateLabels(); placeOverlay();
+});
+svg.call(zoom).on('dblclick.zoom', null);
+
+fetch('world.json').then(r => r.json()).then(topo => {
+  countries = topojson.feature(topo, topo.objects.countries).features.filter(f => f.properties.c !== 'Antarctica');
+  countries.forEach(f => { if (HE_FIX[f.properties.en]) f.properties.he = HE_FIX[f.properties.en]; });
+  fit();
+  g.append('path').attr('class', 'grat').attr('d', path(d3.geoGraticule10()));
+  paths = g.append('g').selectAll('path').data(countries).join('path')
+    .attr('class', 'country').attr('d', path)
+    .on('click', (e, d) => clickCountry(d, e.currentTarget));
+  countries.forEach(d => {
+    let main = d;
+    if (d.geometry.type === 'MultiPolygon') {
+      main = d3.greatest(d.geometry.coordinates.map(c => ({type: 'Feature', geometry: {type: 'Polygon', coordinates: c}})), p => path.area(p));
+    }
+    d.area = path.area(main) * 2.2; d.lp = path.centroid(main);
+  });
+  labels = g.append('g').selectAll('text').data(countries).join('text')
+    .attr('class', 'lbl').text(d => d.properties.he)
+    .attr('x', d => d.lp[0]).attr('y', d => d.lp[1]);
+  updateLabels();
+});
+
+function fit() {
+  W = wrap.clientWidth; H = wrap.clientHeight;
+  projection.fitExtent([[10, 10], [W - 10, H - 10]], {type: 'FeatureCollection', features: countries});
+  svg.attr('viewBox', `0 0 ${W} ${H}`);
+}
+window.addEventListener('resize', () => location.reload());
+
+function updateLabels() {
+  if (!labels) return;
+  const k = transform.k;
+  labels.attr('font-size', 15 / k).attr('stroke-width', 3 / k)
+    .style('display', d => {
+      if (NOLABEL.includes(d.properties.en)) return 'none';
+      if (solved && ROUNDS[round] && d.properties.en === ROUNDS[round].country) return 'none';
+      if (ALWAYS.includes(d.properties.en)) return null;
+      const inCont = curCont && d.properties.c === curCont;
+      const screenArea = d.area * k * k;
+      if (curCont && !inCont) return screenArea > 30000 ? null : 'none';
+      return screenArea > (curCont ? 900 : 9000) ? null : 'none';
+    });
+}
+
+function zoomToBox(box, dur = 900) {
+  const [[x0, y0], [x1, y1]] = box;
+  const k = Math.min(60, 0.9 / Math.max((x1 - x0) / W, (y1 - y0) / H));
+  svg.transition().duration(dur).call(zoom.transform,
+    d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2));
+}
+function lonlatBox(b) {
+  const pts = [];
+  for (let lon = b[0][0]; lon <= b[1][0]; lon += 4) for (const lat of [b[0][1], b[1][1], (b[0][1]+b[1][1])/2]) pts.push(projection([lon, lat]));
+  return [[d3.min(pts, p => p[0]), d3.min(pts, p => p[1])], [d3.max(pts, p => p[0]), d3.max(pts, p => p[1])]];
+}
+function world() { curCont = null; setCont(); svg.transition().duration(800).call(zoom.transform, d3.zoomIdentity); }
+document.getElementById('zin').onclick = () => svg.transition().duration(300).call(zoom.scaleBy, 1.6);
+document.getElementById('zout').onclick = () => svg.transition().duration(300).call(zoom.scaleBy, 1 / 1.6);
+document.getElementById('zworld').onclick = world;
+
+// ===== יבשות =====
+const contsEl = document.getElementById('conts');
+CONTS.forEach(c => {
+  const b = document.createElement('button'); b.textContent = c.he; b.dataset.k = c.k;
+  b.onclick = () => chooseCont(c.k); contsEl.appendChild(b);
+});
+function chooseCont(k) {
+  curCont = k; setCont();
+  zoomToBox(lonlatBox(CONTS.find(c => c.k === k).box));
+  if (!solved) say('info', 'עכשיו מצאו את המדינה בתוך היבשת ולחצו עליה.');
+}
+function setCont() {
+  contsEl.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === curCont));
+  document.getElementById('s2').classList.toggle('off', !curCont && !solved);
+  if (paths) paths.classed('dim', d => curCont && d.properties.c !== curCont);
+  updateLabels();
+}
+
+// ===== סבב =====
+const msg = document.getElementById('msg');
+function say(cls, html) { msg.className = ''; void msg.offsetWidth; msg.className = cls; msg.innerHTML = html; }
+function showRound() {
+  const r = ROUNDS[round]; solved = false; wrongs = 0;
+  document.getElementById('count').textContent = `דמות ${round + 1} מתוך ${ROUNDS.length}`;
+  document.getElementById('dots').innerHTML = ROUNDS.map((_, i) => `<i class="${i < round ? 'done' : i === round ? 'now' : ''}"></i>`).join('');
+  document.getElementById('who').textContent = r.who;
+  document.getElementById('what').innerHTML = r.what;
+  document.getElementById('next').style.display = 'none';
+  document.getElementById('next').textContent = round === ROUNDS.length - 1 ? 'לסיום ←' : 'לדמות הבאה ←';
+  msg.className = ''; msg.innerHTML = '';
+  overlay.innerHTML = '';
+  if (paths) paths.classed('found', false).classed('hint', false).classed('wrong', false).classed('searched', false);
+  world();
+}
+function clickCountry(d, el) {
+  if (solved) return;
+  const r = ROUNDS[round];
+  if (!curCont) { chooseCont(d.properties.c); return; }
+  if (d.properties.en === r.country) {
+    solved = true;
+    paths.classed('hint', false).classed('searched', false);
+    d3.select(el).classed('found', true);
+    say('ok', `נכון! ${r.who} – ${r.place}`);
+    const b = path.bounds(d), p = projection(r.at);
+    const span = Math.min(Math.max(b[1][0] - b[0][0], b[1][1] - b[0][1], 50), 110);
+    zoomToBox([[p[0] - span, p[1] - span * 0.75], [p[0] + span, p[1] + span * 0.75]]);
+    setTimeout(() => { drawPin(r, false); drawIllus(r); }, 950);
+    document.getElementById('next').style.display = 'block';
+  } else {
+    wrongs++;
+    const s = d3.select(el).classed('wrong', true); setTimeout(() => s.classed('wrong', false), 700);
+    const right = countries.find(c => c.properties.en === r.country);
+    if (wrongs >= 3) {
+      paths.filter(c => c === right).classed('hint', true);
+      say('no', `זו ${d.properties.he}. רמז: המדינה המהבהבת!`);
+      if (curCont !== right.properties.c) chooseCont(right.properties.c);
+    } else if (curCont !== right.properties.c) {
+      say('no', `זו ${d.properties.he}. נסו יבשת אחרת!`);
+    } else say('no', `זו ${d.properties.he}. נסו שוב!`);
+  }
+}
+const PIN = '<svg viewBox="0 0 54 70"><path d="M27 2C13 2 3 12.5 3 26c0 17 24 41 24 41s24-24 24-41C51 12.5 41 2 27 2z" fill="#b95c9f" stroke="#fff" stroke-width="3"/><circle cx="27" cy="26" r="9" fill="#fff"/></svg>';
+let anchors = [];
+function drawPin(r, mini) {
+  const el = document.createElement('div'); el.className = 'pin' + (mini ? ' mini' : '');
+  el.innerHTML = PIN + `<div class="tag">${mini ? r.who : r.place}</div>`;
+  overlay.appendChild(el); anchors.push({el, at: r.at, dx: 0, dy: 0}); placeOverlay();
+}
+function drawIllus(r) {
+  const offs = [[-175, 75], [175, 75]];
+  r.img.forEach((n, i) => {
+    const im = document.createElement('img'); im.className = 'illu'; im.src = `img/${n}.png`; im.alt = '';
+    im.style.animationDelay = (0.25 + i * 0.25) + 's';
+    overlay.appendChild(im); anchors.push({el: im, at: r.at, dx: offs[i][0], dy: offs[i][1]});
+  });
+  placeOverlay();
+}
+function placeOverlay() {
+  anchors = anchors.filter(a => a.el.isConnected);
+  anchors.forEach(a => {
+    const [x, y] = transform.apply(projection(a.at));
+    a.el.style.left = (x + a.dx) + 'px'; a.el.style.top = (y + a.dy) + 'px';
+  });
+}
+document.getElementById('next').onclick = () => {
+  round++;
+  if (round >= ROUNDS.length) return finish();
+  showRound();
+};
+function finish() {
+  overlay.innerHTML = ''; curCont = null; setCont();
+  svg.transition().duration(800).call(zoom.transform, d3.zoomIdentity);
+  paths.classed('found', d => ROUNDS.some(r => r.country === d.properties.en));
+  const seen = new Set();
+  ROUNDS.forEach(r => { const key = r.country; const rr = {...r}; if (seen.has(key)) rr.at = [r.at[0] + 0, r.at[1] - 4]; seen.add(key); drawPin(rr, true); });
+  document.getElementById('dots').innerHTML = ROUNDS.map(() => '<i class="done"></i>').join('');
+  document.getElementById('count').textContent = 'סיימנו!';
+  document.getElementById('who').textContent = 'שליחות יהודית';
+  document.getElementById('what').innerHTML = 'בכל מקום בעולם יהודים הפיצו צדק ויושר.';
+  document.getElementById('next').style.display = 'none';
+  msg.className = ''; msg.innerHTML = '';
+  setTimeout(() => document.getElementById('end').classList.remove('hidden'), 1400);
+}
+document.getElementById('go').onclick = () => { document.getElementById('start').classList.add('hidden'); showRound(); };
+document.getElementById('again').onclick = () => { document.getElementById('end').classList.add('hidden'); round = 0; showRound(); };
+
+// ===== חיפוש =====
+const q = document.getElementById('q'), sugg = document.getElementById('sugg');
+let hits = [], act = -1;
+q.addEventListener('input', () => {
+  const t = q.value.trim().replace(/["״׳']/g, '');
+  if (!t) { sugg.style.display = 'none'; return; }
+  hits = countries.filter(c => [c.properties.he, ...(ALIAS[c.properties.en] || [])].some(n => n.replace(/["״׳']/g, '').includes(t))).slice(0, 10);
+  act = -1;
+  sugg.innerHTML = hits.map((c, i) => `<li data-i="${i}">${c.properties.he}<small>${(CONTS.find(x => x.k === c.properties.c) || {}).he || ''}</small></li>`).join('') || '<li>לא נמצא</li>';
+  sugg.style.display = 'block';
+});
+q.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { act = Math.min(act + 1, hits.length - 1); mark(); e.preventDefault(); }
+  else if (e.key === 'ArrowUp') { act = Math.max(act - 1, 0); mark(); e.preventDefault(); }
+  else if (e.key === 'Enter' && hits.length) goTo(hits[Math.max(act, 0)]);
+  else if (e.key === 'Escape') sugg.style.display = 'none';
+});
+function mark() { sugg.querySelectorAll('li').forEach((li, i) => li.classList.toggle('act', i === act)); }
+sugg.addEventListener('click', e => { const li = e.target.closest('li[data-i]'); if (li) goTo(hits[+li.dataset.i]); });
+function goTo(c) {
+  sugg.style.display = 'none'; q.value = c.properties.he; q.blur();
+  curCont = c.properties.c; setCont();
+  paths.classed('searched', d => d === c);
+  const b = path.bounds(c), pad = Math.max(b[1][0] - b[0][0], b[1][1] - b[0][1]) * 0.8 + 8;
+  zoomToBox([[b[0][0] - pad, b[0][1] - pad], [b[1][0] + pad, b[1][1] + pad]]);
+}
+document.addEventListener('click', e => { if (!e.target.closest('#search')) sugg.style.display = 'none'; });
+</script>
+</body>
+</html>
