@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>משימת מיון – דרך ארץ או לא דרך ארץ? | משפיעני מורשת</title>
+<style>
+@font-face{font-family:Tamlil;src:url(../fonts/FbTamlil-Regular.otf);font-weight:400}
+@font-face{font-family:Tamlil;src:url(../fonts/FbTamlil-Medium.otf);font-weight:500}
+@font-face{font-family:Tamlil;src:url(../fonts/FbTamlil-Bold.otf);font-weight:700}
+@font-face{font-family:TamlilBlack;src:url(../fonts/FbTamlilCondensed-Black.otf)}
+:root{--purple:#513996;--mag:#b95c9f;--lav:#f3eefb;--lav2:#d9cdf0;--ok:#1d7a44;--okbg:#e9f8ee;--okb:#9fd8b3;--no:#b02848;--nobg:#fdecef;--nob:#f2b4c1}
+*{box-sizing:border-box;font-family:Tamlil,sans-serif}
+html,body{margin:0;height:100%;background:var(--lav);color:var(--purple)}
+button{font-family:Tamlil,sans-serif}
+#app{display:grid;grid-template-rows:auto auto 1fr;min-height:100vh}
+header{display:flex;align-items:center;gap:18px;padding:10px 22px 8px;background:#fff;box-shadow:0 2px 12px rgba(81,57,150,.12);position:relative;z-index:5}
+header .bh{position:absolute;top:6px;right:14px;font-size:15px;font-weight:500}
+header h1{margin:0 18px 0 0;font-family:TamlilBlack,Tamlil;font-size:clamp(24px,2.6vw,44px);line-height:1.1}
+header h1 span{color:var(--mag)}
+header .logos{margin-right:auto;display:flex;align-items:center;gap:16px}
+header .logos img{height:clamp(46px,5.4vw,86px);width:auto;display:block}
+#top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 26px 4px}
+#inst{font-size:clamp(18px,1.5vw,27px);font-weight:500;line-height:1.4;margin:0;max-width:70%}
+.count{font-weight:700;color:var(--mag);font-size:clamp(18px,1.4vw,25px);white-space:nowrap}
+.dots{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;justify-content:flex-end}.dots i{width:13px;height:13px;border-radius:50%;background:var(--lav2);display:block}.dots i.ok{background:var(--mag)}
+main{display:grid;grid-template-columns:1fr minmax(300px,36%) 1fr;gap:22px;padding:14px 26px 22px;min-height:0;align-items:stretch}
+.bin{border-radius:26px;border:4px dashed var(--lav2);background:#fff;display:flex;flex-direction:column;min-height:420px;transition:.15s;overflow:hidden}
+.bin .head{padding:14px 16px;text-align:center;font-family:TamlilBlack,Tamlil;font-size:clamp(22px,2vw,36px);line-height:1.15;color:#fff}
+#binYes .head{background:var(--purple)}
+#binNo .head{background:var(--mag)}
+.bin .icon{font-size:clamp(28px,2.4vw,42px);display:block;margin-bottom:2px}
+.bin .list{flex:1;padding:12px;display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:62vh}
+.bin .list div{background:var(--lav);border-radius:14px;padding:8px 12px;font-size:clamp(15px,1.1vw,19px);font-weight:500;line-height:1.35;animation:pop .35s}
+.bin.over{border-color:var(--purple);border-style:solid;transform:scale(1.02)}
+.bin.flashNo{animation:shake .4s;border-color:var(--no);border-style:solid}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+#center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+#card{background:#fff;border-radius:26px;padding:28px 26px;box-shadow:0 10px 30px rgba(81,57,150,.2);border-top:12px solid var(--mag);width:100%;min-height:230px;display:grid;place-items:center;text-align:center;font-size:clamp(22px,2vw,36px);font-weight:700;line-height:1.4;cursor:grab;user-select:none;touch-action:none;animation:pop .35s}
+#card.drag{cursor:grabbing;box-shadow:0 18px 40px rgba(81,57,150,.35)}
+.btns{display:flex;gap:12px;width:100%}
+.btns button{flex:1;border:0;border-radius:18px;padding:14px 10px;font-size:clamp(18px,1.5vw,27px);font-weight:700;cursor:pointer;color:#fff;transition:.12s}
+#bYes{background:var(--purple);box-shadow:0 5px 0 #34236a}
+#bNo{background:var(--mag);box-shadow:0 5px 0 #8e3f78}
+.btns button:hover{transform:translateY(-2px)}
+.btns button:active{transform:translateY(3px);box-shadow:none}
+.hintline{font-size:clamp(15px,1.1vw,19px);font-weight:500;opacity:.75;text-align:center}
+#msg{min-height:2.2em;width:100%;text-align:center;font-size:clamp(19px,1.5vw,27px);font-weight:700;border-radius:16px;padding:10px 14px;visibility:hidden}
+#msg.ok{visibility:visible;background:var(--okbg);color:var(--ok);border:3px solid var(--okb)}
+#msg.no{visibility:visible;background:var(--nobg);color:var(--no);border:3px solid var(--nob);animation:shake .4s}
+.screen{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(81,57,150,.55);backdrop-filter:blur(3px)}
+.screen .box{background:#fff;border-radius:30px;padding:clamp(24px,3vw,50px);max-width:min(980px,92vw);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);border-top:14px solid var(--mag)}
+.screen h2{font-family:TamlilBlack,Tamlil;font-size:clamp(34px,3.6vw,64px);margin:0 0 14px;line-height:1.1}
+.screen p{font-size:clamp(20px,1.8vw,32px);line-height:1.55;margin:0 0 24px;font-weight:500}
+.screen p b{color:var(--mag)}
+.big{border:0;border-radius:18px;padding:14px 26px;font-size:clamp(22px,1.8vw,32px);font-weight:700;cursor:pointer;background:var(--mag);color:#fff;box-shadow:0 5px 0 #8e3f78}
+.hidden{display:none!important}
+#ghost{position:fixed;pointer-events:none;z-index:30;display:none;background:#fff;border-radius:20px;padding:14px 18px;box-shadow:0 18px 40px rgba(81,57,150,.35);border-top:8px solid var(--mag);font-size:clamp(16px,1.3vw,22px);font-weight:700;max-width:340px;text-align:center;transform:translate(-50%,-50%) rotate(-3deg)}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="bh">ב"ה</div>
+    <h1>משימת מיון – <span>דרך ארץ או לא דרך ארץ?</span></h1>
+    <div class="logos">
+      <img src="img/logo-shalhevet.png" alt="שלהבות חב&quot;ד">
+      <img src="img/logo-mashpianim.png" alt="משפיעני מורשת">
+    </div>
+  </header>
+  <div id="top">
+    <p id="inst">לפניכם מעשים מחיי היום-יום. מיינו את הדוגמאות הבאות למעשים המבטאים דרך ארץ, ולמעשים שאינם מבטאים דרך ארץ.</p>
+    <div><div class="count" id="count"></div><div class="dots" id="dots"></div></div>
+  </div>
+  <main>
+    <section class="bin" id="binYes" data-v="1"><div class="head"><span class="icon">👍</span>מעשים המבטאים דרך ארץ</div><div class="list"></div></section>
+    <section id="center">
+      <div id="card"></div>
+      <div class="btns"><button id="bYes">דרך ארץ</button><button id="bNo">לא דרך ארץ</button></div>
+      <div class="hintline">גררו את הכרטיס לסל המתאים, או לחצו על אחד הכפתורים</div>
+      <div id="msg"></div>
+    </section>
+    <section class="bin" id="binNo" data-v="0"><div class="head"><span class="icon">👎</span>מעשים שאינם מבטאים דרך ארץ</div><div class="list"></div></section>
+  </main>
+</div>
+<div id="ghost"></div>
+
+<div class="screen" id="start">
+  <div class="box">
+    <h2>משימת מיון – דרך ארץ או לא דרך ארץ?</h2>
+    <p>לפניכם מעשים מחיי היום-יום. מיינו את הדוגמאות הבאות למעשים המבטאים דרך ארץ, ולמעשים שאינם מבטאים דרך ארץ.</p>
+    <button class="big" id="go">מתחילים!</button>
+  </div>
+</div>
+<div class="screen hidden" id="end">
+  <div class="box">
+    <h2>דרך ארץ</h2>
+    <p><b>דרך ארץ</b> היא התנהגות ראויה ומכבדת כלפי אחרים, הכוללת מידות טובות כמו התחשבות, יושר, סבלנות ועזרה לזולת. דרך ארץ מתבטאת גם בנימוסים, בניקיון ובהרגלי התנהגות המקובלים בחברה.</p>
+    <button class="big" id="again">משחק חוזר</button>
+  </div>
+</div>
+
+<script>
+// הנוסח מילה במילה מהטיוטה "שבט 2- משחק מיון דיגיטלי". 1 = מבטא דרך ארץ, 0 = אינו מבטא דרך ארץ.
+const ITEMS=[
+ ["ילד רואה תלמיד חדש עומד לבדו בהפסקה ומזמין אותו להצטרף למשחק.",1],
+ ["ילדה מבחינה שאמא שלה עסוקה ומציעה לעזור לה בלי שהתבקשה.",1],
+ ["שני חברים רבים, וילד שלישי מנסה לפייס ביניהם.",1],
+ ["ילדה מפנה את מקומה באוטובוס לאישה מבוגרת.",1],
+ ["ילד כועס על אחיו, אבל בוחר להסביר לו בנחת מה הפריע לו.",1],
+ ["ילדה מקשיבה בסבלנות לחברה, גם כשהיא אינה מסכימה עם דבריה.",1],
+ ["ילד ממתין עד שכולם יקבלו את האוכל לפני שהוא מתחיל לאכול.",1],
+ ["תלמיד מקפיד לשטוף ידיים אחרי השירותים ולשמור על ניקיון המקום.",1],
+ ["ילדה אוכלת בפה סגור ואינה מדברת כשהפה שלה מלא.",1],
+ ["תלמיד מתפרץ לדברי חברו כי הוא בטוח שהתשובה שלו נכונה יותר.",0],
+ ["תלמיד שומע שמועה מביכה על חבר וממהר לספר אותה לאחרים.",0],
+ ["תלמיד צוחק על חבר שלא הצליח לענות על שאלה בכיתה.",0],
+ ["תלמיד מוצא קלמר שאבד לחברו ומשאיר אותו לעצמו.",0]
+];
+let order=[],i=0,busy=false;
+const $=s=>document.querySelector(s);
+const card=$("#card"),msg=$("#msg"),ghost=$("#ghost");
+function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
+function dots(){$("#dots").innerHTML=ITEMS.map((_,k)=>`<i class="${k<i?'ok':''}"></i>`).join("");$("#count").textContent=`כרטיס ${Math.min(i+1,ITEMS.length)} מתוך ${ITEMS.length}`;}
+function show(){if(i>=order.length){setTimeout(()=>$("#end").classList.remove("hidden"),700);card.style.visibility="hidden";return;}
+ card.style.visibility="visible";card.textContent=ITEMS[order[i]][0];card.style.animation="none";card.offsetWidth;card.style.animation="";dots();}
+function answer(v){if(busy||i>=order.length)return;const it=ITEMS[order[i]];const bin=v?$("#binYes"):$("#binNo");
+ if(it[1]===v){busy=true;msg.className="ok";msg.textContent=v?"נכון! זה מעשה של דרך ארץ 👏":"נכון! זה לא מעשה של דרך ארץ";
+  const d=document.createElement("div");d.textContent=it[0];bin.querySelector(".list").appendChild(d);i++;dots();
+  setTimeout(()=>{busy=false;show();},900);}
+ else{msg.className="";msg.offsetWidth;msg.className="no";msg.textContent="חשבו שוב: האם במעשה הזה יש התחשבות וכבוד כלפי אחרים?";
+  bin.classList.remove("flashNo");bin.offsetWidth;bin.classList.add("flashNo");}}
+$("#bYes").onclick=()=>answer(1);$("#bNo").onclick=()=>answer(0);
+// גרירה (עכבר / מגע)
+let dragging=false;
+card.addEventListener("pointerdown",e=>{if(busy)return;dragging=true;card.classList.add("drag");ghost.textContent=card.textContent;ghost.style.display="block";move(e);card.setPointerCapture(e.pointerId);});
+function binAt(x,y){for(const b of [$("#binYes"),$("#binNo")]){const r=b.getBoundingClientRect();if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom)return b;}return null;}
+function move(e){ghost.style.left=e.clientX+"px";ghost.style.top=e.clientY+"px";document.querySelectorAll(".bin").forEach(b=>b.classList.remove("over"));const b=binAt(e.clientX,e.clientY);if(b)b.classList.add("over");}
+card.addEventListener("pointermove",e=>{if(dragging)move(e);});
+card.addEventListener("pointerup",e=>{if(!dragging)return;dragging=false;card.classList.remove("drag");ghost.style.display="none";
+ document.querySelectorAll(".bin").forEach(b=>b.classList.remove("over"));const b=binAt(e.clientX,e.clientY);if(b)answer(+b.dataset.v);});
+function start(){order=shuffle(ITEMS.map((_,k)=>k));i=0;busy=false;document.querySelectorAll(".bin .list").forEach(l=>l.innerHTML="");msg.className="";msg.textContent="";$("#start").classList.add("hidden");$("#end").classList.add("hidden");show();}
+$("#go").onclick=start;$("#again").onclick=start;
+dots();
+</script>
+</body>
+</html>
