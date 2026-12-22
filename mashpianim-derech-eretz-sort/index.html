@@ -9,82 +9,86 @@
 @font-face{font-family:Tamlil;src:url(../fonts/FbTamlil-Medium.otf);font-weight:500}
 @font-face{font-family:Tamlil;src:url(../fonts/FbTamlil-Bold.otf);font-weight:700}
 @font-face{font-family:TamlilBlack;src:url(../fonts/FbTamlilCondensed-Black.otf)}
-:root{--p:#5a35b0;--pd:#3a1f80;--m:#e0358f;--md:#a01a62;--y:#ffd028;--yd:#e08a00}
+:root{--p:#513996;--m:#b95c9f;--r:#f5195f;--y:#ffc540;--t:#1fb5c4;--bg:#f5f6fb}
 *{box-sizing:border-box;font-family:Tamlil,sans-serif}
-html,body{margin:0;height:100%;overflow:hidden;color:#fff}
-body{background:#bfe6ff url(img/bg.webp) center/cover fixed}
-button{border:0;cursor:pointer}
-.ttl{font-family:TamlilBlack,Tamlil;color:#fff;-webkit-text-stroke:.24em var(--pd);paint-order:stroke fill;filter:drop-shadow(0 .09em 0 rgba(40,15,95,.55));line-height:1.12;margin:0}
-.ttl b{color:var(--y);font-family:inherit;font-weight:400}
-#app{height:100vh;display:grid;grid-template-rows:auto 1fr;padding:1.6vh 1.6vw 1.6vh}
-.bh{position:fixed;top:1vh;right:1.2vw;font-size:2vh;font-weight:700;color:var(--pd);z-index:6}
-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:1vw}
-header .mid{text-align:center}
-header .ttl{font-size:min(6.2vh,3.5vw);padding-top:.5vh}
-#inst{margin:.8vh auto 0;font-size:min(2.6vh,1.5vw);font-weight:700;color:var(--pd);max-width:54vw;line-height:1.3;text-shadow:0 0 8px #fff,0 0 8px #fff,0 0 14px #fff}
-.logos{justify-self:end;background:#fff;border-radius:0 0 4vh 4vh;margin-top:-1.6vh;padding:1.6vh 1.4vw 1.3vh;display:flex;gap:1vw;align-items:center;box-shadow:0 5px 16px rgba(58,31,128,.25)}
-.logos img{height:min(7.4vh,4.2vw);display:block}
-.score{padding-top:3.2vh;color:var(--pd)}
-#count{font-weight:700;font-size:min(2.9vh,1.6vw);text-shadow:0 0 8px #fff,0 0 8px #fff}
-#stars{display:flex;gap:.1vw}
-#stars i{font-family:"Segoe UI Symbol","Noto Sans Symbols2",sans-serif;font-style:normal;font-size:min(3vh,1.7vw);line-height:1;color:#fff;-webkit-text-stroke:.06em rgba(58,31,128,.55);transition:.3s}
-#stars i.on{color:var(--y);-webkit-text-stroke:.05em var(--yd);animation:star .6s}
-@keyframes star{40%{transform:scale(2) rotate(40deg)}}
-main{display:grid;grid-template-columns:1fr minmax(0,38vw) 1fr;gap:1vw;min-height:0;align-items:end}
-.bin{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:transform .2s}
-.bin .chest{height:min(47vh,27vw);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 12px 12px rgba(30,10,70,.35));transition:.2s}
-.bin .sign{font-family:TamlilBlack,Tamlil;font-size:min(3.7vh,2.1vw);line-height:1.15;text-align:center;padding:1.1vh 1.3vw 1.5vh;border-radius:2.4vh;border:.55vh solid #fff;box-shadow:0 .7vh 0 rgba(30,10,70,.35);transform:rotate(-2deg);z-index:2}
-#binYes .sign{background:linear-gradient(#7d55dc,var(--p))}
-#binNo .sign{background:linear-gradient(#ff62ae,var(--m));transform:rotate(2deg)}
-.list{display:flex;flex-wrap:wrap;justify-content:center;gap:.4vw;min-height:7vh;margin-bottom:1vh;max-width:25vw}
-.list span{width:min(6.6vh,3.7vw);aspect-ratio:1;border-radius:50%;border:.4vh solid #fff;overflow:hidden;box-shadow:0 3px 8px rgba(30,10,70,.35);animation:pop .4s;background:radial-gradient(#fff3b8,#ffb83c)}
-#binNo .list span{background:radial-gradient(#ffd9ee,#ff86c2)}
-.list img{width:100%;height:100%;object-fit:contain;display:block}
-.bin.over .chest{transform:scale(1.13) translateY(-2%)}
-.bin.yum .chest{animation:yum .55s}
-.bin.nope .chest{animation:shake .45s}
-@keyframes yum{30%{transform:scale(1.16,.88)}60%{transform:scale(.92,1.12)}}
+html,body{margin:0;height:100%;overflow:hidden;color:var(--p);background:var(--bg)}
+button{border:0;cursor:pointer;color:#fff}
+.ttl{font-family:TamlilBlack,Tamlil;font-weight:400;color:var(--m);line-height:1.02;margin:0}
+.ttl b{font-family:inherit;font-weight:400;color:var(--r)}
+.dd{position:absolute;pointer-events:none;overflow:visible}
+.bh{position:fixed;top:1vh;right:1.2vw;font-size:2vh;font-weight:500;z-index:30}
+#app{position:relative;height:100vh;display:grid;grid-template-rows:auto 1fr;padding:3.4vh 2.4vw 2.4vh}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:3vw}
+header .ttl{font-size:min(8vh,4.5vw)}
+#inst{margin:.9vh 0 0;font-size:min(2.9vh,1.6vw);font-weight:500;line-height:1.3;max-width:62vw}
+.logos{display:flex;gap:1.6vw;align-items:center;flex:none}
+.logos img{height:min(10vh,5.6vw);display:block}
+main{display:grid;grid-template-columns:26vw 1fr 26vw;gap:1.5vw;min-height:0;align-items:center}
+.bin{position:relative;height:min(62vh,36vw);transition:transform .2s}
+.bin .chest{position:absolute;inset:0;width:100%;height:100%}
+.bin .in{position:absolute;inset:7% 8% 17%;display:flex;flex-direction:column;align-items:center;gap:2vh}
+.bin .sign{font-family:TamlilBlack,Tamlil;color:#fff;font-size:min(5.6vh,3.1vw);line-height:1.05;text-align:center}
+.list{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:.7vw}
+.list span{width:min(11vh,6.1vw);aspect-ratio:1;border-radius:50%;background:var(--bg);overflow:hidden;animation:pop .4s}
+.list img{width:100%;height:100%;object-fit:contain;padding:9%;display:block}
+.bin .rays{width:5vw;top:-3.6vw;opacity:0;transition:.2s}
+#binYes .rays{right:-1.2vw;transform:scaleX(-1)}#binNo .rays{left:-1.2vw}
+.bin.over{transform:scale(1.05)}.bin.over .rays,.bin.yum .rays{opacity:1}
+.bin.yum{animation:yum .55s}.bin.nope{animation:shake .45s}
+@keyframes yum{30%{transform:scale(1.07,.94)}60%{transform:scale(.96,1.05)}}
 @keyframes shake{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
 @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
-#center{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.7vh;min-height:0}
-#card{position:relative;width:min(36vw,62vh);flex:0 1 60vh;min-height:0;border-radius:4vh;border:1vh solid #fff;background:var(--p);display:flex;flex-direction:column;overflow:hidden;cursor:grab;user-select:none;touch-action:none;box-shadow:0 1.2vh 0 rgba(58,31,128,.55),0 3vh 4vh rgba(30,10,70,.35)}
-#card.in{animation:deal .5s cubic-bezier(.2,1.5,.5,1)}
-@keyframes deal{0%{transform:translateY(60vh) rotate(14deg) scale(.6)}100%{transform:none}}
-#card.drag{cursor:grabbing;transition:none;z-index:15}
-#card .pic{flex:1;min-height:0;position:relative;overflow:hidden;background:var(--c1)}
-#card .pic:before{content:"";position:absolute;inset:-60%;background:repeating-conic-gradient(rgba(255,255,255,.33) 0 10deg,transparent 10deg 20deg);animation:spin 50s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-#card .pic img{position:absolute;inset:3%;width:94%;height:94%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(30,10,70,.3))}
-#card .txt{padding:1.6vh 1.4vw 2.2vh;min-height:13.5vh;display:grid;place-items:center;text-align:center;font-weight:700;font-size:min(3.5vh,2vw);line-height:1.25;background:linear-gradient(#6b43c6,var(--p))}
-.btns{display:flex;gap:1vw;width:min(36vw,62vh)}
-.btns button,.big{flex:1;color:#fff;font-weight:700;font-size:min(3.5vh,2vw);padding:1.2vh 1vw 1.7vh;border-radius:3vh;border:.5vh solid #fff;transition:.12s}
-#bYes{background:linear-gradient(#7d55dc,var(--p));box-shadow:0 .9vh 0 var(--pd)}
-#bNo{background:linear-gradient(#ff62ae,var(--m));box-shadow:0 .9vh 0 var(--md)}
-.btns button:hover,.big:hover{transform:translateY(-3px) scale(1.03)}
-.btns button:active,.big:active{transform:translateY(.7vh);box-shadow:none}
-.hint{font-size:min(2.2vh,1.25vw);font-weight:700;color:var(--pd);text-shadow:0 0 8px #fff,0 0 8px #fff,0 0 12px #fff;text-align:center}
-#fb{position:fixed;left:50%;bottom:0;z-index:18;display:flex;align-items:flex-end;transform:translate(-50%,110%);transition:transform .35s cubic-bezier(.2,1.4,.5,1);pointer-events:none}
+#center{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vh;min-height:0;padding-top:1vh}
+#card{position:relative;width:100%;flex:1;min-height:0;display:flex;flex-direction:column;cursor:grab;user-select:none;touch-action:none;z-index:4}
+#card.in{animation:deal .5s cubic-bezier(.2,1.4,.5,1)}
+@keyframes deal{0%{transform:translateY(40vh) rotate(8deg) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+#card.drag{cursor:grabbing;z-index:15}
+#card .pic{flex:1;min-height:0;position:relative}
+#card .pic:before{content:"";position:absolute;inset:9% 9% 4%;background:var(--c1);border-radius:58% 42% 46% 54%/52% 56% 44% 48%;transition:background .4s}
+#card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#card .txt{min-height:12vh;padding:1.2vh 0 0;display:grid;place-items:start center;text-align:center;font-weight:700;font-size:min(4.1vh,2.3vw);line-height:1.22;text-wrap:balance}
+.btns{display:flex;gap:1.2vw}
+.btns button,.big{font-weight:700;font-size:min(3.8vh,2.1vw);line-height:1;padding:1.9vh 2.4vw 1.7vh;border-radius:9vh;transition:transform .15s}
+#bYes{background:var(--p)}#bNo,.big{background:var(--r)}
+.btns button:hover,.big:hover{transform:scale(1.06)}.btns button:active,.big:active{transform:scale(.97)}
+.hint{font-size:min(2.3vh,1.3vw);font-weight:500;color:var(--m);text-align:center}
+.arR{width:6.5vw;right:-2vw;top:34%;transform:rotate(-6deg)}.arL{width:6.5vw;left:-2vw;top:34%;transform:scaleX(-1) rotate(-6deg)}
+.score{display:flex;align-items:center;gap:1vw;margin-top:1.2vh}
+#count{font-weight:700;font-size:min(2.9vh,1.6vw);color:var(--r)}
+#stars{display:flex}
+#stars i{font:normal min(3.6vh,2vw)/1 "Segoe UI Symbol","Noto Sans Symbols2",sans-serif;color:#dcd3ee}
+#stars i.on{color:var(--y);animation:star .6s}
+@keyframes star{40%{transform:scale(1.9) rotate(40deg)}}
+#fb{position:fixed;left:50%;bottom:0;z-index:18;display:flex;align-items:flex-end;transform:translate(-50%,115%);transition:transform .35s cubic-bezier(.2,1.3,.5,1);pointer-events:none}
 #fb.show{transform:translate(-50%,0)}
-#fb img{height:52vh;margin:0 -7vh -1vh}
-#fb div{position:relative;max-width:34vw;margin-bottom:23vh;padding:2vh 1.8vw 2.6vh;border-radius:3.5vh;border:.7vh solid #fff;font-weight:700;font-size:min(4vh,2.3vw);line-height:1.25;text-align:center;box-shadow:0 1vh 2.4vh rgba(30,10,70,.4)}
-#fb.ok div{background:linear-gradient(#35c777,#159a50)}
-#fb.no div{background:linear-gradient(#ffa63a,#ee7414)}
-.screen{position:fixed;inset:0;z-index:20;background:url(img/bg.webp) center/cover;display:flex;align-items:center;justify-content:center;gap:1vw;padding:4vh 4vw}
-.screen .host{height:82vh;align-self:flex-end;margin:0 -9vh -6vh;filter:drop-shadow(0 12px 12px rgba(30,10,70,.3));animation:bob 3s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-1.6vh)}}
-.screen .say{max-width:50vw;text-align:center;z-index:2}
-.screen .ttl{font-size:min(12vh,6.2vw)}.screen .ttl b{display:block;white-space:nowrap}
-.screen .bub{margin:3.4vh 0 4vh;background:linear-gradient(#7d55dc,var(--p));border:.8vh solid #fff;border-radius:4vh;padding:2.4vh 2vw 3vh;box-shadow:0 1vh 0 rgba(58,31,128,.5)}
-.screen p{margin:0;font-size:min(3.7vh,2.1vw);font-weight:500;line-height:1.4}
-.screen p b{color:var(--y)}
-.big{font-size:min(5vh,2.9vw);padding:1.4vh 3.4vw 2vh;background:linear-gradient(#ff62ae,var(--m));box-shadow:0 1.1vh 0 var(--md);animation:beat 1.6s infinite}
-@keyframes beat{50%{transform:scale(1.06)}}
+#fb img{height:56vh;margin:0 -8vh -1vh}
+#fb div{position:relative;width:min(30vw,54vh);margin-bottom:26vh;padding:2.6vh 1.8vw 3.2vh;border-radius:4vh;color:#fff;font-weight:700;font-size:min(4.2vh,2.35vw);line-height:1.22;text-align:center}
+#fb div:after{content:"";position:absolute;right:-2.6vh;bottom:3.4vh;border:1.8vh solid transparent;border-left:3vh solid var(--f);border-right:0}
+#fb.ok{--f:var(--t)}#fb.no{--f:#f08a1d}#fb div{background:var(--f)}
+.screen{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:hidden}
+.screen .blob{position:absolute;right:-9vw;top:-14vh;width:49vw;height:128vh;background:var(--c);border-radius:46% 54% 60% 40%/42% 50% 50% 58%}
+.screen .host{position:absolute;right:1vw;bottom:-7vh;height:92vh;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-1.4vh)}}
+.screen .say{position:absolute;left:5vw;width:52vw;top:52%;transform:translateY(-50%);text-align:right}
+.screen .ttl{font-size:min(13.4vh,7.3vw);transform:rotate(-2deg);transform-origin:right}
+.screen .ttl b{display:block;white-space:nowrap;font-size:.8em}
+.screen .logos{position:absolute;left:2.4vw;top:3.4vh}
+.screen p{margin:3.6vh 0 4.4vh;font-size:min(4.2vh,2.35vw);font-weight:500;line-height:1.38}
+.screen p b{color:var(--r)}
+.big{font-size:min(5.4vh,3vw);padding:2.3vh 3.2vw 2vh;animation:beat 1.8s infinite}
+@keyframes beat{50%{transform:scale(1.05)}}
+.screen .wv{position:static;display:block;width:19vw;margin:1.6vh 0 0}
+.s1{width:3vw;left:47vw;top:9vh}.s2{width:2.3vw;left:7vw;bottom:9vh}.s3{width:3.4vw;left:28vw;bottom:12vh}
+.screen .dd.s1,.screen .dd.s2,.screen .dd.s3{animation:tw 4s ease-in-out infinite}@keyframes tw{50%{transform:rotate(22deg) scale(1.12)}}
 .hidden{display:none!important}
-.cf{position:fixed;z-index:25;width:12px;height:18px;border-radius:3px;pointer-events:none}
-#snd{position:fixed;left:1vw;bottom:1.4vh;z-index:19;width:5.4vh;height:5.4vh;border-radius:50%;background:var(--p);border:.4vh solid #fff;font-size:2.5vh;padding:0;color:#fff}
-@media(max-aspect-ratio:1/1){#inst{max-width:none;font-size:2.9vw}header{grid-template-columns:1fr auto}header .mid{grid-column:1/-1;order:-1;padding-top:2vh}header .ttl{font-size:6.4vw}.logos{margin-top:0;border-radius:2vh;padding:1vh 2vw}.logos img{height:9vw}.score{padding-top:0}#count{font-size:3.6vw}#stars{max-width:none}#stars i{font-size:4.2vw}
-main{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto}#center{grid-column:1/-1;order:-1}#card,.btns{width:86vw}#card{flex-basis:44vh}#card .txt,.btns button{font-size:4.6vw}.hint{font-size:3vw}.bin{height:auto}.bin .chest{height:15vh}.bin .sign{font-size:3.7vw}.list{max-width:44vw;min-height:0}.list span{width:5vw}
-#fb div{max-width:52vw;font-size:4.4vw}#fb img{height:34vh}.screen{flex-direction:column-reverse}.screen .say{max-width:none}.screen .ttl{font-size:11vw}.screen p{font-size:4.2vw}.big{font-size:6vw}.screen .host{height:38vh;align-self:center}}
+.cf{position:fixed;z-index:25;width:12px;height:12px;border-radius:50%;pointer-events:none}
+#snd{position:fixed;left:1vw;bottom:1.6vh;z-index:19;width:5vh;height:5vh;border-radius:50%;background:#e6daf5;padding:1.1vh}
+#snd svg{display:block;width:100%}#snd.off .w{display:none}
+@media(max-aspect-ratio:1/1){#app{padding:4vh 4vw 2vh}header{flex-wrap:wrap;gap:1vh}header .ttl{font-size:6.3vw}#inst{max-width:none;font-size:3.6vw}.logos{order:-1;width:100%;justify-content:flex-end;gap:4vw}.logos img{height:10vw}#count{font-size:4vw}#stars i{font-size:4.2vw}
+main{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:1vh 3vw}#center{grid-column:1/-1;order:-1}#card .txt{font-size:5vw;min-height:9vh}.btns{gap:3vw}.btns button{font-size:5vw;padding:1.7vh 6vw 1.5vh}.hint{font-size:3.2vw}.arR,.arL{display:none}
+.bin{height:19vh}.bin .sign{font-size:4.6vw}.bin .in{gap:.6vh}.list{gap:1vw}.list span{width:7vw}
+#fb div{width:50vw;font-size:4.6vw;margin-bottom:16vh}#fb img{height:36vh;margin:0 -5vh -1vh}
+.screen .blob{right:-20vw;top:auto;bottom:-16vh;width:140vw;height:58vh}.screen .host{height:46vh;right:22vw;bottom:-3vh}.screen .say{left:6vw;right:6vw;width:auto;top:32vh}.screen .ttl{font-size:14.4vw}.screen .ttl b{font-size:.68em}.screen p{font-size:4.6vw;margin:2vh 0}.big{font-size:6.6vw;padding:1.9vh 8vw 1.7vh}.screen .wv{width:36vw}.s1,.s2,.s3{display:none}.screen .logos{width:auto;top:3vh}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -92,29 +96,31 @@ main{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto}#center{grid-colu
 <div class="bh">ב"ה</div>
 <div id="app">
   <header>
-    <div class="score"><div id="count"></div><div id="stars"></div></div>
-    <div class="mid"><h1 class="ttl">משימת מיון – <b>דרך ארץ או לא דרך ארץ?</b></h1><p id="inst">לפניכם מעשים מחיי היום-יום. מיינו את הדוגמאות הבאות למעשים המבטאים דרך ארץ, ולמעשים שאינם מבטאים דרך ארץ.</p></div>
+    <div><h1 class="ttl">משימת מיון – <b>דרך ארץ או לא דרך ארץ?</b></h1><p id="inst">לפניכם מעשים מחיי היום-יום. מיינו את הדוגמאות הבאות למעשים המבטאים דרך ארץ, ולמעשים שאינם מבטאים דרך ארץ.</p><div class="score"><div id="count"></div><div id="stars"></div></div></div>
     <div class="logos"><img src="img/logo-shalhevet.png" alt="שלהבות חב&quot;ד"><img src="img/logo-mashpianim.png" alt="משפיעני מורשת"></div>
   </header>
   <main>
-    <section class="bin" id="binYes" data-v="1"><div class="list"></div><div class="sign">מעשים המבטאים דרך ארץ</div><img class="chest" src="img/bin_yes.webp" alt="" draggable="false"></section>
+    <section class="bin" id="binYes" data-v="1"><svg class="chest" viewBox="0 0 400 440" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleX(-1)"><path fill="#513996" d="M62 14C150 2 262 4 344 16c34 5 48 26 50 62 5 82 4 168-2 246-3 36-22 52-56 55-46 4-96 6-146 6l-78 50c-7 4-13 0-11-8l11-45c-26-1-48-3-66-6-28-4-40-20-42-50C-2 246 0 160 6 76 8 40 26 19 62 14Z"/></svg><svg class="dd rays" viewBox="0 0 90 80" fill="none" stroke="#1fb5c4" stroke-width="8" stroke-linecap="round"><path d="M12 62 32 70M28 30 46 50M62 10 66 38"/></svg><div class="in"><div class="sign">מעשים המבטאים דרך ארץ</div><div class="list"></div></div></section>
     <section id="center">
+      <svg class="dd arR" viewBox="0 0 150 80" fill="none" stroke="#513996" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 58C34 14 60 14 66 40c5 24-20 24-15 4C58 16 104 20 138 42M114 24l25 18-28 16"/></svg><svg class="dd arL" viewBox="0 0 150 80" fill="none" stroke="#f5195f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 58C34 14 60 14 66 40c5 24-20 24-15 4C58 16 104 20 138 42M114 24l25 18-28 16"/></svg>
       <div id="card"><div class="pic"><img alt="" draggable="false"></div><div class="txt"></div></div>
       <div class="btns"><button id="bYes">דרך ארץ</button><button id="bNo">לא דרך ארץ</button></div>
       <div class="hint">גררו את הכרטיס לסל המתאים, או לחצו על אחד הכפתורים</div>
     </section>
-    <section class="bin" id="binNo" data-v="0"><div class="list"></div><div class="sign">מעשים שאינם מבטאים דרך ארץ</div><img class="chest" src="img/bin_no.webp" alt="" draggable="false"></section>
+    <section class="bin" id="binNo" data-v="0"><svg class="chest" viewBox="0 0 400 440" preserveAspectRatio="none" aria-hidden="true"><path fill="#f5195f" d="M62 14C150 2 262 4 344 16c34 5 48 26 50 62 5 82 4 168-2 246-3 36-22 52-56 55-46 4-96 6-146 6l-78 50c-7 4-13 0-11-8l11-45c-26-1-48-3-66-6-28-4-40-20-42-50C-2 246 0 160 6 76 8 40 26 19 62 14Z"/></svg><svg class="dd rays" viewBox="0 0 90 80" fill="none" stroke="#1fb5c4" stroke-width="8" stroke-linecap="round"><path d="M12 62 32 70M28 30 46 50M62 10 66 38"/></svg><div class="in"><div class="sign">מעשים שאינם מבטאים דרך ארץ</div><div class="list"></div></div></section>
   </main>
 </div>
 <div id="fb" role="status"><img alt=""><div></div></div>
-<button id="snd" aria-label="צלילים">🔊</button>
-<div class="screen" id="start">
+<button id="snd" aria-label="צלילים"><svg viewBox="0 0 24 24" fill="none" stroke="#513996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path fill="#513996" d="M4 9h4l5-4v14l-5-4H4Z"/><path class="w" d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg></button>
+<div class="screen" id="start" style="--c:#c9a3dd"><div class="blob"></div><svg class="dd s1" viewBox="0 0 60 60" fill="none" stroke="#f5195f" stroke-width="5" stroke-linejoin="round"><path d="m30 6 7 16 17 2-13 11 4 18-15-9-16 9 4-18L5 24l18-2Z"/></svg><svg class="dd s2" viewBox="0 0 60 60" fill="none" stroke="#1fb5c4" stroke-width="5" stroke-linejoin="round"><path d="m30 6 7 16 17 2-13 11 4 18-15-9-16 9 4-18L5 24l18-2Z"/></svg><svg class="dd s3" viewBox="0 0 60 60" fill="none" stroke="#ffc540" stroke-width="5" stroke-linejoin="round"><path d="m30 6 7 16 17 2-13 11 4 18-15-9-16 9 4-18L5 24l18-2Z"/></svg>
+  <div class="logos"><img src="img/logo-mashpianim.png" alt="משפיעני מורשת"><img src="img/logo-shalhevet.png" alt="שלהבות חב&quot;ד"></div>
   <img class="host" src="img/host_ok.webp" alt="">
-  <div class="say"><h2 class="ttl">משימת מיון – <b>דרך ארץ או לא דרך ארץ?</b></h2><div class="bub"><p>לפניכם מעשים מחיי היום-יום. מיינו את הדוגמאות הבאות למעשים המבטאים דרך ארץ, ולמעשים שאינם מבטאים דרך ארץ.</p></div><button class="big" id="go">מתחילים!</button></div>
+  <div class="say"><h2 class="ttl">משימת מיון – <b>דרך ארץ או לא דרך ארץ?</b></h2><svg class="dd wv" viewBox="0 0 220 30" fill="none" stroke="#513996" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18q16-20 32 0t32 0 32 0 32 0 32 0 32-4"/></svg><p>לפניכם מעשים מחיי היום-יום. מיינו את הדוגמאות הבאות למעשים המבטאים דרך ארץ, ולמעשים שאינם מבטאים דרך ארץ.</p><button class="big" id="go">מתחילים!</button></div>
 </div>
-<div class="screen hidden" id="end">
+<div class="screen hidden" id="end" style="--c:#ffc540"><div class="blob"></div><svg class="dd s1" viewBox="0 0 60 60" fill="none" stroke="#f5195f" stroke-width="5" stroke-linejoin="round"><path d="m30 6 7 16 17 2-13 11 4 18-15-9-16 9 4-18L5 24l18-2Z"/></svg><svg class="dd s2" viewBox="0 0 60 60" fill="none" stroke="#1fb5c4" stroke-width="5" stroke-linejoin="round"><path d="m30 6 7 16 17 2-13 11 4 18-15-9-16 9 4-18L5 24l18-2Z"/></svg><svg class="dd s3" viewBox="0 0 60 60" fill="none" stroke="#ffc540" stroke-width="5" stroke-linejoin="round"><path d="m30 6 7 16 17 2-13 11 4 18-15-9-16 9 4-18L5 24l18-2Z"/></svg>
+  <div class="logos"><img src="img/logo-mashpianim.png" alt="משפיעני מורשת"><img src="img/logo-shalhevet.png" alt="שלהבות חב&quot;ד"></div>
   <img class="host" src="img/host_ok.webp" alt="">
-  <div class="say"><h2 class="ttl"><b>דרך ארץ</b></h2><div class="bub"><p><b>דרך ארץ</b> היא התנהגות ראויה ומכבדת כלפי אחרים, הכוללת מידות טובות כמו התחשבות, יושר, סבלנות ועזרה לזולת. דרך ארץ מתבטאת גם בנימוסים, בניקיון ובהרגלי התנהגות המקובלים בחברה.</p></div><button class="big" id="again">משחק חוזר</button></div>
+  <div class="say"><h2 class="ttl"><b style="font-size:1em">דרך ארץ</b></h2><svg class="dd wv" viewBox="0 0 220 30" fill="none" stroke="#513996" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18q16-20 32 0t32 0 32 0 32 0 32 0 32-4"/></svg><p><b>דרך ארץ</b> היא התנהגות ראויה ומכבדת כלפי אחרים, הכוללת מידות טובות כמו התחשבות, יושר, סבלנות ועזרה לזולת. דרך ארץ מתבטאת גם בנימוסים, בניקיון ובהרגלי התנהגות המקובלים בחברה.</p><button class="big" id="again">משחק חוזר</button></div>
 </div>
 <script>
 // הנוסח מילה במילה מהטיוטה "שבט 2- משחק מיון דיגיטלי". 1 = מבטא דרך ארץ, 0 = אינו מבטא דרך ארץ.
@@ -133,28 +139,28 @@ const ITEMS=[
  ["תלמיד צוחק על חבר שלא הצליח לענות על שאלה בכיתה.",0],
  ["תלמיד מוצא קלמר שאבד לחברו ומשאיר אותו לעצמו.",0]
 ];
-const COL=["#ffc83d","#4fd0c5","#ff8fb8","#7cc6ff","#a5dc5a","#ff9f5a","#b79bff"];
+const COL=["#f5195f","#513996","#ffc540","#1fb5c4","#b95c9f","#c3d92f","#f5195f"],BG=["#e6daf5","#ffe6a3","#fcd5e2","#c9ecf0"];
 const $=s=>document.querySelector(s),pic=k=>"img/c"+String(k+1).padStart(2,"0")+".webp";
 const card=$("#card"),fb=$("#fb"),yes=$("#binYes"),no=$("#binNo");
 let order=[],i=0,busy=false,timer,mute=false,ac;
 ITEMS.forEach((_,k)=>{new Image().src=pic(k);});new Image().src="img/host_think.webp";
 function tone(list){if(mute)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();list.forEach(([f,t,d,ty])=>{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=ty||"triangle";o.frequency.value=f;g.gain.setValueAtTime(.16,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d);});}catch(e){}}
 const yay=()=>tone([[523,0,.18],[659,.1,.18],[784,.2,.3]]),oops=()=>tone([[300,0,.2,"sine"],[230,.16,.3,"sine"]]),fan=()=>tone([[523,0,.2],[659,.15,.2],[784,.3,.2],[1047,.45,.6]]);
-$("#snd").onclick=()=>{mute=!mute;$("#snd").textContent=mute?"🔇":"🔊";};
+$("#snd").onclick=()=>{mute=!mute;$("#snd").classList.toggle("off",mute);};
 function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
 function confetti(x,y,n){for(let k=0;k<n;k++){const e=document.createElement("i");e.className="cf";e.style.cssText="left:"+x+"px;top:"+y+"px;background:"+COL[k%7];document.body.appendChild(e);const a=Math.random()*6.28,r=120+Math.random()*340;
  e.animate([{transform:"none",opacity:1},{transform:"translate("+Math.cos(a)*r+"px,"+(Math.sin(a)*r-140)+"px) rotate(400deg)",opacity:1,offset:.55},{transform:"translate("+Math.cos(a)*r*1.2+"px,"+(Math.sin(a)*r+420)+"px) rotate(900deg)",opacity:0}],{duration:1500+Math.random()*900,easing:"ease-out"}).onfinish=()=>e.remove();}}
 function stat(){$("#stars").innerHTML=ITEMS.map((_,k)=>'<i class="'+(k<i?"on":"")+'">★</i>').join("");$("#count").textContent="כרטיס "+Math.min(i+1,ITEMS.length)+" מתוך "+ITEMS.length;}
 function show(){card.style.transform="";if(i>=order.length){card.style.visibility="hidden";$("#end").classList.remove("hidden");fan();confetti(innerWidth/2,innerHeight/3,120);return;}
- const k=order[i];card.style.visibility="visible";card.style.setProperty("--c1",COL[i%7]);card.querySelector("img").src=pic(k);card.querySelector(".txt").textContent=ITEMS[k][0];card.classList.remove("in");card.offsetWidth;card.classList.add("in");stat();}
+ const k=order[i];card.style.visibility="visible";card.style.setProperty("--c1",BG[i%4]);card.querySelector("img").src=pic(k);card.querySelector(".txt").textContent=ITEMS[k][0];card.classList.remove("in");card.offsetWidth;card.classList.add("in");stat();}
 function say(ok,t,ms,then){clearTimeout(timer);fb.className=(ok?"ok":"no")+" show";fb.querySelector("img").src=ok?"img/host_ok.webp":"img/host_think.webp";fb.querySelector("div").textContent=t;timer=setTimeout(()=>{fb.classList.remove("show");then&&then();},ms);}
 function kick(b,c){b.classList.remove("yum","nope");b.offsetWidth;b.classList.add(c);}
 function answer(v){if(busy||i>=order.length)return;const k=order[i],bin=v?yes:no;card.classList.remove("in");
  if(ITEMS[k][1]===v){busy=true;const ch=bin.querySelector(".chest").getBoundingClientRect(),r=card.getBoundingClientRect(),from=card.style.transform||"none";card.style.transform="";const r0=card.getBoundingClientRect();
   const dx=ch.left+ch.width/2-(r0.left+r0.width/2),dy=ch.top+ch.height*.35-(r0.top+r0.height/2);
-  card.animate([{transform:from},{transform:"translate("+dx+"px,"+dy+"px) scale(.08) rotate("+(v?25:-25)+"deg)"}],{duration:480,easing:"ease-in"}).onfinish=()=>{card.style.visibility="hidden";kick(bin,"yum");yay();confetti(ch.left+ch.width/2,ch.top+ch.height*.3,40);
+  const an=card.animate([{transform:from},{transform:"translate("+dx+"px,"+dy+"px) scale(.08) rotate("+(v?25:-25)+"deg)"}],{duration:480,easing:"ease-in",fill:"forwards"});setTimeout(()=>{an.cancel();card.style.visibility="hidden";kick(bin,"yum");yay();confetti(ch.left+ch.width/2,ch.top+ch.height*.3,40);
    const s=document.createElement("span");s.title=ITEMS[k][0];s.innerHTML='<img alt="" src="'+pic(k)+'">';bin.querySelector(".list").appendChild(s);i++;stat();
-   say(true,v?"נכון! זה מעשה של דרך ארץ 👏":"נכון! זה לא מעשה של דרך ארץ",1500,()=>{busy=false;show();});};}
+   say(true,v?"נכון! זה מעשה של דרך ארץ 👏":"נכון! זה לא מעשה של דרך ארץ",1500,()=>{busy=false;show();});},480);}
  else{card.style.transform="";kick(bin,"nope");oops();say(false,"חשבו שוב: האם במעשה הזה יש התחשבות וכבוד כלפי אחרים?",2800);}}
 $("#bYes").onclick=()=>answer(1);$("#bNo").onclick=()=>answer(0);
 // גרירה (עכבר / מגע)
