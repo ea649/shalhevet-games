@@ -90,58 +90,70 @@ main{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:1vh 3vw}#cent
 #fb div{width:50vw;font-size:4.6vw;margin-bottom:16vh}#fb img{height:36vh;margin:0 -5vh -1vh}
 .screen .blob{right:-20vw;top:auto;bottom:-16vh;width:140vw;height:58vh}.screen .host{height:46vh;right:22vw;bottom:-3vh}.screen .say{left:6vw;right:6vw;width:auto;top:32vh}.screen .ttl{font-size:14.4vw}.screen .ttl b{font-size:.68em}.screen p{font-size:4.6vw;margin:2vh 0}.big{font-size:6.6vw;padding:1.9vh 8vw 1.7vh}.screen .wv{width:36vw}.s1,.s2,.s3{display:none}.screen .logos{width:auto;top:3vh}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+
+main,header{user-select:none;-webkit-user-select:none}
+main{display:flex;flex-direction:column;gap:1.2vh;align-items:stretch}
+#center{flex:1;height:auto;padding:0;min-height:0}
+#card{flex-direction:row;align-items:center;gap:3vw;width:min(76vw,150vh);height:100%;flex:none}
+#card .pic{flex:0 0 46%;height:100%}
+#card .txt{flex:1;min-height:0;padding:0;place-items:center start;text-align:right;font-size:min(5.2vh,2.8vw);line-height:1.3}
+#bins{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;flex:none}
+.bin{height:27vh;cursor:pointer}.bin:focus-visible{outline:4px solid var(--y);outline-offset:4px;border-radius:3vh}.bin:hover{transform:scale(1.02)}.bin.over{transform:scale(1.05)}
+.bin .in{inset:9% 5%;gap:1.2vh}.bin .sign{font-size:min(6vh,3.2vw)}
+.list{gap:.6vw}.list span{width:min(9vh,4.1vw)}
+#snd{left:2.4vw;bottom:31vh}
+.duo{position:absolute;right:2vw;bottom:5vh;display:flex;gap:1.4vw}
+.duo div{position:relative;width:18.5vw;height:74vh;border-radius:9vw;background:var(--b);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:2vh .4vw 2.4vh}
+.duo img{width:100%;flex:1;min-height:0;object-fit:contain}.duo span{font-family:TamlilBlack,Tamlil;font-size:min(6vh,3.4vw);line-height:1;color:var(--p)}
+.screen .say{width:50vw}.screen .ttl{font-size:min(11.5vh,6.2vw)}.screen p{font-size:min(4vh,2.2vw)}
+@media(max-aspect-ratio:1/1){#card{flex-direction:column;width:100%;gap:1vh}#card .pic{flex:1;width:100%;height:auto;min-height:0}#card .txt{flex:none;text-align:center;place-items:center;font-size:4.8vw}.bin{height:17vh}.bin .sign{font-size:5vw}.list span{width:6.4vw}#bins{gap:2.5vw}
+.duo{right:6vw;left:6vw;justify-content:center;bottom:2vh;gap:5vw}.duo div{width:34vw;height:36vh;border-radius:16vw}.duo span{font-size:7vw}.screen .say{width:auto;top:33vh}.screen .ttl{font-size:12vw}.screen p{font-size:4.4vw}}
 </style>
 </head>
 <body>
 <div class="bh">ב"ה</div>
 <div id="app">
   <header>
-    <div><h1 class="ttl">משימת מיון – <b>דרך ארץ או לא דרך ארץ?</b></h1><p id="inst">לפניכם מעשים מחיי היום-יום. מיינו את הדוגמאות הבאות למעשים המבטאים דרך ארץ, ולמעשים שאינם מבטאים דרך ארץ.</p><div class="score"><div id="count"></div><div id="stars"></div></div></div>
+    <div><h1 class="ttl">משימת מיון – <b>דרך ארץ או לא דרך ארץ?</b></h1><p id="inst">מי לדעתכם נוהג יותר בדרך ארץ, אלי או שירה? מיינו את המקרים וגלו.</p><div class="score"><div id="count"></div><div id="stars"></div></div></div>
     <div class="logos"><img src="img/logo-shalhevet.png" alt="שלהבות חב&quot;ד"><img src="img/logo-mashpianim.png" alt="משפיעני מורשת"></div>
   </header>
   <main>
-    <section class="bin" id="binYes" data-v="1"><svg class="chest" viewBox="0 0 400 440" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleX(-1)"><path fill="#513996" d="M62 14C150 2 262 4 344 16c34 5 48 26 50 62 5 82 4 168-2 246-3 36-22 52-56 55-46 4-96 6-146 6l-78 50c-7 4-13 0-11-8l11-45c-26-1-48-3-66-6-28-4-40-20-42-50C-2 246 0 160 6 76 8 40 26 19 62 14Z"/></svg><svg class="dd rays" viewBox="0 0 90 80" fill="none" stroke="#1fb5c4" stroke-width="8" stroke-linecap="round"><path d="M12 62 32 70M28 30 46 50M62 10 66 38"/></svg><div class="in"><div class="sign">מעשים המבטאים דרך ארץ</div><div class="list"></div></div></section>
-    <section id="center">
-      <svg class="dd arR" viewBox="0 0 150 80" fill="none" stroke="#513996" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 58C34 14 60 14 66 40c5 24-20 24-15 4C58 16 104 20 138 42M114 24l25 18-28 16"/></svg><svg class="dd arL" viewBox="0 0 150 80" fill="none" stroke="#f5195f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 58C34 14 60 14 66 40c5 24-20 24-15 4C58 16 104 20 138 42M114 24l25 18-28 16"/></svg>
-      <div id="card"><div class="pic"><img alt="" draggable="false"></div><div class="txt"></div></div>
-      <div class="btns"><button id="bYes">דרך ארץ</button><button id="bNo">לא דרך ארץ</button></div>
-      <div class="hint">גררו את הכרטיס לסל המתאים, או לחצו על אחד הכפתורים</div>
-    </section>
-    <section class="bin" id="binNo" data-v="0"><svg class="chest" viewBox="0 0 400 440" preserveAspectRatio="none" aria-hidden="true"><path fill="#f5195f" d="M62 14C150 2 262 4 344 16c34 5 48 26 50 62 5 82 4 168-2 246-3 36-22 52-56 55-46 4-96 6-146 6l-78 50c-7 4-13 0-11-8l11-45c-26-1-48-3-66-6-28-4-40-20-42-50C-2 246 0 160 6 76 8 40 26 19 62 14Z"/></svg><svg class="dd rays" viewBox="0 0 90 80" fill="none" stroke="#1fb5c4" stroke-width="8" stroke-linecap="round"><path d="M12 62 32 70M28 30 46 50M62 10 66 38"/></svg><div class="in"><div class="sign">מעשים שאינם מבטאים דרך ארץ</div><div class="list"></div></div></section>
+    <section id="center"><div id="card"><div class="pic"><img alt="" draggable="false"></div><div class="txt"></div></div></section>
+    <div class="hint">גררו את הכרטיס לסל המתאים, או לחצו על הסל</div>
+    <div id="bins"><section class="bin" id="binYes" data-v="1" role="button" tabindex="0" aria-label="דרך ארץ"><svg class="chest" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#513996" d="M40 10C150 2 262 3 362 11c20 3 31 16 32 34 4 40 3 74-1 108-3 20-16 31-36 33-100 9-210 8-316 1-20-2-33-14-35-33C1 118 1 82 5 44 7 24 20 13 40 10Z"/></svg><div class="in"><div class="sign">דרך ארץ</div><div class="list"></div></div></section><section class="bin" id="binBoth" data-v="2" role="button" tabindex="0" aria-label="גם וגם"><svg class="chest" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#0f8f9d" d="M40 10C150 2 262 3 362 11c20 3 31 16 32 34 4 40 3 74-1 108-3 20-16 31-36 33-100 9-210 8-316 1-20-2-33-14-35-33C1 118 1 82 5 44 7 24 20 13 40 10Z"/></svg><div class="in"><div class="sign">גם וגם</div><div class="list"></div></div></section><section class="bin" id="binNo" data-v="0" role="button" tabindex="0" aria-label="לא דרך ארץ"><svg class="chest" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#f5195f" d="M40 10C150 2 262 3 362 11c20 3 31 16 32 34 4 40 3 74-1 108-3 20-16 31-36 33-100 9-210 8-316 1-20-2-33-14-35-33C1 118 1 82 5 44 7 24 20 13 40 10Z"/></svg><div class="in"><div class="sign">לא דרך ארץ</div><div class="list"></div></div></section></div>
   </main>
 </div>
 <div id="fb" role="status"><img alt=""><div></div></div>
 <button id="snd" aria-label="צלילים"><svg viewBox="0 0 24 24" fill="none" stroke="#513996" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path fill="#513996" d="M4 9h4l5-4v14l-5-4H4Z"/><path class="w" d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg></button>
 <div class="screen" id="start" style="--c:#c9a3dd"><div class="blob"></div><svg class="dd s1" viewBox="0 0 60 60" fill="none" stroke="#f5195f" stroke-width="5" stroke-linejoin="round"><path d="m30 6 7 16 17 2-13 11 4 18-15-9-16 9 4-18L5 24l18-2Z"/></svg><svg class="dd s2" viewBox="0 0 60 60" fill="none" stroke="#1fb5c4" stroke-width="5" stroke-linejoin="round"><path d="m30 6 7 16 17 2-13 11 4 18-15-9-16 9 4-18L5 24l18-2Z"/></svg><svg class="dd s3" viewBox="0 0 60 60" fill="none" stroke="#ffc540" stroke-width="5" stroke-linejoin="round"><path d="m30 6 7 16 17 2-13 11 4 18-15-9-16 9 4-18L5 24l18-2Z"/></svg>
   <div class="logos"><img src="img/logo-mashpianim.png" alt="משפיעני מורשת"><img src="img/logo-shalhevet.png" alt="שלהבות חב&quot;ד"></div>
-  <img class="host" src="img/host_ok.webp" alt="">
-  <div class="say"><h2 class="ttl">משימת מיון – <b>דרך ארץ או לא דרך ארץ?</b></h2><svg class="dd wv" viewBox="0 0 220 30" fill="none" stroke="#513996" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18q16-20 32 0t32 0 32 0 32 0 32 0 32-4"/></svg><p>לפניכם מעשים מחיי היום-יום. מיינו את הדוגמאות הבאות למעשים המבטאים דרך ארץ, ולמעשים שאינם מבטאים דרך ארץ.</p><button class="big" id="go">מתחילים!</button></div>
+  <div class="duo"><div style="--b:#c9ecf0"><img src="img/eli.webp" alt="אלי"><span>אלי</span></div><div style="--b:#fcd5e2"><img src="img/shira.webp" alt="שירה"><span>שירה</span></div></div>
+  <div class="say"><h2 class="ttl">משימת מיון – <b>דרך ארץ או לא דרך ארץ?</b></h2><svg class="dd wv" viewBox="0 0 220 30" fill="none" stroke="#513996" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18q16-20 32 0t32 0 32 0 32 0 32 0 32-4"/></svg><p>כולנו משתדלים להתנהג בדרך ארץ, ולפעמים גם טועים.<br><b>שערו:</b> מי לדעתכם נוהג יותר בדרך ארץ, אלי או שירה?<br>מיינו את המקרים וגלו.</p><button class="big" id="go">מתחילים!</button></div>
 </div>
 <div class="screen hidden" id="end" style="--c:#ffc540"><div class="blob"></div><svg class="dd s1" viewBox="0 0 60 60" fill="none" stroke="#f5195f" stroke-width="5" stroke-linejoin="round"><path d="m30 6 7 16 17 2-13 11 4 18-15-9-16 9 4-18L5 24l18-2Z"/></svg><svg class="dd s2" viewBox="0 0 60 60" fill="none" stroke="#1fb5c4" stroke-width="5" stroke-linejoin="round"><path d="m30 6 7 16 17 2-13 11 4 18-15-9-16 9 4-18L5 24l18-2Z"/></svg><svg class="dd s3" viewBox="0 0 60 60" fill="none" stroke="#ffc540" stroke-width="5" stroke-linejoin="round"><path d="m30 6 7 16 17 2-13 11 4 18-15-9-16 9 4-18L5 24l18-2Z"/></svg>
   <div class="logos"><img src="img/logo-mashpianim.png" alt="משפיעני מורשת"><img src="img/logo-shalhevet.png" alt="שלהבות חב&quot;ד"></div>
-  <img class="host" src="img/host_ok.webp" alt="">
-  <div class="say"><h2 class="ttl"><b style="font-size:1em">דרך ארץ</b></h2><svg class="dd wv" viewBox="0 0 220 30" fill="none" stroke="#513996" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18q16-20 32 0t32 0 32 0 32 0 32 0 32-4"/></svg><p><b>דרך ארץ</b> היא התנהגות ראויה ומכבדת כלפי אחרים, הכוללת מידות טובות כמו התחשבות, יושר, סבלנות ועזרה לזולת. דרך ארץ מתבטאת גם בנימוסים, בניקיון ובהרגלי התנהגות המקובלים בחברה.</p><button class="big" id="again">משחק חוזר</button></div>
+  <div class="duo"><div style="--b:#c9ecf0"><img src="img/eli.webp" alt="אלי"><span>אלי</span></div><div style="--b:#fcd5e2"><img src="img/shira.webp" alt="שירה"><span>שירה</span></div></div>
+  <div class="say"><h2 class="ttl">גם אלי <b>וגם שירה</b></h2><svg class="dd wv" viewBox="0 0 220 30" fill="none" stroke="#513996" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18q16-20 32 0t32 0 32 0 32 0 32 0 32-4"/></svg><p>לשניהם 3 מעשים של דרך ארץ. גם אלי וגם שירה משתדלים, וגם הם טועים לפעמים.<br><b>בחרו מקרה אחד</b> שבו אלי או שירה טעו. מה הייתם מציעים להם לעשות אחרת?</p><button class="big" id="again">משחק חוזר</button></div>
 </div>
 <script>
-// הנוסח מילה במילה מהטיוטה "שבט 2- משחק מיון דיגיטלי". 1 = מבטא דרך ארץ, 0 = אינו מבטא דרך ארץ.
+// 1 = דרך ארץ, 0 = לא דרך ארץ, 2 = גם וגם. שדה שלישי: איור.
 const ITEMS=[
- ["ילד רואה תלמיד חדש עומד לבדו בהפסקה ומזמין אותו להצטרף למשחק.",1],
- ["ילדה מבחינה שאמא שלה עסוקה ומציעה לעזור לה בלי שהתבקשה.",1],
- ["שני חברים רבים, וילד שלישי מנסה לפייס ביניהם.",1],
- ["ילדה מפנה את מקומה באוטובוס לאישה מבוגרת.",1],
- ["ילד כועס על אחיו, אבל בוחר להסביר לו בנחת מה הפריע לו.",1],
- ["ילדה מקשיבה בסבלנות לחברה, גם כשהיא אינה מסכימה עם דבריה.",1],
- ["ילד ממתין עד שכולם יקבלו את האוכל לפני שהוא מתחיל לאכול.",1],
- ["תלמיד מקפיד לשטוף ידיים אחרי השירותים ולשמור על ניקיון המקום.",1],
- ["ילדה אוכלת בפה סגור ואינה מדברת כשהפה שלה מלא.",1],
- ["תלמיד מתפרץ לדברי חברו כי הוא בטוח שהתשובה שלו נכונה יותר.",0],
- ["תלמיד שומע שמועה מביכה על חבר וממהר לספר אותה לאחרים.",0],
- ["תלמיד צוחק על חבר שלא הצליח לענות על שאלה בכיתה.",0],
- ["תלמיד מוצא קלמר שאבד לחברו ומשאיר אותו לעצמו.",0]
+ ["בבוקר גשום אלי עובר ליד השומר בשער. הוא עוצר, אומר לו בוקר טוב ומודה לו על השמירה.",1,"e1"],
+ ["המורה טעתה בתאריך שעל הלוח. אלי מחכה להפסקה, ניגש אליה ואומר לה בשקט.",1,"e2"],
+ ["אלי ניצח במשחק. לפני שהוא חוגג, הוא ניגש ליריב ואומר לו: \"שיחקת מצוין\".",1,"e3"],
+ ["סבא מתחיל לספר סיפור שאלי כבר מכיר. אלי נאנח ואומר: \"סבא, כבר סיפרת לי את זה\".",0,"e4"],
+ ["חבר שלח לאלי הודעה אישית. אלי מעביר אותה לקבוצה הכיתתית וכותב: \"רק בצחוק\".",0,"e5"],
+ ["אלי קבע עם חבר בארבע. בדרך הוא עזר לשכנה לסחוב סלים, ואיחר בחצי שעה בלי להודיע.",2,"e6"],
+ ["חברה מספרת לשירה בהתלהבות על ספר ששירה כבר קראה. שירה מקשיבה ולא מגלה את הסוף.",1,"s1"],
+ ["שירה לא מסכימה עם חברתה. היא נותנת לה לסיים, ורק אז אומרת בנחת מה היא חושבת.",1,"s2"],
+ ["בנות מרכלות על ילדה מהכיתה. שירה לא מצטרפת, ומעבירה את השיחה לנושא אחר.",1,"s3"],
+ ["שירה פותחת מתנה מדודה שלה ואומרת מיד: \"אבל כבר יש לי כזה\".",0,"s4"],
+ ["אמא מדברת בטלפון. שירה קוראת לה שוב ושוב עד שאמא מפסיקה את השיחה ועונה לה.",0,"s5"],
+ ["חברה שואלת את שירה מה דעתה על הציור שלה. שירה עונה לה ליד כולן: \"האמת? הוא לא הצליח לך\".",0,"s6"]
 ];
 const COL=["#f5195f","#513996","#ffc540","#1fb5c4","#b95c9f","#c3d92f","#f5195f"],BG=["#e6daf5","#ffe6a3","#fcd5e2","#c9ecf0"];
-const $=s=>document.querySelector(s),pic=k=>"img/c"+String(k+1).padStart(2,"0")+".webp";
-const card=$("#card"),fb=$("#fb"),yes=$("#binYes"),no=$("#binNo");
+const $=s=>document.querySelector(s),pic=k=>"img/"+ITEMS[k][2]+".webp";
+const card=$("#card"),fb=$("#fb"),bins=[...document.querySelectorAll(".bin")];
 let order=[],i=0,busy=false,timer,mute=false,ac;
 ITEMS.forEach((_,k)=>{new Image().src=pic(k);});new Image().src="img/host_think.webp";
 function tone(list){if(mute)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();list.forEach(([f,t,d,ty])=>{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=ty||"triangle";o.frequency.value=f;g.gain.setValueAtTime(.16,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d);});}catch(e){}}
@@ -155,20 +167,20 @@ function show(){card.style.transform="";if(i>=order.length){card.style.visibilit
  const k=order[i];card.style.visibility="visible";card.style.setProperty("--c1",BG[i%4]);card.querySelector("img").src=pic(k);card.querySelector(".txt").textContent=ITEMS[k][0];card.classList.remove("in");card.offsetWidth;card.classList.add("in");stat();}
 function say(ok,t,ms,then){clearTimeout(timer);fb.className=(ok?"ok":"no")+" show";fb.querySelector("img").src=ok?"img/host_ok.webp":"img/host_think.webp";fb.querySelector("div").textContent=t;timer=setTimeout(()=>{fb.classList.remove("show");then&&then();},ms);}
 function kick(b,c){b.classList.remove("yum","nope");b.offsetWidth;b.classList.add(c);}
-function answer(v){if(busy||i>=order.length)return;const k=order[i],bin=v?yes:no;card.classList.remove("in");
+function answer(v){if(busy||i>=order.length)return;const k=order[i],bin=bins.find(b=>+b.dataset.v===v);card.classList.remove("in");
  if(ITEMS[k][1]===v){busy=true;const ch=bin.querySelector(".chest").getBoundingClientRect(),r=card.getBoundingClientRect(),from=card.style.transform||"none";card.style.transform="";const r0=card.getBoundingClientRect();
-  const dx=ch.left+ch.width/2-(r0.left+r0.width/2),dy=ch.top+ch.height*.35-(r0.top+r0.height/2);
-  const an=card.animate([{transform:from},{transform:"translate("+dx+"px,"+dy+"px) scale(.08) rotate("+(v?25:-25)+"deg)"}],{duration:480,easing:"ease-in",fill:"forwards"});setTimeout(()=>{an.cancel();card.style.visibility="hidden";kick(bin,"yum");yay();confetti(ch.left+ch.width/2,ch.top+ch.height*.3,40);
+  const dx=ch.left+ch.width/2-(r0.left+r0.width/2),dy=ch.top+ch.height*.4-(r0.top+r0.height/2);
+  const an=card.animate([{transform:from},{transform:"translate("+dx+"px,"+dy+"px) scale(.08) rotate("+[-25,25,0][v]+"deg)"}],{duration:480,easing:"ease-in",fill:"forwards"});setTimeout(()=>{an.cancel();card.style.visibility="hidden";kick(bin,"yum");yay();confetti(ch.left+ch.width/2,ch.top+ch.height*.3,40);
    const s=document.createElement("span");s.title=ITEMS[k][0];s.innerHTML='<img alt="" src="'+pic(k)+'">';bin.querySelector(".list").appendChild(s);i++;stat();
-   say(true,v?"נכון! זה מעשה של דרך ארץ 👏":"נכון! זה לא מעשה של דרך ארץ",1500,()=>{busy=false;show();});},480);}
+   say(true,["נכון! זה לא מעשה של דרך ארץ","נכון! זה מעשה של דרך ארץ","נכון! אלי עזר לשכנה, אבל החבר חיכה ולא ידע למה"][v],v===2?3200:1500,()=>{busy=false;show();});},480);}
  else{card.style.transform="";kick(bin,"nope");oops();say(false,"חשבו שוב: האם במעשה הזה יש התחשבות וכבוד כלפי אחרים?",2800);}}
-$("#bYes").onclick=()=>answer(1);$("#bNo").onclick=()=>answer(0);
+bins.forEach(b=>{b.onclick=()=>answer(+b.dataset.v);b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();b.click();}};});
 // גרירה (עכבר / מגע)
 let d=null;
-const over=(x,y)=>[yes,no].find(b=>{const r=b.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;});
+const over=(x,y)=>bins.find(b=>{const r=b.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;});
 card.addEventListener("pointerdown",e=>{if(busy)return;d=[e.clientX,e.clientY];card.classList.remove("in");card.classList.add("drag");card.setPointerCapture(e.pointerId);});
-card.addEventListener("pointermove",e=>{if(!d)return;const x=e.clientX-d[0],y=e.clientY-d[1];card.style.transform="translate("+x+"px,"+y+"px) rotate("+x/45+"deg) scale(.8)";const b=over(e.clientX,e.clientY);[yes,no].forEach(q=>q.classList.toggle("over",q===b));});
-function drop(e){if(!d)return;d=null;card.classList.remove("drag");[yes,no].forEach(q=>q.classList.remove("over"));const b=e.type==="pointerup"&&over(e.clientX,e.clientY);if(b)answer(+b.dataset.v);else card.style.transform="";}
+card.addEventListener("pointermove",e=>{if(!d)return;const x=e.clientX-d[0],y=e.clientY-d[1];card.style.transform="translate("+x+"px,"+y+"px) rotate("+x/45+"deg) scale(.8)";const b=over(e.clientX,e.clientY);bins.forEach(q=>q.classList.toggle("over",q===b));});
+function drop(e){if(!d)return;d=null;card.classList.remove("drag");bins.forEach(q=>q.classList.remove("over"));const b=e.type==="pointerup"&&over(e.clientX,e.clientY);if(b)answer(+b.dataset.v);else card.style.transform="";}
 card.addEventListener("pointerup",drop);card.addEventListener("pointercancel",drop);
 function start(){clearTimeout(timer);fb.className="";order=shuffle(ITEMS.map((_,k)=>k));i=0;busy=false;document.querySelectorAll(".list").forEach(l=>l.innerHTML="");$("#start").classList.add("hidden");$("#end").classList.add("hidden");show();}
 $("#go").onclick=start;$("#again").onclick=start;stat();
