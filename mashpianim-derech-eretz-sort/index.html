@@ -108,6 +108,21 @@ main{display:flex;flex-direction:column;gap:1.2vh;align-items:stretch}
 .screen .say{width:50vw}.screen .ttl{font-size:min(11.5vh,6.2vw)}.screen p{font-size:min(4vh,2.2vw)}
 @media(max-aspect-ratio:1/1){#card{flex-direction:column;width:100%;gap:1vh}#card .pic{flex:1;width:100%;height:auto;min-height:0}#card .txt{flex:none;text-align:center;place-items:center;font-size:4.8vw}.bin{height:17vh}.bin .sign{font-size:5vw}.list span{width:6.4vw}#bins{gap:2.5vw}
 .duo{right:6vw;left:6vw;justify-content:center;bottom:2vh;gap:5vw}.duo div{width:34vw;height:36vh;border-radius:16vw}.duo span{font-size:7vw}.screen .say{width:auto;top:33vh}.screen .ttl{font-size:12vw}.screen p{font-size:4.4vw}}
+
+.side{flex:none;position:relative}
+#meter{position:absolute;left:0;top:calc(100% + 1.9vh);display:flex;align-items:center;gap:.8vw;font-weight:700;color:var(--p)}
+#meter .face{width:min(8.4vh,4.7vw);aspect-ratio:1;border-radius:50%;background-color:var(--b);background-repeat:no-repeat;box-shadow:0 0 0 .35vh var(--k);transition:transform .35s,box-shadow .35s;flex:none}
+#mE .face{background-image:url(img/eli.webp);background-size:185%;background-position:60% 0}#mS .face{background-image:url(img/shira.webp);background-size:175%;background-position:61% 0}
+#meter .lead .face{transform:scale(1.1);box-shadow:0 0 0 .7vh var(--y)}
+#meter .who{display:flex;align-items:center;gap:1.1vw}
+#meter .nm{display:flex;justify-content:space-between;font-size:min(2.9vh,1.6vw);line-height:1.15}
+#meter .bar{width:8.4vw;height:2.3vh;margin-top:.4vh;border-radius:2vh;background:#dcd3ee;overflow:hidden}
+#meter .bar i{display:block;height:100%;width:0;border-radius:2vh;background:var(--k);transition:width .6s cubic-bezier(.2,1.3,.5,1)}
+#meter .mid{width:11vw;text-align:center;line-height:1.15}
+#meter .mid small{display:block;font-size:min(2.2vh,1.25vw);font-weight:500;color:var(--m)}
+#meter .mid b{display:block;font-size:min(3.2vh,1.8vw);white-space:nowrap}
+#meter.up .mid b{animation:pop .45s}
+@media(max-aspect-ratio:1/1){.side{order:-1;width:100%}#meter{position:static;margin-top:1.6vh;width:100%;justify-content:space-between;gap:2vw}#meter .who{gap:3vw}#meter .face{width:9.4vw}#meter .nm{font-size:3.8vw}#meter .bar{width:17vw;height:1.3vh}#meter .mid{width:auto}#meter .mid small{font-size:3vw}#meter .mid b{font-size:4.2vw}}
 </style>
 </head>
 <body>
@@ -115,7 +130,8 @@ main{display:flex;flex-direction:column;gap:1.2vh;align-items:stretch}
 <div id="app">
   <header>
     <div><h1 class="ttl">משימת מיון – <b>דרך ארץ או לא דרך ארץ?</b></h1><p id="inst">מי לדעתכם נוהג יותר בדרך ארץ, אלי או שירה? מיינו את המקרים וגלו.</p><div class="score"><div id="count"></div><div id="stars"></div></div></div>
-    <div class="logos"><img src="img/logo-shalhevet.png" alt="שלהבות חב&quot;ד"><img src="img/logo-mashpianim.png" alt="משפיעני מורשת"></div>
+    <div class="side"><div class="logos"><img src="img/logo-shalhevet.png" alt="שלהבות חב&quot;ד"><img src="img/logo-mashpianim.png" alt="משפיעני מורשת"></div>
+      <div id="meter" role="status"><div class="who" id="mE" style="--k:#1fb5c4;--b:#c9ecf0"><div class="face"></div><div><div class="nm"><span>אלי</span><span class="n">0</span></div><div class="bar"><i></i></div></div></div><div class="mid"><small>מד דרך ארץ</small><b>מי מוביל?</b></div><div class="who" id="mS" style="--k:#f5195f;--b:#fcd5e2"><div><div class="nm"><span>שירה</span><span class="n">0</span></div><div class="bar"><i></i></div></div><div class="face"></div></div></div></div>
   </header>
   <main>
     <section id="center"><div id="card"><div class="pic"><img alt="" draggable="false"></div><div class="txt"></div></div></section>
@@ -163,6 +179,10 @@ function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random
 function confetti(x,y,n){for(let k=0;k<n;k++){const e=document.createElement("i");e.className="cf";e.style.cssText="left:"+x+"px;top:"+y+"px;background:"+COL[k%7];document.body.appendChild(e);const a=Math.random()*6.28,r=120+Math.random()*340;
  e.animate([{transform:"none",opacity:1},{transform:"translate("+Math.cos(a)*r+"px,"+(Math.sin(a)*r-140)+"px) rotate(400deg)",opacity:1,offset:.55},{transform:"translate("+Math.cos(a)*r*1.2+"px,"+(Math.sin(a)*r+420)+"px) rotate(900deg)",opacity:0}],{duration:1500+Math.random()*900,easing:"ease-out"}).onfinish=()=>e.remove();}}
 function stat(){$("#stars").innerHTML=ITEMS.map((_,k)=>'<i class="'+(k<i?"on":"")+'">★</i>').join("");$("#count").textContent="כרטיס "+Math.min(i+1,ITEMS.length)+" מתוך "+ITEMS.length;}
+// מד: מעשי דרך ארץ בלבד (סל 1) שמוינו נכון
+const TOT=ITEMS.filter(x=>x[1]===1&&x[2][0]==="e").length;let pts={e:0,s:0};
+function meter(){const {e,s}=pts,m=$("#meter");[["#mE",e,s],["#mS",s,e]].forEach(([q,a,b])=>{const w=$(q);w.querySelector(".n").textContent=a;w.querySelector("i").style.width=Math.min(100,a/TOT*100)+"%";w.classList.toggle("lead",a>b);});
+ m.querySelector("b").textContent=e+s===0?"מי מוביל?":e===s?"שוויון":e>s?"אלי מוביל":"שירה מובילה";m.classList.remove("up");m.offsetWidth;if(e+s)m.classList.add("up");}
 function show(){card.style.transform="";if(i>=order.length){card.style.visibility="hidden";$("#end").classList.remove("hidden");fan();confetti(innerWidth/2,innerHeight/3,120);return;}
  const k=order[i];card.style.visibility="visible";card.style.setProperty("--c1",BG[i%4]);card.querySelector("img").src=pic(k);card.querySelector(".txt").textContent=ITEMS[k][0];card.classList.remove("in");card.offsetWidth;card.classList.add("in");stat();}
 function say(ok,t,ms,then){clearTimeout(timer);fb.className=(ok?"ok":"no")+" show";fb.querySelector("img").src=ok?"img/host_ok.webp":"img/host_think.webp";fb.querySelector("div").textContent=t;timer=setTimeout(()=>{fb.classList.remove("show");then&&then();},ms);}
@@ -171,7 +191,7 @@ function answer(v){if(busy||i>=order.length)return;const k=order[i],bin=bins.fin
  if(ITEMS[k][1]===v){busy=true;const ch=bin.querySelector(".chest").getBoundingClientRect(),r=card.getBoundingClientRect(),from=card.style.transform||"none";card.style.transform="";const r0=card.getBoundingClientRect();
   const dx=ch.left+ch.width/2-(r0.left+r0.width/2),dy=ch.top+ch.height*.4-(r0.top+r0.height/2);
   const an=card.animate([{transform:from},{transform:"translate("+dx+"px,"+dy+"px) scale(.08) rotate("+[-25,25,0][v]+"deg)"}],{duration:480,easing:"ease-in",fill:"forwards"});setTimeout(()=>{an.cancel();card.style.visibility="hidden";kick(bin,"yum");yay();confetti(ch.left+ch.width/2,ch.top+ch.height*.3,40);
-   const s=document.createElement("span");s.title=ITEMS[k][0];s.innerHTML='<img alt="" src="'+pic(k)+'">';bin.querySelector(".list").appendChild(s);i++;stat();
+   const s=document.createElement("span");s.title=ITEMS[k][0];s.innerHTML='<img alt="" src="'+pic(k)+'">';bin.querySelector(".list").appendChild(s);i++;stat();if(v===1){pts[ITEMS[k][2][0]]++;meter();}
    say(true,["נכון! זה לא מעשה של דרך ארץ","נכון! זה מעשה של דרך ארץ","נכון! אלי עזר לשכנה, אבל החבר חיכה ולא ידע למה"][v],v===2?3200:1500,()=>{busy=false;show();});},480);}
  else{card.style.transform="";kick(bin,"nope");oops();say(false,"חשבו שוב: האם במעשה הזה יש התחשבות וכבוד כלפי אחרים?",2800);}}
 bins.forEach(b=>{b.onclick=()=>answer(+b.dataset.v);b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();b.click();}};});
@@ -182,7 +202,7 @@ card.addEventListener("pointerdown",e=>{if(busy)return;d=[e.clientX,e.clientY];c
 card.addEventListener("pointermove",e=>{if(!d)return;const x=e.clientX-d[0],y=e.clientY-d[1];card.style.transform="translate("+x+"px,"+y+"px) rotate("+x/45+"deg) scale(.8)";const b=over(e.clientX,e.clientY);bins.forEach(q=>q.classList.toggle("over",q===b));});
 function drop(e){if(!d)return;d=null;card.classList.remove("drag");bins.forEach(q=>q.classList.remove("over"));const b=e.type==="pointerup"&&over(e.clientX,e.clientY);if(b)answer(+b.dataset.v);else card.style.transform="";}
 card.addEventListener("pointerup",drop);card.addEventListener("pointercancel",drop);
-function start(){clearTimeout(timer);fb.className="";order=shuffle(ITEMS.map((_,k)=>k));i=0;busy=false;document.querySelectorAll(".list").forEach(l=>l.innerHTML="");$("#start").classList.add("hidden");$("#end").classList.add("hidden");show();}
+function start(){clearTimeout(timer);fb.className="";order=shuffle(ITEMS.map((_,k)=>k));i=0;busy=false;pts={e:0,s:0};meter();document.querySelectorAll(".list").forEach(l=>l.innerHTML="");$("#start").classList.add("hidden");$("#end").classList.add("hidden");show();}
 $("#go").onclick=start;$("#again").onclick=start;stat();
 </script>
 </body>
