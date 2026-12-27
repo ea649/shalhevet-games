@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>שיעור גמיש – שלהבות חב"ד</title>
+
+<style>
+@font-face{font-family:'Tamlil';src:url(../fonts/FbTamlil-Regular.otf) format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'Tamlil';src:url(../fonts/FbTamlil-Medium.otf) format('opentype');font-weight:500;font-display:swap}
+@font-face{font-family:'Tamlil';src:url(../fonts/FbTamlil-Bold.otf) format('opentype');font-weight:700;font-display:swap}
+@font-face{font-family:'TamlilCond';src:url(../fonts/FbTamlilCondensed-Black.otf) format('opentype');font-weight:900;font-display:swap}
+
+:root{
+  --indigo:#513996; --navy:#2B1F66; --magenta:#AA479A; --pink:#EE2F62; --cyan:#1EBCD7;
+  --gold:#FFD43B; --gold-ink:#7A3B00; --star:#E8590C; --ink:#1B1533; --muted:#6B6486;
+  --g-brand:linear-gradient(120deg,#00C6FF 0%,#6A3BFF 50%,#F107A3 100%);
+  --shadow:0 14px 28px -18px rgba(0,40,80,.55);
+  --gut:clamp(14px,2.2vw,36px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{font-family:'Tamlil','Segoe UI',Arial,sans-serif;font-weight:500;color:var(--ink);background:#F4F6FB;
+  padding:clamp(8px,1.6vh,18px) var(--gut) clamp(10px,2vh,22px);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.page{margin:0 auto;display:grid;gap:clamp(8px,1.4vh,14px)}
+button,input{font-family:'Tamlil',sans-serif}
+.sv{width:.95em;height:.95em;vertical-align:-.12em;flex:none}
+
+/* ---------- toolbar ---------- */
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.tools .logo{height:clamp(34px,5.6vh,60px);width:auto}
+.logos{display:flex;align-items:center;gap:clamp(10px,1.2vw,18px)}
+.logos .sep{width:2px;align-self:stretch;margin:6px 0;background:#DCE3EE;border-radius:2px}
+.tools .logo.prog{height:clamp(46px,7.6vh,84px)}
+.tools .btns{display:flex;flex-wrap:wrap;gap:8px}
+.tb{border:0;background:#fff;color:var(--navy);border-radius:999px;padding:8px 18px;font:700 16px 'Tamlil',sans-serif;cursor:pointer;
+  box-shadow:0 6px 16px -6px rgba(8,58,110,.35);transition:.18s}
+.tb:hover{transform:translateY(-2px);box-shadow:0 12px 22px -8px rgba(8,58,110,.45)}
+.tb.main{background:var(--g-brand);color:#fff;box-shadow:0 10px 24px -8px rgba(106,59,255,.6)}
+body.present .tools .btns .edit-only{display:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;
+  padding:10px 18px;border-radius:12px;font-size:16px;transition:.3s;z-index:50;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- the board ---------- */
+.stage{position:relative;border-radius:34px;padding:clamp(14px,2.2vh,24px) clamp(16px,1.8vw,34px) clamp(14px,2vh,22px);
+  background:linear-gradient(180deg,#22BDD8 0%,#5CCDE3 35%,#BCEAF4 75%,#E6F8FC 100%);
+  display:flex;flex-direction:column;gap:clamp(12px,2vh,20px);box-shadow:0 20px 40px -24px rgba(20,60,110,.5)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.tt{display:flex;flex-direction:column;gap:clamp(8px,1.3vh,14px);align-items:flex-start;min-width:0}
+.title{background:var(--pink);color:#fff;font:900 clamp(38px,6.4vh,64px)/1 'TamlilCond','Tamlil',sans-serif;
+  padding:.18em .5em .22em;border-radius:22px;box-shadow:0 10px 24px -10px rgba(150,10,60,.6)}
+/* the children's instruction – with nikud, in Tamlil Bold (TamlilCond does not show every nikud mark) */
+.steps{display:flex;flex-wrap:wrap;gap:8px 12px;list-style:none}
+.steps li{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.94);border-radius:999px;padding:5px 8px 6px 18px;
+  font:700 clamp(19px,2.7vh,28px)/1.25 'Tamlil',sans-serif;color:#0E2A47;box-shadow:0 8px 18px -12px rgba(0,40,80,.5)}
+.steps li b{width:1.45em;height:1.45em;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;
+  font:700 .8em/1 'Tamlil',sans-serif;flex:none}
+.steps li.must{background:var(--gold);color:var(--gold-ink)}
+.steps li.must b{background:var(--gold-ink)}
+.steps li.must .sv{color:var(--star)}
+.steps li[hidden]{display:none}
+
+/* ---------- timer ---------- */
+.timer{display:flex;align-items:center;gap:clamp(10px,1.2vw,18px);background:#fff;border-radius:999px;padding:10px 26px 10px 10px;
+  box-shadow:0 10px 24px -12px rgba(0,40,80,.45);flex:none}
+.dial{position:relative;flex:none;width:clamp(130px,23vh,250px);aspect-ratio:1;cursor:pointer}
+.dial svg{width:100%;height:100%;display:block;overflow:visible}
+.dial .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.dial .time{font:700 clamp(36px,6.6vh,72px)/1 'Tamlil',sans-serif;font-variant-numeric:tabular-nums;direction:ltr;color:var(--navy)}
+#ring{transition:stroke-dashoffset .95s linear}
+.timer.run #glow{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.timer.end .dial{animation:shake .6s ease 6}
+.timer.end .time{color:var(--pink)}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.tside{display:flex;flex-direction:column;align-items:center;gap:8px}
+.tctl{display:flex;gap:8px}
+.tctl button{border:0;border-radius:999px;padding:7px 15px;cursor:pointer;font:700 17px 'Tamlil',sans-serif;white-space:nowrap;
+  background:#EEF2FA;color:var(--navy)}
+.tctl button.go{background:var(--g-brand);color:#fff;min-width:92px}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:30px;height:30px;border-radius:50%;border:0;cursor:pointer;font:700 20px/1 'Tamlil',sans-serif;color:var(--indigo);background:#EDE7FA}
+.stepper button:disabled{opacity:.35;cursor:default}
+.stepper .val{white-space:nowrap;font:700 17px 'Tamlil',sans-serif}
+.stepper input{width:38px;border:0;background:transparent;text-align:center;font:inherit;color:inherit;border-bottom:2px solid #D8D1EE;-moz-appearance:textfield}
+.stepper input::-webkit-inner-spin-button{-webkit-appearance:none}
+.timer.run .stepper,.timer.run #resetBtn,body.present #resetBtn,body.present .stepper{display:none}
+
+/* ---------- stations ---------- */
+.cols{display:grid;grid-template-columns:repeat(var(--cols,6),minmax(0,1fr)) 64px;gap:clamp(12px,1.3vw,22px);align-items:stretch;padding-top:14px}
+body.present .cols{grid-template-columns:repeat(var(--cols,6),minmax(0,1fr))}
+.card{position:relative;background:#fff;border-radius:26px;display:flex;flex-direction:column;align-items:center;min-width:0;
+  padding:clamp(18px,2.6vh,30px) 12px 12px;box-shadow:var(--shadow);container:st/inline-size;transition:box-shadow .25s}
+.card.must{box-shadow:0 0 0 6px var(--gold),var(--shadow)}
+.badge{position:absolute;top:-17px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;white-space:nowrap;
+  background:var(--gold);color:var(--gold-ink);font:700 clamp(16px,2.3vh,23px)/1.2 'Tamlil',sans-serif;padding:5px 16px 6px;border-radius:999px;
+  box-shadow:0 6px 14px -6px rgba(120,60,0,.6);z-index:3}
+.badge .sv{color:var(--star)}
+.num{position:absolute;top:12px;right:14px;width:34px;height:34px;border-radius:50%;background:#EAF7FB;color:#0E7E95;
+  font:900 21px/34px 'TamlilCond','Tamlil',sans-serif;text-align:center}
+.del{position:absolute;top:10px;left:12px;width:28px;height:28px;border-radius:50%;border:0;cursor:pointer;background:#F1EEF8;color:var(--muted);
+  font:700 18px/1 'Tamlil',sans-serif;opacity:0;transition:.15s;z-index:4}
+.card:hover .del,.del:focus{opacity:1}
+.del:hover{background:var(--pink);color:#fff}
+@media (hover:none){.del{opacity:1}}
+/* activity picture */
+.act{width:100%;height:clamp(80px,13vh,160px);border:0;background:none;cursor:pointer;border-radius:20px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:background .15s}
+.editing .act:hover{background:#F8F6FE}
+.act .big{height:100%;width:auto;max-width:100%;object-fit:contain;display:block;filter:drop-shadow(0 8px 10px rgba(40,30,90,.12))}
+.act.none{border:3px dashed #D8D1EE;color:var(--muted);font:700 16px 'Tamlil',sans-serif}
+.act.none .plus{width:36px;height:36px;border-radius:50%;background:var(--g-brand);color:#fff;display:flex;align-items:center;justify-content:center;font:700 26px/1 'Tamlil',sans-serif}
+body.present .act.none{visibility:hidden}
+body.present .act{cursor:default}
+/* station title – Tamlil Bold so the automatic nikud shows fully */
+.ttl{display:block;width:100%;text-align:center;color:var(--navy);font:700 clamp(20px,min(3.4vh,13cqi),36px)/1.25 'Tamlil',sans-serif;
+  padding:6px 4px 2px;min-height:1.5em;outline:none;border-radius:12px;overflow-wrap:break-word;white-space:pre-wrap}
+.editing .ttl:hover{background:rgba(81,57,150,.05)}
+.editing .ttl:focus{background:rgba(81,57,150,.08)}
+.ttl:empty:before{content:attr(data-ph);color:#B8B2CC;font-weight:400}
+body.present .ttl:empty:before{content:none}
+.fixnik{border:0;background:#F1EEF8;color:var(--indigo);border-radius:999px;padding:3px 12px;font:700 13px 'Tamlil',sans-serif;cursor:pointer}
+.fixnik:hover{background:#E4DCFA}
+.fixnik[hidden],body.present .fixnik,body.nikoff .fixnik{display:none}
+/* one intelligence symbol */
+.intel{border:0;background:none;cursor:pointer;border-radius:16px;padding:2px;margin-top:6px;display:flex;align-items:center;justify-content:center}
+.intel{--ih:clamp(96px,15vh,160px)}
+.intel img{height:var(--ih);width:auto;display:block;margin:calc(var(--ih) * -.17) calc(var(--ih) * -.12)}
+.intel.none{border:2px dashed #D8D1EE;color:var(--muted);font:700 14px 'Tamlil',sans-serif;padding:6px 12px}
+body.present .intel.none{display:none}
+body.present .intel{cursor:default}
+/* the empty space where the children write their names with a whiteboard marker */
+.write{flex:1;width:100%;min-height:clamp(140px,24vh,420px);border-top:2px dashed #CFE7EE;margin-top:10px}
+/* "required task" switch – for the teacher only */
+.mk{width:100%;margin-top:8px;border:2px dashed #E5D9A8;background:#fff;border-radius:14px;color:#A08A3A;font:700 16px 'Tamlil',sans-serif;
+  padding:7px 6px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px;transition:.15s}
+.mk:hover{background:#FFFBEA}
+.mk.on{border:2px solid var(--gold);background:#FFF8DC;color:var(--gold-ink)}
+.mk.on .sv{color:var(--star)}
+body.present .mk,body.present .del,body.present .add-st{display:none}
+.add-st{border:2px dashed #fff;border-radius:24px;background:rgba(255,255,255,.35);cursor:pointer;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:6px;padding:8px 4px;font:700 13px 'Tamlil',sans-serif;color:var(--navy);text-align:center}
+.add-st:hover{background:rgba(255,255,255,.7)}
+.add-st .plus{width:36px;height:36px;border-radius:50%;background:var(--g-brand);color:#fff;display:flex;align-items:center;justify-content:center;font:700 26px/1 'Tamlil',sans-serif}
+
+.foot-note{text-align:center;color:#6B7A90;font-size:15px}
+body.present .foot-note{display:none}
+
+/* ---------- pickers ---------- */
+.pick{position:fixed;inset:0;background:rgba(27,21,51,.45);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
+.pick.show{display:flex}
+.panel{border-radius:28px;padding:22px;max-width:760px;width:100%;max-height:92vh;overflow-y:auto;
+  border:3px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--g-brand) border-box;
+  box-shadow:0 24px 60px rgba(27,21,51,.35);animation:pop .3s cubic-bezier(.2,1.2,.4,1)}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.panel h3{text-align:center;font:900 30px 'TamlilCond',sans-serif;margin-bottom:12px;color:var(--indigo)}
+.pnote{text-align:center;color:var(--muted);font-size:15px;margin:-4px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.grid button{position:relative;border:2px solid transparent;background:#F8F6FE;border-radius:18px;padding:8px 4px;cursor:pointer;transition:.15s;
+  display:flex;flex-direction:column;align-items:center;gap:4px;font:700 15px 'Tamlil',sans-serif;color:var(--ink)}
+.grid button:hover{transform:translateY(-2px);border-color:#C9B8F2}
+.grid button.sel{border-color:var(--magenta);background:#FFF5FD}
+.grid .big{height:96px;width:96px;object-fit:contain;display:block}
+.grid img{width:100%;display:block}
+#intelGrid button{padding:4px}
+.pfoot{display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.help ol{padding-inline-start:22px;display:grid;gap:8px;font-size:18px;line-height:1.45}
+.help b{color:var(--indigo)}
+
+/* ---------- desktop / projector: one screen ---------- */
+@media (min-width:901px) and (min-height:560px){
+  html,body{height:100%}
+  body{height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+  .page{flex:1;min-height:0;width:100%;grid-template-rows:auto minmax(0,1fr) auto}
+  .stage{min-height:0}
+  .cols{flex:1;min-height:0}
+  .write{min-height:0}
+  .foot-note{display:none}
+}
+@media (max-width:900px){
+  .cols,body.present .cols{grid-template-columns:repeat(2,1fr)}
+  .add-st{min-height:90px}
+  .head{flex-wrap:wrap}
+}
+@media (max-width:560px){
+  .cols,body.present .cols{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media print{
+  html,body{height:auto!important;overflow:visible!important;background:#fff}
+  .tools .btns,.timer,.foot-note,.toast,.del,.add-st,.mk,.fixnik,.intel.none,.act.none{display:none!important}
+  .cols{grid-template-columns:repeat(var(--cols,6),minmax(0,1fr))!important}
+  .write{min-height:48mm}
+  .act{height:28mm}
+  .intel{--ih:26mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0}.stage{box-shadow:none}
+  @page{size:A4 landscape;margin:8mm}
+}
+</style>
+</head>
+<body class="editing">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="currentColor"/></symbol>
+  <symbol id="star-o" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="page">
+
+  <div class="tools">
+    <div class="logos">
+      <img class="logo" src="../canva/assets/shalhevet-logo.png" alt="שלהבות חב&quot;ד">
+      <span class="sep"></span>
+      <img class="logo prog" src="img/atzmaim-logo.png" alt="עצמאיים לחיים">
+    </div>
+    <div class="btns">
+      <button class="tb main" id="presentBtn">מצב הקרנה</button>
+      <button class="tb main edit-only" id="botBtn" title="מדביקים את סיכום המערך מהשלהבוט – והתחנות מתמלאות לבד">📋 מילוי מהשלהבוט</button>
+      <button class="tb edit-only nk-on" id="nikBtn">ניקוד: פועל</button>
+      <button class="tb edit-only" id="shareBtn">העתקת קישור לשיעור</button>
+      <button class="tb edit-only" id="clearBtn">ניקוי המפה</button>
+      <button class="tb edit-only" id="printBtn">הדפסה</button>
+      <button class="tb edit-only" id="helpBtn">איך עובדים?</button>
+    </div>
+  </div>
+
+  <section class="stage">
+    <div class="head">
+      <div class="tt">
+        <div class="title">שיעור גמיש</div>
+        <ol class="steps" id="steps">
+          <li class="must" id="stepMust"><b>1</b><svg class="sv"><use href="#star"/></svg>מַתְחִילִים בִּמְשִׂימַת הַחוֹבָה</li>
+          <li><b class="n">2</b>בּוֹחֲרִים תַּחֲנָה וְעוֹבְדִים</li>
+          <li><b class="n">3</b>מְסַיְּמִים? כּוֹתְבִים אֶת הַשֵּׁם מִתַּחַת לַתַּחֲנָה</li>
+        </ol>
+      </div>
+
+      <div class="timer" id="timer">
+        <div class="tside">
+          <div class="tctl">
+            <button class="go" id="goBtn">▶ הפעלה</button>
+            <button id="resetBtn">↺ איפוס</button>
+          </div>
+          <div class="stepper">
+            <button id="plus" aria-label="עוד דקה">+</button>
+            <span class="val"><input id="customMin" type="number" min="1" max="120" aria-label="דקות"> דק׳</span>
+            <button id="minus" aria-label="פחות דקה">−</button>
+          </div>
+        </div>
+        <div class="dial" id="dial" title="לחיצה: הפעלה / עצירה">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#1EBCD7"/><stop offset=".45" stop-color="#513996"/>
+                <stop offset=".72" stop-color="#AA479A"/><stop offset="1" stop-color="#EE2F62"/>
+              </linearGradient>
+              <linearGradient id="gw" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#F36F29"/><stop offset="1" stop-color="#EE2F62"/>
+              </linearGradient>
+              <radialGradient id="fc" cx=".5" cy=".38" r=".7">
+                <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#F3EFFC"/>
+              </radialGradient>
+              <filter id="blur"><feGaussianBlur stdDeviation="6"/></filter>
+            </defs>
+            <circle id="glow" cx="100" cy="100" r="86" fill="none" stroke="url(#g)" stroke-width="16" opacity=".5" filter="url(#blur)"/>
+            <circle cx="100" cy="100" r="86" fill="url(#fc)" stroke="#ECE7F8" stroke-width="14"/>
+            <circle id="ring" cx="100" cy="100" r="86" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round" transform="rotate(-90 100 100)"/>
+          </svg>
+          <div class="face"><div class="time" id="time">15:00</div></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="cols" id="cols"></section>
+  </section>
+
+  <p class="foot-note">לוחצים על הריבוע כדי לבחור תמונה · כותבים שם לתחנה · לוחצים על "+ סמל אינטליגנציה" · מסמנים משימת חובה בכפתור שבתחתית התחנה · הכול נשמר אוטומטית במחשב הזה</p>
+</div>
+
+<div class="pick" id="pickEmoji">
+  <div class="panel">
+    <h3>בחירת תמונה לפעילות בתחנה</h3>
+    <div class="grid" id="emojiGrid"></div>
+    <input type="file" id="uploadIn" accept="image/*" hidden>
+    <div class="pfoot"><button class="tb main" id="uploadBtn">📷 תמונה מהמחשב</button><button class="tb" data-clear="emoji">בלי תמונה</button><button class="tb main" data-close>סגירה</button></div>
+  </div>
+</div>
+<div class="pick" id="pickIntel">
+  <div class="panel">
+    <h3>בחירת אינטליגנציה לתחנה</h3>
+    <p class="pnote">סמל אחד לכל תחנה</p>
+    <div class="grid" id="intelGrid"></div>
+    <div class="pfoot"><button class="tb" data-clear="intel">בלי סמל</button><button class="tb main" data-close>סגירה</button></div>
+  </div>
+</div>
+<div class="pick" id="pickHelp">
+  <div class="panel help" style="max-width:640px">
+    <h3>איך מכינים שיעור גמיש?</h3>
+    <ol>
+      <li><b>תמונה:</b> לוחצים על הריבוע בכל תחנה ובוחרים תמונה, או מעלים תמונה מהמחשב.</li>
+      <li><b>שם התחנה:</b> כותבים מתחת לתמונה. הניקוד נוסף לבד.</li>
+      <li><b>אינטליגנציה:</b> לוחצים על "+ סמל אינטליגנציה" ובוחרים סמל אחד.</li>
+      <li><b>משימת חובה:</b> לוחצים על "משימת חובה" בתחתית התחנה. התחנה מקבלת מסגרת צהובה וכוכב. לחיצה נוספת מבטלת.</li>
+      <li><b>תחנות:</b> מוסיפים ב־"+", מוחקים ב־"×" שבפינה (2 עד 8 תחנות).</li>
+      <li><b>בכיתה:</b> "מצב הקרנה", מפעילים טיימר, והילדים כותבים את שמם בטוש מחיק מתחת לכל תחנה שסיימו.</li>
+    </ol>
+    <div class="pfoot"><button class="tb main" data-close>הבנתי</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="../nikud.js"></script>
+<script src="../shalhebot.js"></script>
+<script>
+// ---------- data ----------
+// same activity pictures and intelligence symbols as the lesson map (lesson-map-a)
+const EMOJI = [
+  ['board', 'לוח מחיק'], ['lgames', 'משחקי למידה'], ['games', 'משחק'], ['pc', 'מחשבים'], ['teacher', 'מורה'],
+  ['notebook', 'מחברת'], ['heb', 'ספר עברית אותיות'], ['math', 'ספר חשבון שבילים'], ['craft', 'תוצר יצירה- טושים ודפים'],
+  ['rug', 'שטיח'], ['read', 'פינת קריאה'], ['clay', 'פלסטלינה'], ['stickers', 'מדבקות'], ['car', 'מכונית'],
+  ['marker', 'מרקר+ דף'], ['cards', 'קלפים'], ['worksheets', 'דפי עבודה'],
+];
+const PIC = k => `../lesson-map-a/img/web2/${k}.webp`;
+const emojiHTML = (k, img) => k === 'custom' && img ? `<img class="big" src="${img}" alt="">` : EMOJI.some(x => x[0] === k) ? `<img class="big" src="${PIC(k)}" alt="">` : '';
+const INTEL = [
+  ['linguistic','לשונית'],['logical','לוגית מתמטית'],['spatial','מרחבית'],['bodily','גופנית תנועתית'],
+  ['musical','מוזיקלית'],['interpersonal','בין אישית'],['intrapersonal','תוך אישית'],['naturalist','נטורליסטית']
+];
+const ICON = k => `../entry-card/img/${k}.png`;
+const KEY = 'shalhevet-flexible-lesson-a';
+const MIN_ST = 2, MAX_ST = 8;
+const STAR = '<svg class="sv"><use href="#star"/></svg>', STAR_O = '<svg class="sv"><use href="#star-o"/></svg>';
+const newStation = () => ({title:'', emoji:'', intel:'', must:false});
+const blank = () => ({minutes:15, plain:{}, keepBare:{}, stations:[0,1,2,3,4,5].map(newStation)});
+
+function decode(s){try{return JSON.parse(decodeURIComponent(escape(atob(s))))}catch(e){return null}}
+function encode(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+let state = null;
+try { state = JSON.parse(localStorage.getItem(KEY)) } catch(e) {}
+if (location.hash.length > 2) {
+  const got = decode(location.hash.slice(1));
+  if (got && got.stations) state = got;
+  history.replaceState(null, '', location.pathname + location.search);
+}
+if (!state || !state.stations) state = blank();
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)) } catch(e) {} }
+save();
+
+// ---------- stations ----------
+const cols = document.getElementById('cols');
+const present = () => document.body.classList.contains('present');
+function steps(){
+  // step "start with the required task" shows only when a station is marked
+  const any = state.stations.some(s => s.must);
+  document.getElementById('stepMust').hidden = !any;
+  document.querySelectorAll('#steps .n').forEach((b, i) => b.textContent = any ? i + 2 : i + 1);
+}
+function render(){
+  const n = state.stations.length;
+  cols.style.setProperty('--cols', n);
+  cols.innerHTML = '';
+  state.stations.forEach((s, i) => {
+    const it = INTEL.find(x => x[0] === s.intel);
+    const lbl = (EMOJI.find(x => x[0] === s.emoji) || [])[1] || '';
+    const pic = emojiHTML(s.emoji, s.img);
+    const el = document.createElement('div');
+    el.className = 'card' + (s.must ? ' must' : '');
+    el.innerHTML = `
+      ${s.must ? `<div class="badge">${STAR}מְשִׂימַת חוֹבָה</div>` : ''}
+      <span class="num">${i + 1}</span>
+      ${n > MIN_ST ? `<button class="del" data-del="${i}" title="מחיקת תחנה ${i + 1}" aria-label="מחיקת תחנה">×</button>` : ''}
+      <button class="act ${pic ? '' : 'none'}" data-emo="${i}" title="${lbl || 'בחירת תמונה'}">
+        ${pic || '<span class="plus">+</span>בחירת תמונה'}
+      </button>
+      <span class="ttl" contenteditable="${!present()}" data-s="${i}" data-ph="שם התחנה"></span>
+      <button class="fixnik" data-fix="${i}" ${/[א-ת]/.test(s.title || '') ? '' : 'hidden'}>תיקון ניקוד</button>
+      <button class="intel ${it ? '' : 'none'}" data-int="${i}" title="${it ? it[1] : 'בחירת אינטליגנציה'}">
+        ${it ? `<img src="${ICON(it[0])}" alt="${it[1]}">` : '+ סמל אינטליגנציה'}
+      </button>
+      <div class="write"></div>
+      <button class="mk ${s.must ? 'on' : ''}" data-must="${i}">${s.must ? STAR + 'חובה · ביטול' : STAR_O + 'משימת חובה'}</button>`;
+    cols.appendChild(el);
+    el.querySelector('.ttl').innerText = s.title || '';
+  });
+  if (n < MAX_ST) {
+    const add = document.createElement('button');
+    add.className = 'add-st'; add.title = 'הוספת תחנה';
+    add.innerHTML = '<span class="plus">+</span>הוספת<br>תחנה';
+    cols.appendChild(add);
+  }
+  steps();
+}
+render();
+
+cols.addEventListener('click', e => {
+  if (e.target.closest('.add-st')) { state.stations.push(newStation()); save(); render(); return; }
+  const d = e.target.closest('[data-del]');
+  if (d) {
+    const i = +d.dataset.del, s = state.stations[i];
+    if ((s.title || s.emoji || s.intel) && !confirm(`למחוק את תחנה ${i + 1}?`)) return;
+    state.stations.splice(i, 1); save(); render(); return;
+  }
+  if (present()) return;
+  const m = e.target.closest('[data-must]');
+  if (m) { const s = state.stations[+m.dataset.must]; s.must = !s.must; save(); render(); return; }
+  const f = e.target.closest('[data-fix]'); if (f) return Nikud.openFix(f.parentNode.querySelector('.ttl'));
+  const a = e.target.closest('[data-emo]'); if (a) return openPick('pickEmoji', +a.dataset.emo);
+  const n = e.target.closest('[data-int]'); if (n) return openPick('pickIntel', +n.dataset.int);
+});
+cols.addEventListener('input', e => {
+  const t = e.target; if (t.dataset.s == null) return;
+  state.stations[+t.dataset.s].title = t.innerText.trim(); save();
+  t.parentNode.querySelector('.fixnik').hidden = !/[א-ת]/.test(t.innerText);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.ttl')) { e.preventDefault(); e.target.blur(); } });
+
+// ---------- automatic nikud for the station titles (../nikud.js) ----------
+if (!state.plain) state.plain = {};
+if (!state.keepBare) state.keepBare = {};
+Nikud.init({
+  key: KEY + '-nikud', btn: document.getElementById('nikBtn'), say: t => say(t),
+  isField: el => el.matches && el.matches('.ttl'),
+  fields: () => [...cols.querySelectorAll('.ttl')],
+  store: el => { state.stations[+el.dataset.s].title = el.innerText.trim(); save(); el.parentNode.querySelector('.fixnik').hidden = !/[א-ת]/.test(el.innerText); },
+  dict: () => { if (!state.plain) state.plain = {}; if (!state.keepBare) state.keepBare = {}; return state; },
+  saveDict: () => save(),
+});
+document.addEventListener('paste', e => {
+  if (!e.target.closest('[contenteditable]')) return;
+  e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text'));
+});
+
+// ---------- pickers ----------
+let pickFor = -1;
+const emojiGrid = document.getElementById('emojiGrid'), intelGrid = document.getElementById('intelGrid');
+emojiGrid.innerHTML = EMOJI.map(([k, n]) => `<button data-v="${k}" title="${n}">${emojiHTML(k)}<span>${n}</span></button>`).join('');
+intelGrid.innerHTML = INTEL.map(([k, n]) => `<button data-v="${k}" title="${n}"><img src="${ICON(k)}" alt="${n}"></button>`).join('');
+function openPick(id, i){
+  pickFor = i;
+  const s = state.stations[i];
+  if (s) {
+    emojiGrid.querySelectorAll('button').forEach(b => b.classList.toggle('sel', b.dataset.v === s.emoji));
+    intelGrid.querySelectorAll('button').forEach(b => b.classList.toggle('sel', b.dataset.v === s.intel));
+  }
+  document.getElementById(id).classList.add('show');
+}
+const closeAll = () => document.querySelectorAll('.pick').forEach(p => p.classList.remove('show'));
+document.querySelectorAll('.pick').forEach(p => p.addEventListener('click', e => { if (e.target === p || e.target.closest('[data-close]')) closeAll(); }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+emojiGrid.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const s = state.stations[pickFor]; s.emoji = b.dataset.v; delete s.img; save(); render(); closeAll();
+});
+intelGrid.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const s = state.stations[pickFor]; s.intel = b.dataset.v; save(); render(); closeAll();
+});
+// free image from the teacher's computer – shrunk and kept in this browser
+const uploadIn = document.getElementById('uploadIn');
+document.getElementById('uploadBtn').onclick = () => { uploadIn.value = ''; uploadIn.click(); };
+uploadIn.onchange = () => {
+  const f = uploadIn.files[0]; if (!f) return;
+  const i = pickFor, url = URL.createObjectURL(f), im = new Image();
+  im.onload = () => {
+    const M = 600, r = Math.min(1, M / Math.max(im.naturalWidth, im.naturalHeight));
+    const c = document.createElement('canvas');
+    c.width = Math.round(im.naturalWidth * r); c.height = Math.round(im.naturalHeight * r);
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(url);
+    let d = c.toDataURL('image/webp', .82);
+    if (!d.startsWith('data:image/webp')) d = c.toDataURL('image/png');
+    const s = state.stations[i]; s.emoji = 'custom'; s.img = d;
+    try { localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch(e) { delete s.img; s.emoji = ''; return say('אין מספיק מקום לשמור את התמונה – נסו תמונה קטנה יותר'); }
+    render(); closeAll();
+  };
+  im.onerror = () => { URL.revokeObjectURL(url); say('לא הצלחנו לפתוח את הקובץ – בחרו קובץ תמונה'); };
+  im.src = url;
+};
+document.querySelectorAll('[data-clear]').forEach(b => b.onclick = () => {
+  const s = state.stations[pickFor];
+  if (b.dataset.clear === 'emoji') { s.emoji = ''; delete s.img; } else s.intel = '';
+  save(); render(); closeAll();
+});
+
+// ---------- timer (long ring at the end) ----------
+const ring = document.getElementById('ring'), glow = document.getElementById('glow'), C = 2 * Math.PI * 86;
+ring.style.strokeDasharray = C;
+const timerEl = document.getElementById('timer'), timeEl = document.getElementById('time'), goBtn = document.getElementById('goBtn'), customMin = document.getElementById('customMin');
+let total, left, endAt = 0, tick = null;
+const fmt = s => { s = Math.max(0, Math.ceil(s)); return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); };
+function draw(){
+  timeEl.textContent = fmt(left);
+  ring.style.strokeDashoffset = C * (1 - left / total);
+  const warn = left <= 60 && left > 0;
+  ring.setAttribute('stroke', warn ? 'url(#gw)' : 'url(#g)'); glow.setAttribute('stroke', warn ? 'url(#gw)' : 'url(#g)');
+}
+function setMinutes(m){
+  m = Math.min(120, Math.max(1, Math.round(m) || 15));
+  stop(); total = left = m * 60; state.minutes = m; save();
+  customMin.value = m; timerEl.classList.remove('end','run');
+  document.getElementById('minus').disabled = m <= 1; document.getElementById('plus').disabled = m >= 120;
+  goBtn.textContent = '▶ הפעלה';
+  ring.style.transition = 'none'; draw(); ring.getBoundingClientRect(); ring.style.transition = '';
+}
+function start(){
+  unlockAudio();
+  if (left <= 0) setMinutes(state.minutes);
+  endAt = Date.now() + left * 1000; timerEl.classList.remove('end'); timerEl.classList.add('run');
+  tick = setInterval(() => { left = (endAt - Date.now()) / 1000; if (left <= 0) { left = 0; draw(); finish(); return; } draw(); }, 250);
+  goBtn.textContent = '❚❚ עצירה';
+}
+function stop(){ if (tick) { clearInterval(tick); tick = null; } }
+function pause(){ stop(); timerEl.classList.remove('run'); goBtn.textContent = '▶ המשך'; }
+const toggle = () => tick ? pause() : start();
+function finish(){ stop(); timerEl.classList.remove('run'); timerEl.classList.add('end'); goBtn.textContent = '▶ שוב'; bell(); }
+let ac = null;
+function unlockAudio(){
+  try {
+    if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state !== 'running') ac.resume();
+    const b = ac.createBuffer(1, 1, 22050), s = ac.createBufferSource(); s.buffer = b; s.connect(ac.destination); s.start(0);
+  } catch(e) {}
+}
+function bell(){
+  try {
+    if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+    const play = () => {
+      const t0 = ac.currentTime + .05, LEN = 5;
+      for (let t = 0; t < LEN; t += .09) {
+        const at = t0 + t, fade = t > LEN - 1 ? (LEN - t) : 1;
+        [1046, 1318].forEach((f, j) => {
+          const o = ac.createOscillator(), g = ac.createGain();
+          o.type = 'triangle'; o.frequency.value = f;
+          g.gain.setValueAtTime(0, at);
+          g.gain.linearRampToValueAtTime(.32 * fade / (j + 1), at + .008);
+          g.gain.exponentialRampToValueAtTime(.001, at + .25);
+          o.connect(g).connect(ac.destination); o.start(at); o.stop(at + .27);
+        });
+      }
+    };
+    ac.state === 'running' ? play() : ac.resume().then(play);
+  } catch(e) {}
+}
+goBtn.onclick = toggle;
+document.getElementById('dial').onclick = toggle;
+document.getElementById('resetBtn').onclick = () => setMinutes(state.minutes);
+document.getElementById('plus').onclick = () => setMinutes(state.minutes + 1);
+document.getElementById('minus').onclick = () => setMinutes(state.minutes - 1);
+customMin.addEventListener('change', () => setMinutes(+customMin.value));
+setMinutes(state.minutes || 15);
+
+// ---------- toolbar ----------
+const toast = document.getElementById('toast');
+function say(t){ toast.textContent = t; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2200); }
+const presentBtn = document.getElementById('presentBtn');
+function setPresent(on){
+  document.body.classList.toggle('present', on); document.body.classList.toggle('editing', !on);
+  document.querySelectorAll('[contenteditable]').forEach(el => el.contentEditable = on ? 'false' : 'true');
+  presentBtn.textContent = on ? 'חזרה לעריכה' : 'מצב הקרנה';
+  if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+  if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+presentBtn.onclick = () => setPresent(!present());
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && present()) setPresent(false); });
+if (/[?&]present\b/.test(location.search)) setPresent(true);
+document.getElementById('printBtn').onclick = () => window.print();
+document.getElementById('helpBtn').onclick = () => document.getElementById('pickHelp').classList.add('show');
+document.getElementById('clearBtn').onclick = () => {
+  if (!confirm('לנקות את כל התחנות ולהתחיל מחדש?')) return;
+  state = blank(); save(); render(); setMinutes(state.minutes);
+};
+document.getElementById('shareBtn').onclick = async () => {
+  // pictures from the computer are too big for a link – they are left out of it
+  const hasOwn = state.stations.some(s => s.img);
+  const light = {...state, stations: state.stations.map(s => s.img ? {...s, emoji:'', img:undefined} : s)};
+  const url = location.href.split('#')[0] + '#' + encode(light);
+  try { await navigator.clipboard.writeText(url); say(hasOwn ? 'הקישור הועתק (בלי התמונות שהועלו מהמחשב)' : 'הקישור הועתק – מי שיפתח אותו יקבל את השיעור הזה'); }
+  catch(e) { prompt('העתיקו את הקישור:', url); }
+};
+
+// ---------- "מילוי מהשלהבוט": station titles, pictures and one intelligence from the pasted summary ----------
+Shalhebot.init({
+  btn: document.getElementById('botBtn'), say: t => say(t), pictures: EMOJI,
+  onFill: L => {
+    const has = state.stations.some(s => s.title || s.emoji || s.intel);
+    if (has && !confirm('להחליף את התחנות הנוכחיות בתחנות מהשלהבוט?')) return false;
+    const list = L.stations.slice(0, MAX_ST);
+    while (list.length < MIN_ST) list.push({title:'', picture:'', intels:[]});
+    state.stations = list.map(s => ({title:s.title, emoji:s.picture || '', intel:(s.intels || [])[0] || '', must:false}));
+    if (L.minutes) setMinutes(L.minutes);
+    save(); render(); Nikud.all();
+    say(`השיעור מולא – ${L.stations.length} תחנות. אפשר לתקן כל דבר`);
+  },
+});
+</script>
+</body>
+</html>

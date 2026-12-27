@@ -30,6 +30,9 @@ button,input,select,textarea{font-family:'Tamlil',sans-serif}
 /* ---------- toolbar ---------- */
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .tools .logo{height:clamp(34px,5.2vh,54px);width:auto}
+.logos{display:flex;align-items:center;gap:clamp(10px,1.2vw,18px)}
+.logos .sep{width:2px;align-self:stretch;margin:6px 0;background:#DCE3EE;border-radius:2px}
+.tools .logo.prog{height:clamp(44px,7vh,76px)}
 .tools .btns{display:flex;flex-wrap:wrap;gap:8px}
 .tb{border:0;background:#fff;color:#2B1F66;border-radius:999px;padding:8px 18px;font:700 16px 'Tamlil',sans-serif;cursor:pointer;
   box-shadow:0 6px 16px -6px rgba(8,58,110,.35);transition:.18s}
@@ -58,15 +61,16 @@ button,input,select,textarea{font-family:'Tamlil',sans-serif}
 @keyframes npop{40%{transform:scale(1.15)}}
 
 .timer{display:flex;align-items:center;gap:clamp(10px,1.6vw,22px);padding:10px 22px 10px 12px}
-.dial{position:relative;flex:none;width:clamp(120px,21vh,230px);aspect-ratio:1;cursor:pointer}
+.dial{position:relative;flex:none;container-type:inline-size;width:clamp(120px,21vh,230px);aspect-ratio:1;cursor:pointer}
 .dial svg{width:100%;height:100%;display:block;overflow:visible}
 .dial .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.dial .time{font:700 clamp(30px,5.6vh,60px)/1 'Tamlil',sans-serif;font-variant-numeric:tabular-nums;direction:ltr}
+.dial .time{font:700 clamp(30px,5.6vh,60px)/1 'Tamlil',sans-serif;font-size:27cqw;font-variant-numeric:tabular-nums;direction:ltr}
 #ring{transition:stroke-dashoffset .95s linear}
 .timer.run #glow{animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
 .timer.end .dial{animation:shake .6s ease 6}
 .timer.end .time{color:var(--pink)}
+.dial .time.long{font-size:22.5cqw}  /* 100 דקות ומעלה */
 @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
 .tside{display:flex;flex-direction:column;align-items:center;gap:10px}
 .tctl{display:flex;gap:8px}
@@ -202,7 +206,11 @@ body.present .edit-only,body.present .foot-note{display:none}
 <div class="page">
 
   <div class="tools">
-    <img class="logo" src="../canva/assets/shalhevet-logo.png" alt="שלהבות חב&quot;ד">
+    <div class="logos">
+      <img class="logo" src="../canva/assets/shalhevet-logo.png" alt="שלהבות חב&quot;ד">
+      <span class="sep"></span>
+      <img class="logo prog" src="../pedagogy/img/atzmaim-logo.png" alt="עצמאיים לחיים">
+    </div>
     <div class="btns">
       <button class="tb main" id="presentBtn">מצב הקרנה</button>
       <button class="tb main edit-only" id="botBtn" title="מדביקים את סיכום המערך מהשלהבוט – והמפה מתמלאת לבד">📋 מילוי מהשלהבוט</button>
@@ -519,7 +527,7 @@ const timerEl = document.getElementById('timer'), timeEl = document.getElementBy
 let total, left, endAt = 0, tick = null;
 const fmt = s => { s = Math.max(0, Math.ceil(s)); return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); };
 function draw(){
-  timeEl.textContent = fmt(left);
+  timeEl.textContent = fmt(left); timeEl.classList.toggle('long', timeEl.textContent.length > 5);
   ring.style.strokeDashoffset = C * (1 - left / total);
   const warn = left <= 60 && left > 0;
   ring.setAttribute('stroke', warn ? 'url(#gw)' : 'url(#g)'); glow.setAttribute('stroke', warn ? 'url(#gw)' : 'url(#g)');
