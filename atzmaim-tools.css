@@ -259,3 +259,7 @@ body[data-tool=map-a]::after{height:30vh;bottom:0;opacity:1;background:url(lesso
   [data-tool=map-a] .track:not(:has(.add-st)){padding-bottom:84px}
 }
 @media screen and (max-width:360px){[data-tool=map-a]{--col:80px}[data-tool=map-a] .track,[data-tool=map-a].present .track{--tok:56px}[data-tool=map-a] .rot-row .rotate{width:84px}[data-tool=map-a] .rot-row{--rot:84px}}
+
+/* מפת שיעור א–ב: בלי עננים, רקע נקי ורגוע לכיתות הנמוכות (בקשת אסתי, 29.12.2026) */
+body[data-tool=map-a]::after{content:none;background:none}
+@media screen and (max-width:900px){[data-tool=map-a]{padding-bottom:24px}}
