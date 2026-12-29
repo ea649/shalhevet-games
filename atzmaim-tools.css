@@ -176,8 +176,6 @@ body[data-tool] .timer,body[data-tool] .noise{background:none;border:0;box-shado
 [data-tool=map-a] .tools #presentBtn:hover{filter:brightness(1.08)}
 [data-tool=map-a] .tools .tb:focus-visible{outline:3px solid #ffc9a3;outline-offset:2px}
 @media (max-width:1180px){[data-tool=map-a] .tools .tb,[data-tool=map-a] .tools #botBtn{font-size:16px;padding-inline:12px}}
-@media (max-width:700px){[data-tool=map-a].editing .tools .btns{width:100%;box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;border-radius:28px}
-  [data-tool=map-a] .tools .tb,[data-tool=map-a] .tools #botBtn{font-size:15.5px;padding-inline:6px}[data-tool=map-a].editing .tools #presentBtn{order:-1}}
 [data-tool=map-a].present .tools .edit-only{display:none!important}
 /* מספר התחנה כתוב על כוכב הלכת, ונשאר במקומו כשהקבוצות מתחלפות */
 [data-tool=map-a] .st>.num{position:absolute;z-index:4;top:0;left:50%;right:auto;transform:translateX(-50%);width:var(--tok);height:var(--tok);display:grid;place-items:center;padding-top:.28em;box-sizing:border-box;pointer-events:none;
@@ -204,3 +202,60 @@ body[data-tool] .timer,body[data-tool] .noise{background:none;border:0;box-shado
 }
 /* עננים בולטים בתחתית: שתי שכבות סגלגלות מאחור ושכבה לבנה מלפנים */
 body[data-tool=map-a]::after{height:30vh;bottom:0;opacity:1;background:url(lesson-map-a/img/atz/clouds2.webp) center top/max(100vw,104vh) auto no-repeat}
+
+/* ===== מפת שיעור א–ב בנייד: מסלול שיורד לאורך הצד, וליד כל כוכב מלבן קומפקטי ===== */
+[data-tool=map-a] .tools #moreBtn{display:none}
+@media screen and (max-width:900px){
+  [data-tool=map-a]{--col:92px;padding-bottom:90px}
+  [data-tool=map-a] .page{grid-template-columns:var(--col) minmax(0,1fr);column-gap:10px;row-gap:14px;max-width:620px}
+  [data-tool=map-a] .tools,[data-tool=map-a] .timer,[data-tool=map-a] .track,[data-tool=map-a] .foot-note{grid-column:1/-1}
+  [data-tool=map-a] .top,[data-tool=map-a] .lane{display:contents}
+  /* תפריט */
+  [data-tool=map-a] .tools{position:relative;z-index:20;flex-wrap:nowrap;gap:8px}
+  [data-tool=map-a] .tools .logos{gap:7px;min-width:0}
+  [data-tool=map-a] .tools .logo{height:clamp(24px,7.4vw,40px)}[data-tool=map-a] .tools .logo.prog{height:clamp(34px,10.5vw,58px)}
+  [data-tool=map-a] .tools .btns{flex:none;flex-wrap:nowrap;padding:5px}
+  [data-tool=map-a] .tools .tb,[data-tool=map-a] .tools #botBtn{font-size:16px;min-height:44px;padding-inline:13px}
+  [data-tool=map-a].editing .tools #moreBtn{display:inline-flex;gap:6px}
+  [data-tool=map-a] .tools #moreBtn svg{position:relative;top:-2px}
+  [data-tool=map-a].editing .tools .btns:not(.open)>.tb:not(#moreBtn){display:none}
+  [data-tool=map-a].editing .tools .btns.open{position:absolute;top:0;left:0;width:min(270px,78vw);flex-direction:column;align-items:stretch;padding:8px;border-radius:30px;box-shadow:0 0 0 1.5px #ffffff30,0 24px 50px -10px #170a48}
+  [data-tool=map-a] .tools .btns.open .tb,[data-tool=map-a] .tools .btns.open #botBtn{font-size:18px;min-height:48px}
+  /* טיימר בשורה אחת; מתחתיו החלפת תחנות והרמזור */
+  [data-tool=map-a] .timer{width:100%;box-sizing:border-box;justify-content:center;gap:16px;padding:0}
+  [data-tool=map-a] .timer .dial{width:clamp(104px,31vw,160px)}
+  [data-tool=map-a] .rot-row{grid-column:1;grid-row:3;margin:0;--rot:92px}
+  [data-tool=map-a] .noise{grid-column:2;grid-row:3;align-self:center;justify-self:center;padding:0}
+  [data-tool=map-a] .tlight{--d:clamp(50px,15.5vw,76px);gap:9px;padding:8px}
+  [data-tool=map-a] .rot-row .rotate{width:92px}
+  /* המסלול */
+  [data-tool=map-a] .track,[data-tool=map-a].present .track{--tok:62px;grid-column:1/-1;grid-template-columns:minmax(0,1fr);gap:14px;padding-bottom:0}
+  [data-tool=map-a].present .track{padding-bottom:84px}
+  [data-tool=map-a] .track .st{display:grid;grid-template-columns:var(--col) minmax(0,1fr);column-gap:10px;align-items:center;gap:0 10px}
+  [data-tool=map-a] .track .st>.tok,[data-tool=map-a] .track .st>.num{grid-column:1;grid-row:1;justify-self:start;margin-inline-start:calc((var(--col) - var(--tok))*var(--dy,.5))}
+  [data-tool=map-a] .track .st>.num{position:relative;left:auto;transform:none}
+  [data-tool=map-a] .track .st>.card{grid-column:2;grid-row:1}
+  [data-tool=map-a] .pl.ring::before{inset:-18%}
+  [data-tool=map-a] .wave{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:0;pointer-events:none}
+  [data-tool=map-a] .wave path{fill:none;stroke:var(--dot);stroke-width:7;stroke-linecap:round;stroke-dasharray:0 17}
+  [data-tool=map-a] .track::before{display:none}
+  [data-tool=map-a] .track::after{display:block;left:auto;right:22px;top:auto;bottom:4px;width:44px}
+  /* המלבן: שם ואינטליגנציה מימין, איור משמאל */
+  [data-tool=map-a] .track .card{display:grid;grid-template-columns:minmax(0,1fr) clamp(100px,30vw,170px);grid-template-rows:auto auto auto;align-content:center;align-items:center;gap:2px 6px;min-height:132px;padding:12px;border-radius:24px}
+  [data-tool=map-a] .card .ttl{grid-column:1;grid-row:1;font-size:clamp(25px,7.6vw,40px);padding:4px 2px 0;min-height:1.2em}
+  [data-tool=map-a] .card .fixnik{grid-column:1;grid-row:2;justify-self:center;margin:0;min-height:30px;white-space:nowrap}
+  [data-tool=map-a] .card .act,[data-tool=map-a].editing .card .act{grid-column:2;grid-row:1/4;min-height:104px;height:100%;padding:0}
+  [data-tool=map-a] .card .act .big,[data-tool=map-a].editing .card .act .big{height:auto;width:100%;max-height:150px}
+  [data-tool=map-a] .card .act .lbl{font-size:14px;line-height:1.1}
+  [data-tool=map-a] .card .act.none{font-size:15px}
+  [data-tool=map-a] .card .intel,[data-tool=map-a].editing .card .intel{--ih:78px;grid-column:1;grid-row:3;justify-self:center;max-width:100%}
+  [data-tool=map-a] .card .intel[data-n="2"]{--ih:68px}[data-tool=map-a] .card .intel[data-n="3"]{--ih:52px}
+  [data-tool=map-a].present .card .fixnik{display:none}
+  [data-tool=map-a] .add-st{flex-direction:row;margin:0;margin-inline-start:calc(var(--col) + 10px);min-height:76px;font-size:17px}
+  [data-tool=map-a] .add-st br{display:none}
+  /* חלונות הבחירה וכפתורים באצבע */
+  [data-tool=map-a] .colors{gap:14px}
+  body[data-tool=map-a]::after{height:max(15vh,96px);background-size:max(100vw,83vh) auto}
+  [data-tool=map-a] .track:not(:has(.add-st)){padding-bottom:84px}
+}
+@media screen and (max-width:360px){[data-tool=map-a]{--col:80px}[data-tool=map-a] .track,[data-tool=map-a].present .track{--tok:56px}[data-tool=map-a] .rot-row .rotate{width:84px}[data-tool=map-a] .rot-row{--rot:84px}}

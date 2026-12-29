@@ -201,7 +201,7 @@ body.present .edit-only,body.present .foot-note{display:none}
   @page{size:A4 landscape;margin:8mm}
 }
 </style>
-<link rel="stylesheet" href="../atzmaim-tools.css?v=13">
+<link rel="stylesheet" href="../atzmaim-tools.css?v=14">
 </head>
 <body class="editing" data-tool="map-a">
 <div class="page">
@@ -213,6 +213,7 @@ body.present .edit-only,body.present .foot-note{display:none}
       <img class="logo prog" src="../pedagogy/img/atzmaim-logo.png" alt="עצמאיים לחיים">
     </div>
     <div class="btns">
+      <button class="tb edit-only" id="moreBtn" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>תפריט</button>
       <button class="tb main" id="presentBtn">מצב הקרנה</button>
       <button class="tb main edit-only" id="botBtn" title="מדביקים את סיכום המערך מהשלהבוט – והמפה מתמלאת לבד">מילוי מהשלהבוט</button>
       <button class="tb edit-only nk-on" id="nikBtn">ניקוד: פועל</button>
@@ -272,7 +273,7 @@ body.present .edit-only,body.present .foot-note{display:none}
   <section class="track" id="track"></section>
   </div>
 
-  <p class="foot-note">לוחצים על העיגול שמעל התחנה ובוחרים צבע לקבוצה · כותבים כותרת · לוחצים על הריבוע כדי לבחור תמונה לפעילות (או להעלות תמונה מהמחשב) · הכול נשמר אוטומטית במחשב הזה</p>
+  <p class="foot-note">לוחצים על הכוכב של התחנה ובוחרים צבע לקבוצה · כותבים כותרת · לוחצים על הריבוע כדי לבחור תמונה לפעילות (או להעלות תמונה מהמכשיר) · הכול נשמר אוטומטית במכשיר הזה</p>
 </div>
 
 <div class="pick" id="pickEmoji">
@@ -372,7 +373,13 @@ function drawWave(){
   if (!svg) { track.insertAdjacentHTML('afterbegin', '<svg class="wave" aria-hidden="true"><path/></svg>'); svg = track.querySelector('.wave'); }
   const pts = [...track.querySelectorAll('.st')].map(st => { const t = st.querySelector('.tok'); return [st.offsetLeft + t.offsetLeft + t.offsetWidth / 2, st.offsetTop + t.offsetTop + t.offsetHeight / 2]; });
   if (!pts.length) return;
-  const box = track.getBoundingClientRect(), rb = document.getElementById('rotateBtn').getBoundingClientRect(), last = pts[pts.length - 1];
+  const box = track.getBoundingClientRect(), tall = innerWidth <= 900, rb = document.getElementById('rotateBtn').getBoundingClientRect(), last = pts[pts.length - 1];
+  if (tall) { // phone: the path runs down the side
+    if (rb.width) pts.unshift([rb.left - box.left + rb.width / 2, rb.bottom - box.top + 6]);
+    pts.push([box.width - 46, track.offsetHeight - 62]);
+    svg.querySelector('path').setAttribute('d', pts.map(([x, y], i) => { if (!i) return `M${x} ${y}`; const [a, b] = pts[i - 1], m = (b + y) / 2; return `C${a} ${m} ${x} ${m} ${x} ${y}`; }).join(''));
+    return;
+  }
   const rocket = parseFloat(getComputedStyle(track, '::after').width) || 50, ry = Math.max(0, last[1] - rocket * 1.15);
   track.style.setProperty('--ry', ry - 10 + 'px');
   if (rb.width) pts.unshift([rb.left - box.left - 4, rb.top - box.top + rb.height / 2]);
@@ -410,7 +417,7 @@ function render(){
   if (n < MAX_ST) {
     const add = document.createElement('button');
     add.className = 'add-st'; add.title = 'הוספת תחנה';
-    add.innerHTML = '<span class="plus">+</span>הוספת<br>תחנה';
+    add.innerHTML = '<span class="plus">+</span>הוספת <br>תחנה';
     track.appendChild(add);
   }
   drawWave();
@@ -643,6 +650,11 @@ function setPresent(on){
   if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
 presentBtn.onclick = () => setPresent(!present());
+// phone: the toolbar folds into one "תפריט" button
+const moreBtn = document.getElementById('moreBtn'), btns = moreBtn.parentElement;
+const setMenu = on => { btns.classList.toggle('open', on); moreBtn.setAttribute('aria-expanded', on); };
+moreBtn.onclick = () => setMenu(!btns.classList.contains('open'));
+document.addEventListener('click', e => { if (!e.target.closest('#moreBtn')) setMenu(false); });
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && present()) setPresent(false); });
 document.getElementById('printBtn').onclick = () => window.print();
 document.getElementById('clearBtn').onclick = () => {
