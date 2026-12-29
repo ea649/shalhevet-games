@@ -1,0 +1,206 @@
+/* שפת "עצמאיים לחיים" לכלים הדיגיטליים: רקע בהיר, צבעים עדינים, נגיעות של עננים, מסלול וטיל.
+   נטען אחרי העיצוב של כל כלי. לביטול: מסירים את שורת ה-link מהכלי. */
+:root{
+  --navy:#160a4a; --ink:#1d1050; --indigo:#5a3fb0; --muted:#6a5f8c; --magenta:#a63fa6;
+  --g-brand:linear-gradient(100deg,#f07a4b,#ea4f79 36%,#b03fb0 68%,#7b4be6);
+  --shadow:0 16px 34px -22px rgba(60,30,130,.42),0 0 0 1.5px #ebe3fa;
+  --field:#f8f4fe; --line:#dfd4f6; --dot:#bba9e6;
+}
+html{background:linear-gradient(160deg,#fdf9fb,#f4effd)}
+body{background:none;color:var(--ink)}
+body::before{content:"";position:fixed;z-index:-2;pointer-events:none;top:-62vh;left:50%;width:124vh;height:124vh;transform:translateX(-50%);
+  border-radius:50%;background:linear-gradient(90deg,#fde8d9,#fbe0ea 50%,#e5dbfb);
+  -webkit-mask-image:linear-gradient(#000 62%,transparent 98%);mask-image:linear-gradient(#000 62%,transparent 98%)}
+body::after{content:"";position:fixed;z-index:-1;pointer-events:none;inset-inline:0;bottom:-3vh;height:20vh;opacity:.75;
+  background:url(pedagogy/img/space/bank1.webp) center top/max(100vw,70vh) auto no-repeat}
+
+/* כפתורים */
+.tb{color:var(--navy);box-shadow:0 0 0 1.5px var(--line),0 8px 16px -12px rgba(60,30,130,.5)}
+.tb:hover{box-shadow:0 0 0 1.5px #c5b6f2,0 12px 20px -12px rgba(60,30,130,.55)}
+.tb.main,.rotate,.next{box-shadow:0 12px 24px -14px rgba(160,50,150,.75)}
+/* האותיות של תמליל יושבות גבוה, לכן מוסיפים מעט למעלה */
+.tb{padding-top:10px;padding-bottom:6px}
+.editing[data-tool=map-gv] .tb{padding-top:9px;padding-bottom:5px}
+.rotate{padding-top:14px;padding-bottom:10px}
+[data-tool=map-gv] .rotate{padding-top:10px;padding-bottom:6px}
+.next{padding-top:12px;padding-bottom:8px}
+#botBtn{background:#efe8fd;color:var(--navy);box-shadow:none}
+.tb.nk-on{background:#e4f3e7!important;color:#24693b!important;box-shadow:none}
+.logos .sep{background:var(--line)}
+.tb:focus-visible,.rotate:focus-visible,.next:focus-visible,.tctl button:focus-visible{outline:3px solid #b9a6e4;outline-offset:3px}
+
+/* טיימר ומד רעש */
+/* השעון והרמזור יושבים ישר על הרקע, בלי מלבן לבן */
+body[data-tool] .timer,body[data-tool] .noise{background:none;border:0;box-shadow:none}
+.tlight{background:linear-gradient(180deg,#2b1466,#160a4a)}
+.dial .time{color:var(--navy)}
+#g stop:nth-child(1){stop-color:#f6a57c}#g stop:nth-child(2){stop-color:#ea6f94}
+#g stop:nth-child(3){stop-color:#b56cc4}#g stop:nth-child(4){stop-color:#8b6be0}
+#glow{opacity:.28}
+.tctl button,.stepper button{color:var(--navy)}
+.tctl button.go{color:#fff}
+
+/* העיגול של הלוגו: מעבר צבע רך שמתמוסס למטה, והתוכן יושב עליו ופורץ ממנו */
+.dial::before,.rotate::before{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;
+  background:linear-gradient(90deg,#fbbd8c,#efa9c0 42%,#cfa3ea 70%,#ab9cfa);
+  -webkit-mask-image:linear-gradient(#000 48%,rgba(0,0,0,.28) 100%);mask-image:linear-gradient(#000 48%,rgba(0,0,0,.28) 100%)}
+.dial{isolation:isolate}
+.dial::before{inset:3%}
+.dial svg circle[fill="url(#fc)"]{fill:none;stroke:rgba(255,255,255,.8)}
+#ticks{stroke:#fff}
+/* החלפת תחנות: עיגול מימין לתחנה הראשונה, על קו המסלול */
+.lane{display:grid;grid-template-columns:var(--rot) minmax(0,1fr);gap:clamp(12px,1.6vw,26px);min-height:0;--rot:clamp(118px,19vh,176px)}
+[data-tool=map-gv] .lane{--rot:clamp(96px,14.5vh,136px)}
+.lane>.track,.lane>.stations{min-width:0}
+.lane .rot-row{align-self:start;justify-content:center}
+.lane .rotate{position:relative;isolation:isolate;flex-direction:column;justify-content:center;gap:0;width:var(--rot);aspect-ratio:1;padding:0;background:none;box-shadow:none;color:var(--navy);text-align:center}
+.lane .rotate::before{inset:0}
+.lane .rotate .rt{font:900 calc(var(--rot)*.27)/.86 'TamlilCond','Tamlil',sans-serif;margin-top:calc(var(--rot)*.1)}
+.lane .rotate .arr{font-size:calc(var(--rot)*.17);line-height:1;color:#a02f8f}
+.lane .rotate .rk{position:absolute;top:calc(var(--rot)*-.1);left:calc(var(--rot)*.02);width:calc(var(--rot)*.27);transform:rotate(-14deg);transition:transform .5s}
+.lane .rotate.spin .rk{transform:rotate(-14deg) translate(-8px,-12px)}
+
+@media (min-width:901px){
+  .lane .track::before,.lane .stations.one-row::before,body.present .lane .track::before{inset-inline:-14px 3.5%}
+  [data-tool=map-a] .lane .rot-row{margin-top:-22px}
+}
+
+/* מסלול מנוקד שמסתיים בטיל */
+.track::before,.stations.one-row::before{height:9px;border-radius:0;background:radial-gradient(circle,var(--dot) 3.6px,transparent 4.2px) center/22px 9px repeat-x}
+.track::after,.stations.one-row::after{content:"";position:absolute;z-index:2;pointer-events:none;left:0;top:-10px;
+  width:clamp(34px,3.7vw,62px);aspect-ratio:267/344;background:url(pedagogy/img/logo/rocket.webp) center/contain no-repeat}
+.track::before,.stations.one-row::before{inset-inline:5% 3.5%}
+.tok{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--gc) 38%,#fff),color-mix(in srgb,var(--gc) 82%,#fff) 66%);
+  box-shadow:0 8px 16px -10px var(--gc),0 0 0 2px color-mix(in srgb,var(--gc) 30%,#fff)}
+.tok.empty,.add-st,.add-g,.add-r{background:rgba(255,255,255,.75);border-color:#cfc0f0;color:var(--navy);box-shadow:none}
+.del,.fixnik{background:#f1ebfd}
+.ttl{color:var(--navy)}
+
+/* חלונות בחירה */
+.panel h3,.pick h3{color:var(--navy)}
+.grid button,.pick .grid button,.lrow{background:var(--field)}
+
+/* ===== מפת שיעור א–ב ===== */
+[data-tool=map-a] .card{border-top:0;padding-top:16px}
+/* צבע הקבוצה = כוכב לכת מצויר על מסלול הטיל */
+[data-tool=map-a] .pl{position:relative;background:none!important;border-color:transparent!important;box-shadow:none!important}
+[data-tool=map-a] .pl::before{content:"";position:absolute;inset:-6px;background:var(--pl) center/contain no-repeat;filter:drop-shadow(0 6px 7px rgba(60,26,110,.24))}
+[data-tool=map-a] .pl.ring::before{inset:-24%}
+[data-tool=map-a] .track{--tok:clamp(60px,10vh,108px)}
+[data-tool=map-a] .colors{gap:22px}
+[data-tool=map-a] .colors .pl.sel{outline:3px solid var(--magenta);outline-offset:5px}
+[data-tool=map-a] .act .big{filter:none}
+[data-tool=map-a].editing .act{min-height:90px}
+[data-tool=map-a].editing .act .big{height:clamp(84px,min(16vh,52cqi),220px)}
+[data-tool=map-a].editing .intel{--ih:clamp(74px,11vh,130px)}
+
+/* ===== מפת שיעור ג–ו: צבע אחד לכל תחנה, צבע הקבוצה בגוון רך ===== */
+[data-tool=map-gv] .card.entry,[data-tool=map-gv] .card.exit{background:#fff;border:3px solid var(--line)}
+[data-tool=map-gv] .card.entry .ttl,[data-tool=map-gv] .card.exit .ttl,[data-tool=map-gv] .st .ttl,
+[data-tool=map-gv].editing .st .ttl:hover,[data-tool=map-gv].editing .st .ttl:focus{background:none;color:var(--navy);-webkit-text-fill-color:currentColor}
+[data-tool=map-gv] .card.st{--gc:#c5b6f2;--c:color-mix(in srgb,var(--gc) 55%,#4a3a86);--soft:color-mix(in srgb,var(--gc) 13%,#fff);
+  --g:var(--soft);box-shadow:0 0 0 3px color-mix(in srgb,var(--gc) 42%,#fff),0 18px 30px -24px rgba(60,30,130,.6)}
+[data-tool=map-gv] .st::before{display:none}
+[data-tool=map-gv] .st{padding-top:16px}
+[data-tool=map-gv] .st .tab{top:16px;background:color-mix(in srgb,var(--gc) 24%,#fff);color:var(--navy);box-shadow:none}
+[data-tool=map-gv].editing .st .lines{font-size:clamp(17px,2.6vh,28px)}
+[data-tool=map-gv] .bring{box-shadow:none}
+[data-tool=map-gv] .bring .bl{color:var(--navy)}
+[data-tool=map-gv] .bring .bf{background:#fff}
+[data-tool=map-gv] .intel.none .plus{background:var(--c)}
+[data-tool=map-gv] .del{top:50px}
+
+/* שש עד שמונה תחנות (שתי שורות): כל הכרטיסים ברוחב שווה, האייקון ליד השם, ובעריכה הדף נגלל */
+@media (min-width:901px){
+  [data-tool=map-gv].editing .stations:not(:has(.add-st)){grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}
+  [data-tool=map-gv].editing:has(.stations:not(.one-row)){height:auto;min-height:100dvh;overflow:visible}
+  [data-tool=map-gv].editing .stations:not(.one-row) .st{min-height:290px}
+  [data-tool=map-gv].present:has(.stations:not(.one-row)) .dial{width:clamp(88px,13.5vh,150px)}
+  [data-tool=map-gv].present:has(.stations:not(.one-row)) .page{gap:clamp(5px,.9vh,12px)}
+  [data-tool=map-gv].present .stations:not(.one-row){--tok:clamp(24px,3.6vh,38px);row-gap:6px}
+  [data-tool=map-gv].present .stations:not(.one-row) .st{--icon:clamp(30px,4.8vh,54px);padding:9px 12px;gap:3px}
+  [data-tool=map-gv].present .stations:not(.one-row) .tab{top:9px;left:9px}
+  [data-tool=map-gv].present .stations:not(.one-row) .st-head{flex-wrap:nowrap;justify-content:flex-start;padding-inline-end:66px}
+  [data-tool=map-gv].present .stations:not(.one-row) .intel img{transform:none}
+  [data-tool=map-gv].present .stations:not(.one-row) .st .ttl{flex:1 1 0;padding:0;margin:0;text-align:start;line-height:1.05;font-size:clamp(17px,2.7vh,30px)}
+  [data-tool=map-gv].present .stations:not(.one-row) .lines{font-size:clamp(15px,2.4vh,27px);line-height:1.2}
+  [data-tool=map-gv].present .stations:not(.one-row) .bring{flex-direction:row;align-items:center;gap:8px;padding:4px 9px;border-radius:13px}
+  [data-tool=map-gv].present .stations:not(.one-row) .bring .bf{flex:1;min-height:0;padding:2px 8px;font-size:clamp(14px,2vh,21px)}
+}
+
+/* ===== טבלת משימות א–ב ===== */
+[data-tool=table] .board{background:#e4daf9}
+[data-tool=table] .inner{background:rgba(255,255,255,.94);border:2.5px dashed #c5b6f2}
+[data-tool=table] .corner,[data-tool=table] .rl{color:var(--navy)}
+[data-tool=table] .gh{background:color-mix(in srgb,var(--gc) 24%,#fff);color:var(--navy);text-shadow:none;box-shadow:inset 0 7px 0 color-mix(in srgb,var(--gc) 78%,#fff);padding-top:14px}
+[data-tool=table] .gnum{background:rgba(255,255,255,.75)}
+[data-tool=table] .gcol,[data-tool=table] .gdel{top:11px;background:#fff;color:var(--navy)}
+[data-tool=table] .cell{border-top:6px solid color-mix(in srgb,var(--gc) 52%,#fff)}
+[data-tool=table] .cell.cur{box-shadow:0 0 0 3px #b48be0,0 14px 26px -18px #7b4be6}
+[data-tool=table] .rl.cur{background:var(--g-brand);color:#fff;box-shadow:0 12px 22px -14px #a03fa6}
+[data-tool=table] .rl.done{color:#8f84b3}
+[data-tool=table] .now b{color:#a02f8f}
+
+/* "תיקון ניקוד" נפתח מתחת למשבצת, כדי לא לכסות את המילה */
+[data-tool=table] .cell:focus-within{z-index:6;overflow:visible}
+[data-tool=table] .cell .fixnik{left:50%;bottom:-20px;transform:translateX(-50%);white-space:nowrap;padding:4px 12px 2px;box-shadow:0 0 0 2px #fff,0 6px 12px -6px rgba(60,30,130,.6)}
+
+/* ===== שיעור גמיש ===== */
+[data-tool=flex] .stage{background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 55%),linear-gradient(90deg,#fdeadd,#fbe3ec 50%,#e7defb);
+  box-shadow:0 0 0 2px #fff,0 20px 40px -30px rgba(60,30,130,.5);isolation:isolate;overflow:clip}
+[data-tool=flex] .stage::after{content:"";position:absolute;z-index:-1;inset-inline:0;bottom:0;height:34%;opacity:.85;pointer-events:none;
+  background:url(pedagogy/img/space/bank1.webp) center top/100% auto no-repeat}
+[data-tool=flex] .title{background:none;color:var(--navy);box-shadow:none;padding:0 0 .06em;font-size:clamp(44px,7.4vh,76px)}
+[data-tool=flex] .steps li.must,[data-tool=flex] .badge{background:#ffe7b0;color:#5c3200}
+[data-tool=flex] .steps li.must b{background:#7a4a10}
+[data-tool=flex] .badge{box-shadow:none}
+[data-tool=flex] .card.must{box-shadow:0 0 0 5px #ffdf98,var(--shadow)}
+[data-tool=flex] .num{background:#efe8fd;color:var(--navy)}
+[data-tool=flex] .write{border-top-color:#d9cdf3}
+
+@media (max-height:760px) and (min-width:901px){[data-tool=map-a].present .track{--tok:clamp(52px,8.4vh,62px)}}
+@media (max-width:520px){[data-tool=map-a] .timer{width:100%;box-sizing:border-box;gap:10px;padding-inline:12px;justify-content:center}[data-tool=map-a] .timer .dial{width:min(34vw,150px)}[data-tool=map-a] .tside,[data-tool=map-a] .tctl{min-width:0}[data-tool=map-a] .tctl button{padding-inline:12px;font-size:16px}}
+@media (max-width:900px){.track::after,.stations.one-row::after{display:none}}
+@media (max-width:900px){.lane{grid-template-columns:minmax(0,1fr)}}
+@media print{.lane{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:901px) and (min-height:560px){[data-tool=map-a] .page{grid-template-rows:auto auto minmax(0,1fr) auto}[data-tool=map-gv] .page{grid-template-rows:auto auto minmax(0,1fr) auto}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.timer.run #glow{animation:none}}
+@media print{html{background:#fff}body::before,body::after,.track::after,.stations.one-row::after{display:none}}
+
+/* התפריט: פס כהה מעוגל, כמו בדף "חדשנות פדגוגית" */
+[data-tool=map-a] .tools .btns{align-items:center;gap:4px;padding:6px;border-radius:40px;background:#170a48f2;box-shadow:0 0 0 1.5px #ffffff30,0 18px 34px -16px #170a48}
+[data-tool=map-a] .tools .tb,[data-tool=map-a] .tools #botBtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 18px 3px;border-radius:30px;background:none;color:#fff;box-shadow:none;font-size:18px;line-height:1.2;white-space:nowrap}
+[data-tool=map-a] .tools .tb:hover{background:#ffffff24;box-shadow:none;transform:none}
+[data-tool=map-a] .tools .tb.nk-on{background:#ffffff2e!important;color:#fff!important}
+[data-tool=map-a] .tools #presentBtn{order:9;background:linear-gradient(78deg,#ff9f63,#f0537a 40%,#7b3ff2);padding-inline:22px}
+[data-tool=map-a] .tools #presentBtn:hover{filter:brightness(1.08)}
+[data-tool=map-a] .tools .tb:focus-visible{outline:3px solid #ffc9a3;outline-offset:2px}
+@media (max-width:1180px){[data-tool=map-a] .tools .tb,[data-tool=map-a] .tools #botBtn{font-size:16px;padding-inline:12px}}
+@media (max-width:700px){[data-tool=map-a].editing .tools .btns{width:100%;box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;border-radius:28px}
+  [data-tool=map-a] .tools .tb,[data-tool=map-a] .tools #botBtn{font-size:15.5px;padding-inline:6px}[data-tool=map-a].editing .tools #presentBtn{order:-1}}
+[data-tool=map-a].present .tools .edit-only{display:none!important}
+/* מספר התחנה כתוב על כוכב הלכת, ונשאר במקומו כשהקבוצות מתחלפות */
+[data-tool=map-a] .st>.num{position:absolute;z-index:4;top:0;left:50%;right:auto;transform:translateX(-50%);width:var(--tok);height:var(--tok);display:grid;place-items:center;padding-top:.28em;box-sizing:border-box;pointer-events:none;
+  font:900 calc(var(--tok)*.6)/1 'TamlilCond','Tamlil',sans-serif;color:#fff;-webkit-text-stroke:.14em #1b1050;paint-order:stroke fill;text-shadow:0 .05em 0 #1b1050}
+[data-tool=map-a] .tok.empty{font-size:0}
+
+/* מסלול גלי: כל תחנה בגובה קצת אחר, וקו הנקודות עובר דרך מרכזי הכוכבים עד הטיל */
+.wave{display:none}
+@media screen and (min-width:901px){
+  [data-tool=map-a] .track{--amp:clamp(20px,5vh,52px)}
+  [data-tool=map-a] .track .st{margin-top:calc(var(--amp)*var(--dy,0));margin-bottom:calc(var(--amp)*(1 - var(--dy,0)))}
+  [data-tool=map-a] .track::before{display:none}
+  [data-tool=map-a] .wave{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:0;pointer-events:none}
+  [data-tool=map-a] .wave path{fill:none;stroke:var(--dot);stroke-width:8;stroke-linecap:round;stroke-dasharray:0 21}
+  [data-tool=map-a] .track::after{top:var(--ry,-10px)}
+}
+
+/* התפריט באמצע הדף, הלוגואים מימין */
+@media (min-width:1101px){
+  [data-tool=map-a] .tools{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(0,1fr);gap:14px}
+  [data-tool=map-a] .tools .btns{grid-column:2;flex-wrap:nowrap}
+  [data-tool=map-a] .tools .logo{height:clamp(28px,3.1vw,54px)}[data-tool=map-a] .tools .logo.prog{height:clamp(38px,4vw,70px)}[data-tool=map-a] .tools .logos{gap:9px}
+  [data-tool=map-a] .tools .tb,[data-tool=map-a] .tools #botBtn{font-size:clamp(14px,1.15vw,18px);padding-inline:clamp(6px,.8vw,18px)}
+}
+/* עננים בולטים בתחתית: שתי שכבות סגלגלות מאחור ושכבה לבנה מלפנים */
+body[data-tool=map-a]::after{height:30vh;bottom:0;opacity:1;background:url(lesson-map-a/img/atz/clouds2.webp) center top/max(100vw,104vh) auto no-repeat}
