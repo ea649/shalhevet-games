@@ -216,15 +216,21 @@ ul{list-style:none}
 .heb .sheets{--min:240px;--h:180px}
 
 /* ---------- סיום: שלהבוט ---------- */
-.end{position:relative;background:var(--c);z-index:2;padding:10px var(--gut) 0;color:var(--navy);text-align:center}
+.end{overflow-x:clip;position:relative;background:var(--c);z-index:2;padding:10px var(--gut) 0;color:var(--navy);text-align:center}
 .bot{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;gap:clamp(16px,4vw,60px)}
 .robo{position:relative;width:clamp(150px,20vw,270px);flex:none;animation:bob 4.6s ease-in-out infinite;cursor:pointer}
 .robo i{position:absolute;border-radius:50%}
 .robo .sock{width:9.6%;aspect-ratio:1;background:#fbf5e6;translate:-50% -50%}
 .robo .eye{width:7%;aspect-ratio:1;background:#14226b;translate:-50% -50%;transform:translate(var(--ex,0),var(--ey,0))}
-.robo.hop{animation:hop .8s var(--out)}
+.robo{aspect-ratio:450/639}.robo .sit{position:absolute;left:-13.33%;top:0;width:124.44%;max-width:none;filter:drop-shadow(-3px 5px 4px #2a165a55)}
+.robo .specs{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.robo .jet{position:absolute;left:-1%;top:41.5%;width:92%;transform-origin:52% 55%;transform:rotate(-50deg);filter:drop-shadow(0 8px 10px #2a165a45)}
+.robo .jet img{display:block;width:100%}
+.robo .jet .tail{position:absolute;left:41.6%;top:76.5%;width:105.2%;transform-origin:14% 0;animation:burn .5s ease-in-out infinite alternate;-webkit-mask:linear-gradient(#000 30%,transparent 62%);mask:linear-gradient(#000 30%,transparent 62%)}
+.robo.hop{animation:ride 2.1s cubic-bezier(.5,0,.3,1)}
+@keyframes burn{to{transform:scale(1.05,.93)}}
+@keyframes ride{12%{transform:translate(18px,12px) rotate(4deg)}48%{transform:translate(-75vw,-60vh) rotate(-8deg);opacity:1}49%{transform:translate(-75vw,-60vh);opacity:0}50%{transform:translate(60vw,45vh);opacity:0}51%{transform:translate(60vw,45vh);opacity:1}88%{transform:translate(-14px,-10px) rotate(-3deg)}}
 @keyframes bob{50%{transform:translateY(-12px) rotate(1.5deg)}}
-@keyframes hop{30%{transform:translateY(-90px) rotate(-14deg)}65%{transform:translateY(0) scale(1.08,.9)}}
 .bot h2{font-size:clamp(56px,8.4vw,128px)}
 .bot p{font-weight:700;font-size:clamp(23px,2.7vw,38px);line-height:1.2;margin-top:6px}
 .soon{display:inline-block;margin-top:16px;font-weight:700;font-size:22px;line-height:1.2;color:#fff;background:#c92655;padding:7px 26px 11px;border-radius:26px}
@@ -277,7 +283,7 @@ ul{list-style:none}
   .heb [id^=p-sug]{grid-area:1/2/4/3;align-self:center;min-width:0}
 }
 .end.scr{min-height:100vh;min-height:100svh;padding-bottom:0!important;overflow-x:clip}
-.end.scr .bot{margin-top:auto}.end.scr .last{padding-bottom:7svh;margin-top:3svh}
+.end.scr .bot{margin-block:auto min(9svh,80px)}.end.scr .last{padding-bottom:7svh;margin-top:3svh}
 .robo{width:min(20vw,38svh,300px)}
 @media (min-width:861px) and (min-height:600px){html{scroll-snap-type:y proximity}.home{scroll-snap-align:start}}
 @media (max-width:860px){
@@ -323,7 +329,7 @@ ul{list-style:none}
   .step{min-height:0;opacity:1;margin:52px 0 0!important}
   .step .mine{display:block;border:9px solid var(--navy);border-radius:18px;background:#fff;box-shadow:-8px 10px 0 #1b0f5e80;margin-bottom:22px;width:100%;height:auto}
   .abc{gap:0;justify-content:space-between}.abc button{padding-inline:4px}
-  .bot{flex-direction:column}.end .last{margin-top:34px}
+  .bot{flex-direction:column}.end .bot{gap:min(9svh,76px)}.end.scr .bot{margin-bottom:0}.end .last{margin-top:34px}
 }
 @media (max-width:360px){.blob img{height:26px}.bar{padding-top:64px}.go a{padding-inline:10px;font-size:13.5px}.stage{top:38%}.words h1{font-size:40px}.words p{font-size:18px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.home{height:100svh}}
@@ -413,9 +419,13 @@ ul{list-style:none}
 
 <footer class="end cap scr" style="--c:linear-gradient(90deg,#ffc39a,#f2b0cd 42%,#b698ff)">
   <div class="bot">
-    <div class="robo" id="robo"><img src="img/shalhebot.png" alt="שלהבוט, רובוט קטן שמנופף לשלום">
+    <div class="robo" id="robo"><span class="jet" aria-hidden="true"><img class="tail" src="img/logo/trail.webp" alt=""><img src="img/logo/rocket-ride.webp" alt=""></span>
+      <img class="sit" src="img/shalhebot-ride.webp" alt="שלהבוט, רובוט קטן עם משקפיים, יושב על טיל ומנופף לשלום">
       <i class="sock" style="left:28.4%;top:33.700%"></i><i class="sock" style="left:50.8%;top:33%"></i>
-      <i class="eye" style="left:28.4%;top:33.700%"></i><i class="eye" style="left:50.8%;top:33%"></i></div>
+      <i class="eye" style="left:28.4%;top:33.700%"></i><i class="eye" style="left:50.8%;top:33%"></i>
+      <svg class="specs" viewBox="0 0 450 639" aria-hidden="true"><defs><filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs>
+        <g filter="url(#ink)" fill="none" stroke="#1b1650" stroke-linecap="round"><circle cx="122" cy="209" r="40" stroke-width="9"/><circle cx="235" cy="204" r="37" stroke-width="9"/><path d="M161 199q17-16 37-3" stroke-width="9"/></g>
+        <path d="M97 195q6-11 16-14M212 189q6-9 15-11" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/></svg></div>
     <div><h2 class="cond">שלהבוט</h2><p>העוזר האישי שלך</p>
       <!-- כשהבוט מוכן: מחליפים את השורה הבאה בכפתור כניסה -->
       <span class="soon">בקרוב</span></div>
@@ -544,7 +554,7 @@ if (!calm) {
     if (o.el.classList.contains('lt')) { o.vy = -13; o.vr = (Math.random() - .5) * 5; burst(e.clientX, e.clientY, 10, 6); }
   });
   $('#robo').addEventListener('click', () => { robo.classList.remove('hop'); void robo.offsetWidth; robo.classList.add('hop'); });
-  robo.addEventListener('animationend', () => robo.classList.remove('hop'));
+  robo.addEventListener('animationend', e => e.target === robo && robo.classList.remove('hop'));
   // דפים נוטים אל העכבר
   if (fine) document.addEventListener('pointermove', e => { const a = e.target.closest && e.target.closest('.sheets a'); if (!a) return; const b = a.getBoundingClientRect();
     a.style.setProperty('--py', ((e.clientX - b.left) / b.width - .5) * 22 + 'deg'); a.style.setProperty('--px', -((e.clientY - b.top) / b.height - .5) * 16 + 'deg'); }, {passive:true});
