@@ -54,6 +54,7 @@ const DATA = {
     {
      "key": "h-v",
      "tab": "ה–ו",
+     "look": "tall",
      "items": [
       {
        "name": "פלייליסט שבועי",
@@ -155,6 +156,7 @@ const DATA = {
     },
     {
      "title": "משימות",
+     "look": "wide",
      "items": [
       {
        "name": "מילים חדשות",
@@ -165,6 +167,7 @@ const DATA = {
     },
     {
      "title": "משחקים ועזרים",
+     "look": "wide",
      "items": [
       {
        "name": "משחק אוצר מילים א–ב",
@@ -180,6 +183,7 @@ const DATA = {
    "parts": [
     {
      "title": "דפי קריאה",
+     "look": "tall",
      "items": [
       {
        "name": "פָּרָשַׁת בְּרֵאשִׁית",
@@ -205,6 +209,7 @@ const DATA = {
     },
     {
      "title": "משימות",
+     "look": "wide",
      "items": [
       {
        "name": "מילים חדשות",
@@ -215,6 +220,7 @@ const DATA = {
     },
     {
      "title": "משחקים ועזרים",
+     "look": "wide",
      "items": [
       {
        "name": "משחק אוצר מילים א–ב",
@@ -234,6 +240,7 @@ const DATA = {
    "parts": [
     {
      "title": "דפי קריאה",
+     "look": "tall",
      "items": [
       {
        "name": "רָחֵל אִמֵּנוּ",
@@ -267,6 +274,7 @@ const DATA = {
     },
     {
      "title": "משימות",
+     "look": "wide",
      "items": [
       {
        "name": "מילים חדשות",
@@ -277,6 +285,7 @@ const DATA = {
     },
     {
      "title": "משחקים ועזרים",
+     "look": "wide",
      "items": [
       {
        "name": "משחק אוצר מילים ג'",
@@ -300,51 +309,53 @@ const DATA = {
    "parts": [
     {
      "title": "דפי קריאה",
+     "look": "tall",
      "items": [
       {
-       "name": "דף קריאה 1",
+       "name": "גרפיטי",
        "ea": "EAG8a4d4F9s"
       },
       {
-       "name": "דף קריאה 2",
+       "name": "זמן מסך",
        "ea": "EAG8a7aDy-g"
       },
       {
-       "name": "דף קריאה 3",
+       "name": "זמן מסך",
        "ea": "EAG8a55jDt8"
       },
       {
-       "name": "דף קריאה 4",
+       "name": "תוף שלא הכרתם",
        "ea": "EAG8a1SWd4M"
       },
       {
-       "name": "דף קריאה 5",
+       "name": "עזרה בעת צרה",
        "ea": "EAG8axc2P30"
       },
       {
-       "name": "דף קריאה 6",
+       "name": "כיצד מחקה התוכי בני אדם?",
        "ea": "EAG8a8D7Q9k"
       },
       {
-       "name": "דף קריאה 7",
+       "name": "כיצד נולד המזון הקפוא?",
        "ea": "EAG8a_osqHw"
       },
       {
-       "name": "דף קריאה 8",
+       "name": "שחייה – הפעילות שהופכת את הגוף למכונה חכמה",
        "ea": "EAG-wrbFZNU"
       },
       {
-       "name": "דף קריאה 9",
+       "name": "האילן שגילה את הסוד",
        "ea": "EAG-wklGa5o"
       },
       {
-       "name": "דף קריאה 10",
+       "name": "הסבא משפולי",
        "ea": "EAG-wuh8icA"
       }
      ]
     },
     {
      "title": "משימות",
+     "look": "wide",
      "items": [
       {
        "name": "מילים חדשות",
@@ -355,6 +366,7 @@ const DATA = {
     },
     {
      "title": "משחקים ועזרים",
+     "look": "wide",
      "items": [
       {
        "name": "משחק אוצר מילים ד'",
@@ -386,6 +398,7 @@ const DATA = {
    "parts": [
     {
      "title": "משימות",
+     "look": "wide",
      "items": [
       {
        "name": "פלייליסט לשיעור עברית",
@@ -404,6 +417,7 @@ const DATA = {
     },
     {
      "title": "משחקים ועזרים",
+     "look": "wide",
      "items": [
       {
        "name": "משחק אוצר מילים ה–ו",
@@ -427,6 +441,7 @@ const DATA = {
    "parts": [
     {
      "title": "משימות",
+     "look": "wide",
      "items": [
       {
        "name": "כרטיסיות עבודה למרכזון",
@@ -441,6 +456,7 @@ const DATA = {
     },
     {
      "title": "משחקים ועזרים",
+     "look": "wide",
      "items": [
       {
        "name": "משחק אוצר מילים ה–ו",
