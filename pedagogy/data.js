@@ -317,10 +317,6 @@ const DATA = {
       },
       {
        "name": "זמן מסך",
-       "ea": "EAG8a7aDy-g"
-      },
-      {
-       "name": "זמן מסך",
        "ea": "EAG8a55jDt8"
       },
       {
