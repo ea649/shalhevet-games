@@ -100,7 +100,7 @@ const DATA = {
    "text": "בונים את תחנות השיעור ומקרינים אותן בכיתה",
    "open": "פתיחת מפת שיעור א–ב",
    "href": "../lesson-map-a/",
-   "img": "img/tool-map-ab.png"
+   "img": "img/tool-map-ab-2.webp"
   },
   {
    "name": "מפת שיעור ג–ו",

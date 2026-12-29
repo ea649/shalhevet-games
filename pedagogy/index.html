@@ -332,6 +332,59 @@ ul{list-style:none}
   .bot{flex-direction:column}.end .bot{gap:min(9svh,76px)}.end.scr .bot{margin-bottom:0}.end .last{margin-top:34px}
 }
 @media (max-width:360px){.blob img{height:26px}.bar{padding-top:64px}.go a{padding-inline:10px;font-size:13.5px}.stage{top:38%}.words h1{font-size:40px}.words p{font-size:18px}}
+/* ---------- נייד: אצבעות, קריאות ומילוי המסך ---------- */
+@media (max-width:860px){
+  .pick>button{opacity:.9;min-height:48px}
+  .pick .open{min-height:44px;display:inline-flex;align-items:center;padding:4px 24px 8px}
+  .kinds button{min-height:44px}.go a,.go button{min-height:44px}.me{min-height:36px}
+  .heb .sheets.sheets{grid-auto-columns:41%}
+  .space .sheets .nm{position:relative;z-index:2}
+}
+@media (max-width:860px) and (orientation:portrait){
+  .robo{width:min(56vw,33svh,330px)}
+  .space .sheets.sheets:not(.tall){--h:clamp(78px,13.5svh,170px)}
+}
+@media (max-width:860px) and (max-height:700px) and (orientation:portrait){.robo{width:min(46vw,27svh)}}
+/* ---------- טלפון לרוחב ---------- */
+@media (max-height:520px) and (orientation:landscape){
+  :root{--cap:56px;--peek:30px}
+  html{overflow:hidden auto}body{overflow:clip}
+  .home .scene{min-height:0}
+  .dock{top:7px;padding:4px}.dock a,.dock button{min-height:40px;font-size:17px;padding:2px 14px 6px}
+  .bar{padding:12px 74px 0 18px}.space .sheets .nm{position:relative;z-index:2}.blob img{height:34px}.blob{padding:10px 34px 24px 14px}
+  .halo{left:29%;top:55svh;width:min(56vw,108svh);aspect-ratio:1.2}
+  .stage{left:29%;top:55svh;width:min(47vw,116svh)}
+  .words{left:54%;right:0;top:57svh;bottom:auto;translate:0 -50%;padding-inline:0 24px}
+  .words h1{font-size:min(5.8vw,14svh);white-space:nowrap}.words p{font-size:17px;margin-top:4px}
+  .go{display:grid;grid-template-columns:repeat(3,auto);width:fit-content;margin:8px auto 0;gap:6px}
+  .go button{grid-column:1/-1;grid-row:1;justify-self:center;min-height:44px;padding:4px 28px 8px;font-size:18px}.go a{min-height:44px;padding:9px 12px 12px;font-size:16px;white-space:nowrap}
+  .home .bankF{bottom:-46svh}.home .bankB{bottom:-24svh}
+  .scr{padding-top:66px!important}
+  .scr>h2.x3,.scr>h2 .x3{font-size:min(5.6vw,12svh)!important}
+  .space .sub{font-size:18px;margin-top:0}
+  .st{--w:min(21vw,46svh);grid-template-columns:auto minmax(0,1fr);gap:24px;margin-top:10px;align-items:start}
+  .world{--rx:calc(var(--w)*.68);--ry:calc(var(--w)*.68);margin:46px calc(var(--w)*.18 + 34px)}
+  .world h3{font-size:calc(var(--w)*.17)}.world h3 small{font-size:16px}
+  .moons button{width:54px;height:54px;margin:-27px;font-size:22px}
+  .space .sheets.sheets{--h:clamp(84px,29svh,130px);gap:12px 16px}.space .sheets.sheets.tall{--h:clamp(150px,52svh,220px)}
+  .kit.scr>h2.x3{font-size:min(4.8vw,11svh)!important}.kit h3{font-size:22px;margin-top:4px}
+  .show{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:30px;margin-top:12px}
+  .dev{width:min(44vw,96svh);padding:8px;border-radius:16px;margin:0}
+  .pick>button{font-size:23px;padding:6px 0 11px;min-height:44px;opacity:.9}.pick p{font-size:17px}.pick .open{margin:7px 6px 12px}
+  .robo{width:min(24vw,50svh)}.bot,.end .bot{flex-direction:row;gap:7vw}.end.scr .bot{margin-block:auto 3svh}.end .last{margin-top:0}
+}
+@media (max-height:520px) and (orientation:landscape) and (max-width:860px){
+  .heb.scr>h2{text-align:center}
+  .abc{justify-content:center;gap:4vw;margin-top:6px}.abc .x3{font-size:min(8vw,18svh)!important}
+  .kinds{margin:10px 0 6px}.kinds button{font-size:17px;padding-inline:18px}
+  .heb .sheets.sheets,.heb .sheets.sheets.two{grid-template-rows:auto;grid-auto-columns:23%;--h:clamp(110px,36svh,170px)}
+}
+@media (max-height:520px) and (orientation:landscape) and (min-width:861px){
+  .heb.scr{grid-template-columns:230px minmax(0,1fr);column-gap:34px;align-content:start}
+  .abc{margin-top:4px}.abc .x3{font-size:52px}
+  .kinds{margin-top:14px;gap:6px}.kinds button{min-height:44px;font-size:18px;padding:4px 14px 8px}
+  .heb .sheets.sheets,.heb .sheets.sheets.two{--h:clamp(96px,29svh,150px)}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.home{height:100svh}}
 </style>
 </head>
