@@ -13,15 +13,15 @@ const DATA = {
      "items": [
       {
        "name": "מתארגנים לשיעור",
-       "ea": "EAHe6to1mSs"
+       "ea": "EAHfMeLoNtU"
       },
       {
        "name": "מטרת השיעור",
-       "ea": "EAHe6inzj_4"
+       "ea": "EAHfMRkzIA8"
       },
       {
        "name": "מטרת השיעור, לשון נקבה",
-       "ea": "EAHe6r0MVeE"
+       "ea": "EAHfMWpOhRA"
       },
       {
        "name": "כרטיס יציאה רפלקטיבי לשולחן",
@@ -43,7 +43,7 @@ const DATA = {
       },
       {
        "name": "רצועת שלבי השיעור",
-       "ea": "EAHe6iUZ7dM"
+       "ea": "EAHfMamZF-U"
       },
       {
        "name": "תפריט \"נתקעתי\"",
