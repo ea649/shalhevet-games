@@ -83,12 +83,12 @@ body[data-tool] .timer,body[data-tool] .noise{background:none;border:0;box-shado
 /* ===== מפת שיעור א–ב ===== */
 [data-tool=map-a] .card{border-top:0;padding-top:16px}
 /* צבע הקבוצה = כוכב לכת מצויר על מסלול הטיל */
-[data-tool=map-a] .pl{position:relative;background:none!important;border-color:transparent!important;box-shadow:none!important}
-[data-tool=map-a] .pl::before{content:"";position:absolute;inset:-6px;background:var(--pl) center/contain no-repeat;filter:drop-shadow(0 6px 7px rgba(60,26,110,.24))}
-[data-tool=map-a] .pl.ring::before{inset:-24%}
+:is([data-tool=map-a],[data-tool=map-gv]) .pl{position:relative;background:none!important;border-color:transparent!important;box-shadow:none!important}
+:is([data-tool=map-a],[data-tool=map-gv]) .pl::before{content:"";position:absolute;inset:-6px;background:var(--pl) center/contain no-repeat;filter:drop-shadow(0 6px 7px rgba(60,26,110,.24))}
+:is([data-tool=map-a],[data-tool=map-gv]) .pl.ring::before{inset:-24%}
 [data-tool=map-a] .track{--tok:clamp(60px,10vh,108px)}
-[data-tool=map-a] .colors{gap:22px}
-[data-tool=map-a] .colors .pl.sel{outline:3px solid var(--magenta);outline-offset:5px}
+:is([data-tool=map-a],[data-tool=map-gv]) .colors{gap:22px}
+:is([data-tool=map-a],[data-tool=map-gv]) .colors .pl.sel{outline:3px solid var(--magenta);outline-offset:5px}
 [data-tool=map-a] .act .big{filter:none}
 [data-tool=map-a].editing .act{min-height:90px}
 [data-tool=map-a].editing .act .big{height:clamp(84px,min(16vh,52cqi),220px)}
@@ -168,15 +168,15 @@ body[data-tool] .timer,body[data-tool] .noise{background:none;border:0;box-shado
 @media print{html{background:#fff}body::before,body::after,.track::after,.stations.one-row::after{display:none}}
 
 /* התפריט: פס כהה מעוגל, כמו בדף "חדשנות פדגוגית" */
-[data-tool=map-a] .tools .btns{align-items:center;gap:4px;padding:6px;border-radius:40px;background:#170a48f2;box-shadow:0 0 0 1.5px #ffffff30,0 18px 34px -16px #170a48}
-[data-tool=map-a] .tools .tb,[data-tool=map-a] .tools #botBtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 18px 3px;border-radius:30px;background:none;color:#fff;box-shadow:none;font-size:18px;line-height:1.2;white-space:nowrap}
-[data-tool=map-a] .tools .tb:hover{background:#ffffff24;box-shadow:none;transform:none}
-[data-tool=map-a] .tools .tb.nk-on{background:#ffffff2e!important;color:#fff!important}
-[data-tool=map-a] .tools #presentBtn{order:9;background:linear-gradient(78deg,#ff9f63,#f0537a 40%,#7b3ff2);padding-inline:22px}
-[data-tool=map-a] .tools #presentBtn:hover{filter:brightness(1.08)}
-[data-tool=map-a] .tools .tb:focus-visible{outline:3px solid #ffc9a3;outline-offset:2px}
-@media (max-width:1180px){[data-tool=map-a] .tools .tb,[data-tool=map-a] .tools #botBtn{font-size:16px;padding-inline:12px}}
-[data-tool=map-a].present .tools .edit-only{display:none!important}
+:is([data-tool=map-a],[data-tool=map-gv]) .tools .btns{align-items:center;gap:4px;padding:6px;border-radius:40px;background:#170a48f2;box-shadow:0 0 0 1.5px #ffffff30,0 18px 34px -16px #170a48}
+:is([data-tool=map-a],[data-tool=map-gv]) .tools .tb,:is([data-tool=map-a],[data-tool=map-gv]) .tools #botBtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 18px 3px;border-radius:30px;background:none;color:#fff;box-shadow:none;font-size:18px;line-height:1.2;white-space:nowrap}
+:is([data-tool=map-a],[data-tool=map-gv]) .tools .tb:hover{background:#ffffff24;box-shadow:none;transform:none}
+:is([data-tool=map-a],[data-tool=map-gv]) .tools .tb.nk-on{background:#ffffff2e!important;color:#fff!important}
+:is([data-tool=map-a],[data-tool=map-gv]) .tools #presentBtn{order:9;background:linear-gradient(78deg,#ff9f63,#f0537a 40%,#7b3ff2);padding-inline:22px}
+:is([data-tool=map-a],[data-tool=map-gv]) .tools #presentBtn:hover{filter:brightness(1.08)}
+:is([data-tool=map-a],[data-tool=map-gv]) .tools .tb:focus-visible{outline:3px solid #ffc9a3;outline-offset:2px}
+@media (max-width:1180px){:is([data-tool=map-a],[data-tool=map-gv]) .tools .tb,:is([data-tool=map-a],[data-tool=map-gv]) .tools #botBtn{font-size:16px;padding-inline:12px}}
+:is([data-tool=map-a],[data-tool=map-gv]).present .tools .edit-only{display:none!important}
 /* מספר התחנה כתוב על כוכב הלכת, ונשאר במקומו כשהקבוצות מתחלפות */
 [data-tool=map-a] .st>.num{position:absolute;z-index:4;top:0;left:50%;right:auto;transform:translateX(-50%);width:var(--tok);height:var(--tok);display:grid;place-items:center;padding-top:.28em;box-sizing:border-box;pointer-events:none;
   font:900 calc(var(--tok)*.6)/1 'TamlilCond','Tamlil',sans-serif;color:#fff;-webkit-text-stroke:.14em #1b1050;paint-order:stroke fill;text-shadow:0 .05em 0 #1b1050}
@@ -188,39 +188,39 @@ body[data-tool] .timer,body[data-tool] .noise{background:none;border:0;box-shado
   [data-tool=map-a] .track{--amp:clamp(20px,5vh,52px)}
   [data-tool=map-a] .track .st{margin-top:calc(var(--amp)*var(--dy,0));margin-bottom:calc(var(--amp)*(1 - var(--dy,0)))}
   [data-tool=map-a] .track::before{display:none}
-  [data-tool=map-a] .wave{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:0;pointer-events:none}
-  [data-tool=map-a] .wave path{fill:none;stroke:var(--dot);stroke-width:8;stroke-linecap:round;stroke-dasharray:0 21}
+  :is([data-tool=map-a],[data-tool=map-gv]) .wave{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:0;pointer-events:none}
+  :is([data-tool=map-a],[data-tool=map-gv]) .wave path{fill:none;stroke:var(--dot);stroke-width:8;stroke-linecap:round;stroke-dasharray:0 21}
   [data-tool=map-a] .track::after{top:var(--ry,-10px)}
 }
 
 /* התפריט באמצע הדף, הלוגואים מימין */
 @media (min-width:1101px){
-  [data-tool=map-a] .tools{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(0,1fr);gap:14px}
-  [data-tool=map-a] .tools .btns{grid-column:2;flex-wrap:nowrap}
-  [data-tool=map-a] .tools .logo{height:clamp(28px,3.1vw,54px)}[data-tool=map-a] .tools .logo.prog{height:clamp(38px,4vw,70px)}[data-tool=map-a] .tools .logos{gap:9px}
-  [data-tool=map-a] .tools .tb,[data-tool=map-a] .tools #botBtn{font-size:clamp(14px,1.15vw,18px);padding-inline:clamp(6px,.8vw,18px)}
+  :is([data-tool=map-a],[data-tool=map-gv]) .tools{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(0,1fr);gap:14px}
+  :is([data-tool=map-a],[data-tool=map-gv]) .tools .btns{grid-column:2;flex-wrap:nowrap}
+  :is([data-tool=map-a],[data-tool=map-gv]) .tools .logo{height:clamp(28px,3.1vw,54px)}:is([data-tool=map-a],[data-tool=map-gv]) .tools .logo.prog{height:clamp(38px,4vw,70px)}:is([data-tool=map-a],[data-tool=map-gv]) .tools .logos{gap:9px}
+  :is([data-tool=map-a],[data-tool=map-gv]) .tools .tb,:is([data-tool=map-a],[data-tool=map-gv]) .tools #botBtn{font-size:clamp(14px,1.15vw,18px);padding-inline:clamp(6px,.8vw,18px)}
 }
 /* עננים בולטים בתחתית: שתי שכבות סגלגלות מאחור ושכבה לבנה מלפנים */
 body[data-tool=map-a]::after{height:30vh;bottom:0;opacity:1;background:url(lesson-map-a/img/atz/clouds2.webp) center top/max(100vw,104vh) auto no-repeat}
 
 /* ===== מפת שיעור א–ב בנייד: מסלול שיורד לאורך הצד, וליד כל כוכב מלבן קומפקטי ===== */
-[data-tool=map-a] .tools #moreBtn{display:none}
+:is([data-tool=map-a],[data-tool=map-gv]) .tools #moreBtn{display:none}
 @media screen and (max-width:900px){
   [data-tool=map-a]{--col:92px;padding-bottom:90px}
   [data-tool=map-a] .page{grid-template-columns:var(--col) minmax(0,1fr);column-gap:10px;row-gap:14px;max-width:620px}
-  [data-tool=map-a] .tools,[data-tool=map-a] .timer,[data-tool=map-a] .track,[data-tool=map-a] .foot-note{grid-column:1/-1}
+  :is([data-tool=map-a],[data-tool=map-gv]) .tools,[data-tool=map-a] .timer,[data-tool=map-a] .track,[data-tool=map-a] .foot-note{grid-column:1/-1}
   [data-tool=map-a] .top,[data-tool=map-a] .lane{display:contents}
   /* תפריט */
-  [data-tool=map-a] .tools{position:relative;z-index:20;flex-wrap:nowrap;gap:8px}
-  [data-tool=map-a] .tools .logos{gap:7px;min-width:0}
-  [data-tool=map-a] .tools .logo{height:clamp(24px,7.4vw,40px)}[data-tool=map-a] .tools .logo.prog{height:clamp(34px,10.5vw,58px)}
-  [data-tool=map-a] .tools .btns{flex:none;flex-wrap:nowrap;padding:5px}
-  [data-tool=map-a] .tools .tb,[data-tool=map-a] .tools #botBtn{font-size:16px;min-height:44px;padding-inline:13px}
-  [data-tool=map-a].editing .tools #moreBtn{display:inline-flex;gap:6px}
-  [data-tool=map-a] .tools #moreBtn svg{position:relative;top:-2px}
-  [data-tool=map-a].editing .tools .btns:not(.open)>.tb:not(#moreBtn){display:none}
-  [data-tool=map-a].editing .tools .btns.open{position:absolute;top:0;left:0;width:min(270px,78vw);flex-direction:column;align-items:stretch;padding:8px;border-radius:30px;box-shadow:0 0 0 1.5px #ffffff30,0 24px 50px -10px #170a48}
-  [data-tool=map-a] .tools .btns.open .tb,[data-tool=map-a] .tools .btns.open #botBtn{font-size:18px;min-height:48px}
+  :is([data-tool=map-a],[data-tool=map-gv]) .tools{position:relative;z-index:20;flex-wrap:nowrap;gap:8px}
+  :is([data-tool=map-a],[data-tool=map-gv]) .tools .logos{gap:7px;min-width:0}
+  :is([data-tool=map-a],[data-tool=map-gv]) .tools .logo{height:clamp(24px,7.4vw,40px)}:is([data-tool=map-a],[data-tool=map-gv]) .tools .logo.prog{height:clamp(34px,10.5vw,58px)}
+  :is([data-tool=map-a],[data-tool=map-gv]) .tools .btns{flex:none;flex-wrap:nowrap;padding:5px}
+  :is([data-tool=map-a],[data-tool=map-gv]) .tools .tb,:is([data-tool=map-a],[data-tool=map-gv]) .tools #botBtn{font-size:16px;min-height:44px;padding-inline:13px}
+  :is([data-tool=map-a],[data-tool=map-gv]).editing .tools #moreBtn{display:inline-flex;gap:6px}
+  :is([data-tool=map-a],[data-tool=map-gv]) .tools #moreBtn svg{position:relative;top:-2px}
+  :is([data-tool=map-a],[data-tool=map-gv]).editing .tools .btns:not(.open)>.tb:not(#moreBtn){display:none}
+  :is([data-tool=map-a],[data-tool=map-gv]).editing .tools .btns.open{position:absolute;top:0;left:0;width:min(270px,78vw);flex-direction:column;align-items:stretch;padding:8px;border-radius:30px;box-shadow:0 0 0 1.5px #ffffff30,0 24px 50px -10px #170a48}
+  :is([data-tool=map-a],[data-tool=map-gv]) .tools .btns.open .tb,:is([data-tool=map-a],[data-tool=map-gv]) .tools .btns.open #botBtn{font-size:18px;min-height:48px}
   /* טיימר בשורה אחת; מתחתיו החלפת תחנות והרמזור */
   [data-tool=map-a] .timer{width:100%;box-sizing:border-box;justify-content:center;gap:16px;padding:0}
   [data-tool=map-a] .timer .dial{width:clamp(104px,31vw,160px)}
@@ -235,9 +235,9 @@ body[data-tool=map-a]::after{height:30vh;bottom:0;opacity:1;background:url(lesso
   [data-tool=map-a] .track .st>.tok,[data-tool=map-a] .track .st>.num{grid-column:1;grid-row:1;justify-self:start;margin-inline-start:calc((var(--col) - var(--tok))*var(--dy,.5))}
   [data-tool=map-a] .track .st>.num{position:relative;left:auto;transform:none}
   [data-tool=map-a] .track .st>.card{grid-column:2;grid-row:1}
-  [data-tool=map-a] .pl.ring::before{inset:-18%}
-  [data-tool=map-a] .wave{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:0;pointer-events:none}
-  [data-tool=map-a] .wave path{fill:none;stroke:var(--dot);stroke-width:7;stroke-linecap:round;stroke-dasharray:0 17}
+  :is([data-tool=map-a],[data-tool=map-gv]) .pl.ring::before{inset:-18%}
+  :is([data-tool=map-a],[data-tool=map-gv]) .wave{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:0;pointer-events:none}
+  :is([data-tool=map-a],[data-tool=map-gv]) .wave path{fill:none;stroke:var(--dot);stroke-width:7;stroke-linecap:round;stroke-dasharray:0 17}
   [data-tool=map-a] .track::before{display:none}
   [data-tool=map-a] .track::after{display:block;left:auto;right:22px;top:auto;bottom:4px;width:44px}
   /* המלבן: שם ואינטליגנציה מימין, איור משמאל */
@@ -254,7 +254,7 @@ body[data-tool=map-a]::after{height:30vh;bottom:0;opacity:1;background:url(lesso
   [data-tool=map-a] .add-st{flex-direction:row;margin:0;margin-inline-start:calc(var(--col) + 10px);min-height:76px;font-size:17px}
   [data-tool=map-a] .add-st br{display:none}
   /* חלונות הבחירה וכפתורים באצבע */
-  [data-tool=map-a] .colors{gap:14px}
+  :is([data-tool=map-a],[data-tool=map-gv]) .colors{gap:14px}
   body[data-tool=map-a]::after{height:max(15vh,96px);background-size:max(100vw,83vh) auto}
   [data-tool=map-a] .track:not(:has(.add-st)){padding-bottom:84px}
 }
@@ -263,3 +263,77 @@ body[data-tool=map-a]::after{height:30vh;bottom:0;opacity:1;background:url(lesso
 /* מפת שיעור א–ב: בלי עננים, רקע נקי ורגוע לכיתות הנמוכות (בקשת אסתי, 29.12.2026) */
 body[data-tool=map-a]::after{content:none;background:none}
 @media screen and (max-width:900px){[data-tool=map-a]{padding-bottom:24px}}
+
+/* ===== מפת שיעור ג–ו: אותה משפחה, בוגרת יותר. מסלול גלי וכוכבי לכת, כרטיס יציאה בכחול כהה על עננים ===== */
+body[data-tool=map-gv]::after{height:27vh;bottom:0;opacity:1;background:url(lesson-map-a/img/atz/clouds2.webp) center top/max(100vw,93vh) auto no-repeat}
+[data-tool=map-gv] .st .tab{display:none}
+[data-tool=map-gv] .stw>.num{position:absolute;z-index:4;top:0;left:50%;transform:translateX(-50%);width:var(--tok);height:var(--tok);display:grid;place-items:center;padding-top:.28em;box-sizing:border-box;pointer-events:none;
+  font:900 calc(var(--tok)*.6)/1 'TamlilCond','Tamlil',sans-serif;color:#fff;-webkit-text-stroke:.14em #1b1050;paint-order:stroke fill;text-shadow:0 .05em 0 #1b1050}
+[data-tool=map-gv] .stw:has(.tok.empty)>.num{top:-.2em;font-size:calc(var(--tok)*.42)}
+[data-tool=map-gv] .tok.empty{align-items:end}
+[data-tool=map-gv] .st .ttl{padding:4px 4px 0}
+[data-tool=map-gv] .st .hint{font-style:normal}
+[data-tool=map-gv] .del{top:12px;left:12px}
+[data-tool=map-gv] .card.st{box-shadow:0 0 0 2.5px color-mix(in srgb,var(--gc) 48%,#fff),0 20px 34px -24px rgba(60,30,130,.6)}
+[data-tool=map-gv] .card.entry{border:0;box-shadow:0 0 0 1.5px var(--line),0 18px 34px -24px rgba(60,30,130,.5)}
+/* כרטיס היציאה סוגר את המסלול: כחול כהה, כמו התפריט */
+[data-tool=map-gv] .card.exit{border:0;background:#170a48;box-shadow:0 20px 36px -18px #170a48;padding:10px 24px 10px 12px;border-radius:30px}
+[data-tool=map-gv] .card.exit .ttl{color:#fff;padding-top:5px}
+[data-tool=map-gv] .card.exit .lines{background:#fff;color:var(--ink);border-radius:20px;padding:8px 16px 4px}
+.present[data-tool=map-gv] .card.exit:has(.lines:empty),.present[data-tool=map-gv] .card.entry:has(.q:empty){visibility:hidden}
+/* "תיקון ניקוד" מופיע מתחת לתפריט, כדי שהתפריט לא יזוז בזמן כתיבה */
+[data-tool=map-gv] .tools .btns{position:relative}
+[data-tool=map-gv] .tools .nk-fix.tb{position:absolute;z-index:9;top:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#170a48;box-shadow:0 0 0 2px #fff}
+[data-tool=map-gv] .tools .lessons-btn b{color:#ffc9a3;max-width:12ch}
+
+@media screen and (min-width:901px){
+  [data-tool=map-gv] .stations.one-row{--tok:clamp(50px,8.4vh,88px);--amp:clamp(12px,3.4vh,36px)}
+  [data-tool=map-gv] .stations.one-row .stw{margin-top:calc(var(--amp)*var(--dy,0));margin-bottom:calc(var(--amp)*(1 - var(--dy,0)));gap:12px}
+  [data-tool=map-gv] .stations.one-row::before{display:none!important}
+  [data-tool=map-gv] .stations.one-row::after{top:var(--ry,-10px)}
+  [data-tool=map-gv] .wave{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:0;pointer-events:none}
+  [data-tool=map-gv] .wave path{fill:none;stroke:var(--dot);stroke-width:8;stroke-linecap:round;stroke-dasharray:0 21}
+}
+@media (min-width:1101px){
+  [data-tool=map-gv] .tools .tb,[data-tool=map-gv] .tools #botBtn{font-size:clamp(13.5px,1.08vw,18px);padding-inline:clamp(6px,.72vw,16px)}
+  [data-tool=map-gv] .tools{grid-template-columns:max-content minmax(0,1fr)}
+  [data-tool=map-gv] .tools .btns{justify-self:center}
+}
+@media screen and (max-width:900px){
+  [data-tool=map-gv]{--col:72px}
+  [data-tool=map-gv] .page{max-width:620px;gap:16px}
+  [data-tool=map-gv] .tools .nk-fix.tb{position:fixed;top:auto;bottom:14px}
+  [data-tool=map-gv] .top{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:14px}
+  [data-tool=map-gv] .entry{flex:1 1 100%;flex-direction:column;align-items:stretch;padding:14px 16px;gap:8px}
+  [data-tool=map-gv] .noise,[data-tool=map-gv] .timer{margin:0;padding:0}
+  [data-tool=map-gv] .noise .hide-x{position:static;order:9}
+  [data-tool=map-gv] .lane .rot-row{justify-self:start}
+  [data-tool=map-gv] .stations,[data-tool=map-gv].present .stations,[data-tool=map-gv] .stations.one-row{--tok:54px;grid-template-columns:minmax(0,1fr);gap:16px;padding-bottom:84px}
+  [data-tool=map-gv] .stations::before{display:none}
+  [data-tool=map-gv] .stations::after{content:"";display:block;position:absolute;right:22px;left:auto;top:auto;bottom:4px;width:44px;aspect-ratio:267/344;background:url(pedagogy/img/logo/rocket.webp) center/contain no-repeat}
+  [data-tool=map-gv] .stw{display:grid;grid-template-columns:var(--col) minmax(0,1fr);gap:0 10px;align-items:start}
+  [data-tool=map-gv] .stw>.tok,[data-tool=map-gv] .stw>.num{grid-column:1;grid-row:1;margin-top:14px;margin-inline-start:calc((var(--col) - var(--tok))*var(--dy,.5))}
+  [data-tool=map-gv] .stw>.num{position:relative;left:auto;top:auto;transform:none}
+  [data-tool=map-gv] .stw>.st{grid-column:2;grid-row:1;min-height:0}
+  [data-tool=map-gv] .st{--icon:72px}
+  [data-tool=map-gv] .st .lines{min-height:3em}
+  [data-tool=map-gv] .wave{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:0;pointer-events:none}
+  [data-tool=map-gv] .wave path{fill:none;stroke:var(--dot);stroke-width:7;stroke-linecap:round;stroke-dasharray:0 17}
+  [data-tool=map-gv] .add-st{flex-direction:row;margin:0;margin-inline-start:calc(var(--col) + 10px);min-height:70px;font-size:17px}
+  [data-tool=map-gv] .add-st br{display:none}
+  [data-tool=map-gv] .card.exit{flex-direction:column;align-items:stretch;gap:8px;padding:14px;border-radius:26px}
+  body[data-tool=map-gv]::after{height:max(15vh,96px);background-size:max(100vw,83vh) auto}
+}
+@media print{[data-tool=map-gv] .wave{display:none}[data-tool=map-gv] .card.exit{background:#fff;box-shadow:0 0 0 1.5px var(--line)}[data-tool=map-gv] .card.exit .ttl{color:var(--navy)}}
+[data-tool=map-gv] .tools .tb[hidden]{display:none!important}
+[data-tool=map-gv] .dial .tst{font-size:clamp(10px,9.4cqw,17px)}
+[data-tool=map-gv] .foot-note{color:var(--navy)}
+@media (min-width:901px){[data-tool=map-gv] .tools .btns{flex-wrap:wrap;justify-content:center}}
+[data-tool=map-gv] .tools .lessons-btn b{margin-inline-start:.3em}
+@media screen and (max-width:900px){.editing:is([data-tool=map-a],[data-tool=map-gv]) .tools .btns.open #moreBtn{order:-1}}
+/* חמש תחנות במסך צר: סמלים וטקסט קטנים יותר, כדי שהמשימה תיכנס */
+@media screen and (min-width:901px){@container st (max-width:200px){
+  [data-tool=map-gv] .st-head{--icon:clamp(40px,6vh,56px)}
+  [data-tool=map-gv] .st .lines,[data-tool=map-gv].editing .st .lines{font-size:clamp(15px,2vh,18px);line-height:1.3}
+  [data-tool=map-gv] .st .bring{padding:6px 7px 7px}[data-tool=map-gv] .st .bring .bf{font-size:15px;line-height:1.2;padding:4px 6px}
+}}

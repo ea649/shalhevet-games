@@ -356,8 +356,9 @@ body.present .tools .btns .edit-only,body.present .foot-note{display:none}
   @page{size:A4 landscape;margin:8mm}
 }
 </style>
+<link rel="stylesheet" href="../atzmaim-tools.css?v=17">
 </head>
-<body class="editing">
+<body class="editing" data-tool="map-gv">
 <div class="page">
 
   <div class="tools">
@@ -368,13 +369,14 @@ body.present .tools .btns .edit-only,body.present .foot-note{display:none}
     </div>
     <div class="btns">
       <button class="tb main" id="presentBtn">מצב הקרנה</button>
-      <button class="tb edit-only lessons-btn" id="lessonsBtn">📚 השיעורים שלי · <b id="curName"></b></button>
+      <button class="tb edit-only lessons-btn" id="lessonsBtn">השיעורים שלי · <b id="curName"></b></button>
       <button class="tb edit-only" id="newBtn">+ שיעור חדש</button>
-      <button class="tb main edit-only" id="botBtn" title="מדביקים את סיכום המערך מהשלהבוט – והכרטיסיות מתמלאות לבד">📋 מילוי מהשלהבוט</button>
+      <button class="tb main edit-only" id="botBtn" title="מדביקים את סיכום המערך מהשלהבוט – והכרטיסיות מתמלאות לבד">מילוי מהשלהבוט</button>
       <button class="tb edit-only nk-on" id="nikBtn">ניקוד: פועל</button>
       <button class="tb edit-only nk-fix" id="nikFixBtn" title="לוחצים על שדה ואז כאן – כדי לבחור ניקוד אחר או לתקן ידנית">תיקון ניקוד</button>
       <button class="tb edit-only" id="shareBtn">העתקת קישור לשיעור</button>
       <button class="tb edit-only" id="printBtn">הדפסה</button>
+      <button class="tb edit-only" id="moreBtn" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>תפריט</button>
       <button class="tb ghost" id="showEntry" hidden>+ כרטיס כניסה</button>
       <button class="tb ghost" id="showNoise" hidden>+ מד רעש</button>
     </div>
@@ -442,11 +444,13 @@ body.present .tools .btns .edit-only,body.present .foot-note{display:none}
     </div>
   </section>
 
+  <div class="lane">
   <div class="rot-row">
-    <button class="rotate" id="rotateBtn" title="כל קבוצה עוברת לתחנה הבאה">החלפת תחנות <span class="arr">⬅</span></button>
+    <button class="rotate" id="rotateBtn" title="כל קבוצה עוברת לתחנה הבאה"><img class="rk" src="../pedagogy/img/logo/rocket.webp" alt=""><span class="rt">החלפת<br>תחנות</span><span class="arr">⬅</span></button>
   </div>
 
   <section class="stations" id="stations"></section>
+  </div>
 
   <div class="card exit">
     <span class="ttl">כרטיס יציאה</span>
@@ -482,7 +486,7 @@ body.present .tools .btns .edit-only,body.present .foot-note{display:none}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="../nikud.js"></script>
+<script src="nikud.js"></script>
 <script src="../shalhebot.js"></script>
 <script>
 const INTEL = [
@@ -531,7 +535,13 @@ saveLib();
 const wrap = document.getElementById('stations');
 const MIN_ST = 1, MAX_ST = 8;
 // group colours: group g stands at station (g + shift) % n; "החלפת תחנות" adds 1 to shift
-const COLORS = ['#EE2F62','#1EBCD7','#FDB916','#3DBB4E','#F36F29','#AA479A','#513996','#BDCC32','#8B5A2B','#9AA0A6'];
+const COLORS = ['#EE2F62','#1EBCD7','#FDB916','#BDCC32','#AA479A','#513996','#F36F29','#3DBB4E','#8B5A2B','#9AA0A6'];
+// every group colour is a painted planet (same planets as the א–ב map); SOFT = the planet's own shade
+const SOFT = ['#EE3F6A','#3CBEDA','#FFAE5C','#BDCC32','#B548B0','#6A48C0','#F3743A','#3DBB6E','#A0694A','#A4A6C4'];
+const planet = c => COLORS.includes(c) ? `--pl:url(${new URL(`../lesson-map-a/img/atz/p${COLORS.indexOf(c)}.webp`, document.baseURI).href})` : '';
+const planetCls = c => !COLORS.includes(c) ? '' : [1,7].includes(COLORS.indexOf(c)) ? 'pl ring' : 'pl';
+const soft = c => SOFT[COLORS.indexOf(c)] || c;
+const DY = [.55, 0, 1, .3, .85]; // station heights along the wavy path (one row), 0 = high, 1 = low
 const nextColor = () => COLORS.find(c => !state.groups.includes(c)) || '';
 function ensureGroups(){
   const n = state.stations.length;
@@ -541,6 +551,28 @@ function ensureGroups(){
   state.shift = ((+state.shift || 0) % n + n) % n;
 }
 const groupAt = i => { const n = state.stations.length; return ((i - state.shift) % n + n) % n; };
+// the dotted path: from the "החלפת תחנות" circle, through every planet, to the rocket
+function drawWave(){
+  const tall = innerWidth <= 900, old = wrap.querySelector('.wave');
+  if (old) old.remove();
+  if (!tall && !wrap.classList.contains('one-row')) return;
+  const pts = [...wrap.querySelectorAll('.stw')].map(st => { const t = st.querySelector('.tok'); return [st.offsetLeft + t.offsetLeft + t.offsetWidth / 2, st.offsetTop + t.offsetTop + t.offsetHeight / 2]; });
+  if (!pts.length) return;
+  const box = wrap.getBoundingClientRect(), rb = document.getElementById('rotateBtn').getBoundingClientRect(), last = pts[pts.length - 1];
+  let d;
+  if (tall) { // phone: the path runs down the side
+    if (rb.width) pts.unshift([rb.left - box.left + rb.width / 2, rb.bottom - box.top + 6]);
+    pts.push([box.width - 46, wrap.offsetHeight - 62]);
+    d = pts.map(([x, y], i) => { if (!i) return `M${x} ${y}`; const [a, b] = pts[i - 1], m = (b + y) / 2; return `C${a} ${m} ${x} ${m} ${x} ${y}`; });
+  } else {
+    const rocket = parseFloat(getComputedStyle(wrap, '::after').width) || 50, ry = Math.max(0, last[1] - rocket * 1.15);
+    wrap.style.setProperty('--ry', ry - 10 + 'px');
+    if (rb.width) pts.unshift([rb.left - box.left - 4, rb.top - box.top + rb.height / 2]);
+    pts.push([rocket * .62, ry - 10 + rocket * 1.2]);
+    d = pts.map(([x, y], i) => { if (!i) return `M${x} ${y}`; const [a, b] = pts[i - 1], m = (a + x) / 2; return `C${m} ${b} ${m} ${y} ${x} ${y}`; });
+  }
+  wrap.insertAdjacentHTML('afterbegin', `<svg class="wave" aria-hidden="true"><path d="${d.join('')}"/></svg>`);
+}
 function renderStations(){
   ensureGroups();
   wrap.innerHTML = '';
@@ -551,11 +583,11 @@ function renderStations(){
   state.stations.forEach((s,i) => {
     const g = groupAt(i), col = state.groups[g] || '';
     const sw = document.createElement('div');
-    sw.className = 'stw';
-    sw.innerHTML = `<button class="tok ${col ? '' : 'empty'}" data-g="${g}" style="--gc:${col || '#ccc'}" title="צבע הקבוצה" aria-label="צבע הקבוצה">${col ? '' : 'צבע'}</button>`;
+    sw.className = 'stw'; sw.style.setProperty('--dy', DY[i] ?? .5);
+    sw.innerHTML = `<button class="tok ${col ? planetCls(col) : 'empty'}" data-g="${g}" style="--gc:${soft(col) || '#ccc'};${planet(col)}" title="צבע הקבוצה" aria-label="צבע הקבוצה של תחנה ${i+1}">${col ? '' : 'צבע'}</button><span class="num" aria-hidden="true">${i+1}</span>`;
     const el = document.createElement('div');
     el.className = `card st ${ST_LOOK[i % ST_LOOK.length]} ${col ? 'grp' : ''}`;
-    if (col) el.style.setProperty('--gc', col);
+    if (col) el.style.setProperty('--gc', soft(col));
     sw.appendChild(el);
     const its = intelsOf(s).map(k => INTEL.find(x => x[0] === k)).filter(Boolean);
     el.innerHTML = `
@@ -583,11 +615,15 @@ function renderStations(){
     const add = document.createElement('button');
     add.className = 'add-st'; add.title = 'הוספת תחנה';
     add.style.gridRow = `1 / span ${rows}`;
-    add.innerHTML = '<span class="plus">+</span>הוספת<br>תחנה';
+    add.innerHTML = '<span class="plus">+</span>הוספת <br>תחנה';
     wrap.appendChild(add);
   }
+  drawWave();
 }
 renderStations();
+new ResizeObserver(() => drawWave()).observe(wrap);
+document.fonts && document.fonts.ready.then(drawWave);
+addEventListener('load', drawWave);
 wrap.addEventListener('click', e => {
   const bl = e.target.closest('.bring .bl'); if (bl) { bl.nextElementSibling.focus(); return; }
   if (e.target.closest('.add-st')) {
@@ -619,7 +655,7 @@ document.getElementById('rotateBtn').onclick = e => {
 // group colour picker
 const pickColor = document.getElementById('pickColor'), colorGrid = document.getElementById('colorGrid');
 let colorFor = -1;
-colorGrid.innerHTML = COLORS.map(c => `<button data-v="${c}" style="--gc:${c}" aria-label="צבע"></button>`).join('');
+colorGrid.innerHTML = COLORS.map(c => `<button class="${planetCls(c)}" data-v="${c}" style="--gc:${soft(c)};${planet(c)}" aria-label="צבע"></button>`).join('');
 function openColors(g){
   colorFor = g;
   colorGrid.querySelectorAll('button').forEach(b => b.classList.toggle('sel', b.dataset.v === state.groups[g]));
@@ -815,9 +851,15 @@ function setPresent(on){
   document.body.classList.toggle('editing', !on);
   document.querySelectorAll('[contenteditable]').forEach(el => el.contentEditable = on ? 'false' : 'true');
   presentBtn.textContent = on ? 'חזרה לעריכה' : 'מצב הקרנה';
+  drawWave();
   if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
   if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
 }
+// phone: the toolbar folds into one "תפריט" button
+const moreBtn = document.getElementById('moreBtn'), btns = moreBtn.parentElement;
+const setMenu = on => { btns.classList.toggle('open', on); moreBtn.setAttribute('aria-expanded', on); };
+moreBtn.onclick = () => setMenu(!btns.classList.contains('open'));
+document.addEventListener('click', e => { if (!e.target.closest('#moreBtn')) setMenu(false); });
 presentBtn.onclick = () => setPresent(!document.body.classList.contains('present'));
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('present')) setPresent(false); });
 document.getElementById('printBtn').onclick = () => window.print();
@@ -892,7 +934,7 @@ function applyHide(){
   const hideE = !!state.hideEntry, hideN = !!lib.hideNoise;
   document.getElementById('entryCard').hidden = hideE;
   document.getElementById('showEntry').hidden = !hideE;
-  noiseEl.hidden = hideN;
+  noiseEl.hidden = hideN; drawWave();
   document.getElementById('showNoise').hidden = !hideN;
 }
 document.getElementById('hideEntry').onclick = () => { state.hideEntry = true; save(); applyHide(); };
