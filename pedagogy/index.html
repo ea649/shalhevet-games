@@ -236,6 +236,8 @@ ul{list-style:none}
 .soon{display:inline-block;margin-top:16px;font-weight:700;font-size:22px;line-height:1.2;color:#fff;background:#c92655;padding:7px 26px 11px;border-radius:26px}
 .end .last{position:relative;z-index:3;margin-top:10px;padding:0 0 60px}
 .end .last p{font-size:clamp(38px,6vw,88px);margin-inline:auto}
+/* כל חצי משפט בשורה שלא נשברת, כדי שהצל והצבע יישארו זה על זה גם באייפון */
+.motto{display:flex;flex-wrap:wrap;justify-content:center;gap:.08em .24em}.motto .x3{font-size:inherit;white-space:nowrap}
 .end .clip{position:absolute;inset:0;overflow:hidden;z-index:1}.end .bankF{bottom:-22%}
 
 /* ---------- כל נושא = כמעט מסך שלם, והקימור של הנושא הבא מציץ מלמטה ---------- */
@@ -486,7 +488,7 @@ ul{list-style:none}
       <!-- כשהבוט מוכן: מחליפים את השורה הבאה בכפתור כניסה -->
       <span class="soon">בקרוב</span></div>
   </div>
-  <div class="last"><p class="x3" data-t="להצמיח ילדים עצמאיים&nbsp;– זה בידיים שלי!">להצמיח ילדים עצמאיים&nbsp;– זה בידיים שלי!</p></div>
+  <div class="last"><p class="motto"><span class="x3" data-t="להצמיח ילדים עצמאיים&nbsp;–">להצמיח ילדים עצמאיים&nbsp;–</span> <span class="x3" data-t="זה בידיים שלי!">זה בידיים שלי!</span></p></div>
   <div class="clip"><img class="layer bankF" src="img/space/bank1.webp" alt="" loading="lazy"></div>
 </footer>
 
