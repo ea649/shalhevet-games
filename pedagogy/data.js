@@ -32,41 +32,58 @@ const DATA = {
     {
      "key": "g-d",
      "tab": "ג–ד",
+     "look": "many",
      "items": [
       {
-       "name": "סיימתי! מה עכשיו? שלט קיר",
-       "ea": "EAHe6tFlfT0"
+       "name": "סיימתי! שלט קיר לבנים",
+       "ea": "EAHfMi3Ej7Y"
       },
       {
-       "name": "סיימתי! מה עכשיו? כרטיס שולחן",
-       "ea": "EAHe6vZHLMc"
+       "name": "סיימתי! שלט קיר לבנות",
+       "ea": "EAHfMgG3yDc"
+      },
+      {
+       "name": "סיימתי! כרטיס שולחן לבנים",
+       "ea": "EAHfMtfVmII"
+      },
+      {
+       "name": "סיימתי! כרטיס שולחן לבנות",
+       "ea": "EAHfMooQmEw"
       },
       {
        "name": "רצועת שלבי השיעור",
        "ea": "EAHfMamZF-U"
       },
       {
-       "name": "תפריט \"נתקעתי\"",
-       "ea": "EAHe6o2_B0c"
+       "name": "תפריט \"נתקעתי\" לבנים",
+       "ea": "EAHfMg-PcvM"
+      },
+      {
+       "name": "תפריט \"נתקעתי\" לבנות",
+       "ea": "EAHfMlibYV0"
       }
      ]
     },
     {
      "key": "h-v",
      "tab": "ה–ו",
-     "look": "tall",
+     "look": "tall four",
      "items": [
       {
        "name": "פלייליסט שבועי",
-       "ea": "EAHe6qHAcKk"
+       "ea": "EAHfMtWl0eo"
       },
       {
        "name": "לוח בחירה",
-       "ea": "EAHe6hPamQQ"
+       "ea": "EAHfMtF74pc"
       },
       {
-       "name": "תפריט \"נתקעתי\"",
-       "ea": "EAHe6gWR0KE"
+       "name": "תפריט \"נתקעתי\" לבנים",
+       "ea": "EAHfMg-PcvM"
+      },
+      {
+       "name": "תפריט \"נתקעתי\" לבנות",
+       "ea": "EAHfMlibYV0"
       }
      ]
     }
