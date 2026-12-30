@@ -25,7 +25,7 @@ const DATA = {
       },
       {
        "name": "כרטיס יציאה רפלקטיבי לשולחן",
-       "ea": "EAHe6oOZaGY"
+       "ea": "EAHfMizqFD0"
       }
      ]
     },
