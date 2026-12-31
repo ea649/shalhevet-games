@@ -379,7 +379,7 @@ function render(){
         ${it ? `<img src="${ICON(it[0])}" alt="${it[1]}">` : '+ סמל אינטליגנציה'}
       </button>
       <div class="write"></div>
-      <button class="mk ${s.must ? 'on' : ''}" data-must="${i}">${s.must ? STAR + 'חובה · ביטול' : STAR_O + 'משימת חובה'}</button>`;
+      <button class="mk ${s.must ? 'on' : ''}" data-must="${i}" aria-pressed="${!!s.must}">${s.must ? STAR + 'משימת חובה' : STAR_O + 'משימת חובה'}</button>`;
     cols.appendChild(el);
     el.querySelector('.ttl').innerText = s.title || '';
   });
