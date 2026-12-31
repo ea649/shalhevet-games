@@ -124,21 +124,21 @@ const DATA = {
    "text": "כרטיס כניסה, תחנות וכרטיס יציאה במסך אחד",
    "open": "פתיחת מפת שיעור ג–ו",
    "href": "../entry-card/",
-   "img": "img/tool-map-gv.png"
+   "img": "img/tool-map-gv-2.png"
   },
   {
    "name": "טבלת משימות לשיעור א–ב",
    "text": "כל קבוצה רואה מה היא עושה בכל תחנה, עם טיימר ומד רעש",
    "open": "פתיחת טבלת המשימות",
    "href": "../stations-table/",
-   "img": "img/tool-table.png"
+   "img": "img/tool-table-2.png"
   },
   {
    "name": "שיעור גמיש – כיתה א'",
    "text": "הילדים בוחרים תחנה וכותבים את שמם אחרי שסיימו",
    "open": "פתיחת שיעור גמיש",
    "href": "../flexible-lesson-a/",
-   "img": "img/tool-flexible.png"
+   "img": "img/tool-flexible-2.png"
   }
  ],
  "hebrew": [

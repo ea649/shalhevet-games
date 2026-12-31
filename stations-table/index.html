@@ -225,16 +225,21 @@ body.present .foot-note{display:none}
   .rl.cur{background:none;color:var(--ink);box-shadow:none}.rl small{display:none}.rl.done{color:var(--ink)}
 }
 </style>
+<link rel="stylesheet" href="../atzmaim-tools.css?v=19">
 </head>
-<body class="editing">
+<body class="editing" data-tool="table">
 <div class="page">
 
   <div class="tools">
-    <img class="logo" src="../canva/assets/shalhevet-logo.png" alt="שלהבות חב&quot;ד">
+    <div class="logos">
+      <img class="logo" src="../canva/assets/shalhevet-logo.png" alt="שלהבות חב&quot;ד">
+      <span class="sep"></span>
+      <img class="logo prog" src="../pedagogy/img/atzmaim-logo.png" alt="עצמאיים לחיים">
+    </div>
     <div class="btns">
       <button class="tb main" id="presentBtn">מצב הקרנה</button>
-      <button class="tb main edit-only" id="botBtn" title="מדביקים את סיכום המערך מהשלהבוט – והטבלה מתמלאת לבד">📋 מילוי מהשלהבוט</button>
-      <button class="tb edit-only" id="rotBtn" title="תחנות 2 ואילך מתמלאות לבד: כל קבוצה עוברת לפעילות של הקבוצה שלידה">🔄 השלמת הסבב מתחנה 1</button>
+      <button class="tb main edit-only" id="botBtn" title="מדביקים את סיכום המערך מהשלהבוט – והטבלה מתמלאת לבד">מילוי מהשלהבוט</button>
+      <button class="tb edit-only" id="rotBtn" title="תחנות 2 ואילך מתמלאות לבד: כל קבוצה עוברת לפעילות של הקבוצה שלידה">השלמת הסבב מתחנה 1</button>
       <button class="tb edit-only nk-on" id="nikBtn">ניקוד: פועל</button>
       <button class="tb edit-only" id="shareBtn">העתקת קישור לשיעור</button>
       <button class="tb edit-only" id="clearBtn">ניקוי הטבלה</button>
@@ -323,7 +328,7 @@ body.present .foot-note{display:none}
 <script src="../shalhebot.js"></script>
 <script>
 // ---------- data ----------
-// activity pictures – the same bank as lesson-map-a (../lesson-map-a/img/web2/<key>.webp)
+// activity pictures – the same bank as lesson-map-a (../lesson-map-a/img/atz/<key>.webp)
 const EMOJI = [
   ['board', 'לוח מחיק'], ['lgames', 'משחקי למידה'], ['games', 'משחק'], ['pc', 'מחשבים'], ['teacher', 'מורה'],
   ['notebook', 'מחברת'], ['heb', 'ספר עברית אותיות'], ['math', 'ספר חשבון שבילים'], ['craft', 'תוצר יצירה- טושים ודפים'],
@@ -331,13 +336,19 @@ const EMOJI = [
   ['marker', 'מרקר+ דף'], ['cards', 'קלפים'], ['worksheets', 'דפי עבודה'],
 ];
 const picHTML = (k, img, cls) => k === 'custom' && img ? `<img ${cls ? `class="${cls}"` : ''} src="${img}" alt="">`
-  : EMOJI.some(x => x[0] === k) ? `<img ${cls ? `class="${cls}"` : ''} src="../lesson-map-a/img/web2/${k}.webp" alt="">` : '';
+  : EMOJI.some(x => x[0] === k) ? `<img ${cls ? `class="${cls}"` : ''} src="../lesson-map-a/img/atz/${k}.webp" alt="">` : '';
 const INTEL = [
   ['linguistic','לשונית'],['logical','לוגית מתמטית'],['spatial','מרחבית'],['bodily','גופנית תנועתית'],
   ['musical','מוזיקלית'],['interpersonal','בין אישית'],['intrapersonal','תוך אישית'],['naturalist','נטורליסטית']
 ];
 const MAX_INTEL = 3;
 const COLORS = ['#F36F29','#FDB916','#EE2F62','#BDCC32','#1EBCD7','#AA479A','#513996','#3DBB4E','#8B5A2B','#9AA0A6'];
+// every group colour is a painted planet, the same ones as in lesson-map-a.
+// the saved colours stay as they were, so links that teachers already saved keep working
+const PLANET = [6,2,0,3,1,4,5,7,8,9], TONE = ['#F3743A','#FFC93C','#EE3F6A','#BDCC32','#3CBEDA','#B548B0','#6A48C0','#3DBB6E','#A0694A','#A4A6C4'];
+const tone = c => TONE[COLORS.indexOf(c)] || c;
+const planet = c => COLORS.includes(c) ? `--pl:url(${new URL(`../lesson-map-a/img/atz/p${PLANET[COLORS.indexOf(c)]}.webp`, document.baseURI).href})` : '';
+const planetCls = c => !COLORS.includes(c) ? '' : [1,7].includes(PLANET[COLORS.indexOf(c)]) ? 'pl ring' : c === '#FDB916' ? 'pl yel' : 'pl';
 const KEY = 'shalhevet-stations-table';
 const MIN_G = 2, MAX_G = 8, MIN_R = 2, MAX_R = 8;
 const newCell = () => ({title:'', emoji:'', intels:[]});
@@ -370,10 +381,10 @@ function render(){
   const at = (row, col) => `style="grid-row:${row};grid-column:${col}`;
   let h = `<div class="corner" ${at(1, 1)}">קבוצה</div>`;
   state.groups.forEach((gr, j) => {
-    h += `<div class="gh" ${at(1, j + 2)};--gc:${gr.color}">
+    h += `<div class="gh" ${at(1, j + 2)};--gc:${tone(gr.color)}">
       <span class="gnum">קבוצה ${j + 1}</span>
       <span class="names" contenteditable="${ed}" data-names="${j}" data-ph="שמות התלמידים"></span>
-      <button class="gcol" data-col="${j}" title="צבע הקבוצה" aria-label="צבע הקבוצה">🎨</button>
+      <button class="gcol ${planetCls(gr.color)}" data-col="${j}" style="${planet(gr.color)}" title="צבע הקבוצה" aria-label="צבע הקבוצה"></button>
       ${g > MIN_G ? `<button class="gdel" data-gdel="${j}" title="מחיקת קבוצה ${j + 1}" aria-label="מחיקת קבוצה">×</button>` : ''}
     </div>`;
   });
@@ -386,7 +397,7 @@ function render(){
       const its = (c.intels || []).map(k => INTEL.find(x => x[0] === k)).filter(Boolean);
       const lbl = (EMOJI.find(x => x[0] === c.emoji) || [])[1] || '';
       const pic = picHTML(c.emoji, c.img);
-      h += `<div class="cell ${st}" data-r="${i}" data-g="${j}" ${at(i + 2, j + 2)};--gc:${state.groups[j].color}">
+      h += `<div class="cell ${st}" data-r="${i}" data-g="${j}" ${at(i + 2, j + 2)};--gc:${tone(state.groups[j].color)}">
         <div class="mid2">
           <button class="act ${pic ? '' : 'none'}" data-emo title="${lbl || 'בחירת תמונה'}">${pic || '<span class="plus">+</span>תמונה'}</button>
           <button class="intel ${its.length ? '' : 'none'}" data-int data-n="${its.length}" title="${its.length ? its.map(x => x[1]).join(' · ') : 'בחירת אינטליגנציה'}">
@@ -492,7 +503,7 @@ let pickAt = null;
 const emojiGrid = document.getElementById('emojiGrid'), intelGrid = document.getElementById('intelGrid'), colorGrid = document.getElementById('colorGrid');
 emojiGrid.innerHTML = EMOJI.map(([k, n]) => `<button data-v="${k}" title="${n}">${picHTML(k, null, 'big')}<span>${n}</span></button>`).join('');
 intelGrid.innerHTML = INTEL.map(([k, n]) => `<button data-v="${k}" title="${n}"><img src="../entry-card/img/${k}.png" alt="${n}"></button>`).join('');
-colorGrid.innerHTML = COLORS.map(c => `<button data-v="${c}" style="--gc:${c}" aria-label="צבע"></button>`).join('');
+colorGrid.innerHTML = COLORS.map(c => `<button class="${planetCls(c)}" data-v="${c}" style="--gc:${tone(c)};${planet(c)}" aria-label="צבע"></button>`).join('');
 const atCell = () => pickAt && pickAt.r != null ? state.rows[pickAt.r][pickAt.g] : null;
 function mark(){
   const c = atCell(); if (!c) return;
