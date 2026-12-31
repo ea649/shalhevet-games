@@ -391,6 +391,28 @@ ul{list-style:none}
 /* תחנה עם גרסאות לבנים ולבנות: יותר עזרים בשורה */
 @media (min-width:861px){.space .sheets.many{--h:clamp(88px,calc((100svh - 500px)/2),210px)}.space .sheets.many,.space .sheets.sheets.tall.four{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:22px}.space .sheets.sheets.tall.four{--h:clamp(150px,calc(100svh - 470px),300px)}}
 @media (max-width:860px){.space .sheets.sheets.tall.four{grid-template-columns:repeat(2,minmax(0,1fr));--h:clamp(100px,19svh,190px)}}
+/* ---------- עיגול "i" וחלונית הסבר ---------- */
+.sheets li{position:relative}
+.i{position:relative;display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:50%;background:var(--hot);color:#fff;box-shadow:0 0 0 3px #fff,0 8px 16px -5px #1b0f5e;transition:transform .25s var(--spring)}
+.i::before{content:"";position:absolute;inset:-6px;border-radius:50%}
+.i svg{width:20px;height:20px}
+.i:hover{transform:scale(1.18)}
+.i:focus-visible{outline:3px solid var(--navy);outline-offset:4px}
+.sheets .i{position:absolute;z-index:3;top:calc(var(--h,250px) - 38px);left:calc(50% - 17px)}
+.acts{display:flex;align-items:center;gap:18px}
+.info{position:fixed;inset:0;margin:auto;width:min(92vw,560px);height:fit-content;max-height:92svh;overflow-y:auto;border:0;border-radius:30px;padding:26px 28px 30px;background:#fff;color:var(--navy);text-align:center;box-shadow:0 40px 90px -20px #0b0535}
+.info::backdrop{background:#160a4ab8}
+.info[open]{animation:info .35s var(--out)}
+@keyframes info{from{opacity:0;transform:translateY(30px) scale(.94)}}
+.info .shut{position:absolute;top:14px;left:14px;z-index:1;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;background:#efe6fc;color:var(--navy)}
+.info .shut:hover{background:#dccbf7}
+.info .shut svg{width:20px;height:20px}
+.info img{display:block;margin:6px auto 20px;max-width:calc(100% - 90px);max-height:38svh;border-radius:8px;box-shadow:-5px 7px 0 var(--navy),0 24px 34px -16px #1b0f5e99}
+.info h3{font-size:clamp(28px,5vw,36px);line-height:1.1;text-wrap:balance}
+.info p{margin-top:12px;font-size:21px;line-height:1.4;text-wrap:pretty}
+.info .go2{display:inline-block;margin-top:20px;padding:10px 28px 14px;border-radius:30px;background:var(--navy);color:#fff;font-weight:700;font-size:21px;line-height:1.2;text-decoration:none}
+.info .go2:hover{background:#6d35e6}
+.info .go2[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -407,6 +429,11 @@ ul{list-style:none}
   <label class="find"><input id="q" type="search" placeholder="חיפוש חומר לפי שם" aria-label="חיפוש חומר" autocomplete="off"></label>
   <div class="res" id="res" aria-live="polite" hidden></div>
   <div class="cols" id="cols"></div>
+</dialog>
+
+<dialog class="info" id="info" aria-labelledby="info-n">
+  <button type="button" class="shut" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <img id="info-i" alt=""><h3 class="cond" id="info-n"></h3><p id="info-t"></p><a class="go2" id="info-a" target="_blank" rel="noopener">לפתיחת הכלי</a>
 </dialog>
 
 <header class="home" id="home">
@@ -499,9 +526,11 @@ const T = ea => 'https://www.canva.com/brand/brand-templates/' + ea;
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;').replace(/ –/g,'\u00a0–');
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
+const iBtn = (k, name, img) => INFO[k] ? `<button type="button" class="i" data-i="${k}" data-n="${esc(name)}" data-img="${img}" aria-haspopup="dialog" aria-label="הסבר: ${esc(name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M12 11v8M12 5v.01"/></svg></button>` : '';
+
 /* ===== תוכן מתוך data.js. תמונת הדף: img/cards/<מזהה התבנית>.jpg ===== */
 const sheets = (a, look = '') => `<ul class="sheets ${look}">` + a.filter(m => m.ea).map((m, i) =>
-  `<li style="--i:${i}"><a href="${T(m.ea)}" target="_blank" rel="noopener"><span class="pic"><img src="img/cards/${m.ea}.jpg" alt="" loading="lazy"></span><span class="nm"><span>${esc(m.name)}</span>${m.note ? `<em>${esc(m.note)}</em>` : ''}</span></a></li>`).join('') + '</ul>';
+  `<li style="--i:${i}"><a href="${T(m.ea)}" target="_blank" rel="noopener"><span class="pic"><img src="img/cards/${m.ea}.jpg" alt="" loading="lazy"></span><span class="nm"><span>${esc(m.name)}</span>${m.note ? `<em>${esc(m.note)}</em>` : ''}</span></a>${iBtn(m.ea, m.name, `img/cards/${m.ea}.jpg`)}</li>`).join('') + '</ul>';
 const btns = (id, gs, f) => gs.map((g, i) => `<button role="tab" id="t-${id}-${g.key}" aria-controls="p-${id}-${g.key}" data-h="${id}-${g.key}" aria-label="כיתה ${esc(g.tab)}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${f(g)}</button>`).join('');
 const pans = (id, gs, f) => gs.map((g, i) => `<div class="panel" role="tabpanel" id="p-${id}-${g.key}" aria-labelledby="t-${id}-${g.key}" ${i ? 'hidden' : ''}>${f(g)}</div>`).join('');
 const WORLDS = ['turq', 'pink', 'gold', 'lime'];
@@ -509,7 +538,7 @@ const WORLDS = ['turq', 'pink', 'gold', 'lime'];
 $('#stations').innerHTML = DATA.stations.filter(s => s.show).map((s, k) => { const id = 'tahana' + s.n;
   return `<article class="st"><div class="world"><img class="pl" src="img/space/${WORLDS[(s.n - 1) % 4]}.webp" alt=""><h3><small>תחנה ${s.n}</small><span class="x3 light" data-t="${esc(s.name)}" style="font-size:inherit">${esc(s.name)}</span></h3>
   <div class="moons" role="tablist" aria-label="בחירת כיתות">${btns(id, s.folders, f => f.tab)}</div></div><div>${pans(id, s.folders, f => sheets(f.items, f.look))}</div></article>`; }).join('');
-$('#steps').innerHTML = DATA.tools.map((t, i) => `<div class="pick"><button type="button" aria-expanded="${!i}">${esc(t.name)}</button><div class="more"><div><p>${esc(t.text)}</p><a class="open" href="${t.href}" target="_blank" rel="noopener">${esc(t.open)}</a></div></div></div>`).join('');
+$('#steps').innerHTML = DATA.tools.map((t, i) => `<div class="pick"><button type="button" aria-expanded="${!i}">${esc(t.name)}</button><div class="more"><div><p>${esc(t.text)}</p><div class="acts"><a class="open" href="${t.href}" target="_blank" rel="noopener">${esc(t.open)}</a>${iBtn(t.href, t.name, t.img)}</div></div></div></div>`).join('');
 $('#dev').innerHTML = DATA.tools.map((t, i) => `<img src="${t.img}" alt="" class="${i ? '' : 'on'}">`).join('');
 $('#heb').innerHTML = `<div class="abc" role="tablist" aria-label="בחירת כיתה">${btns('ivrit', DATA.hebrew, g => { const l = g.tab.replace("'", ''); return `<span class="x3" data-t="${l}">${l}</span>`; })}</div>` +
   pans('ivrit', DATA.hebrew, g => { const ps = g.parts.filter(p => p.items.some(m => m.ea)), id = 'sug-' + g.key;
@@ -572,6 +601,14 @@ document.addEventListener('click', e => {
 const where = () => { dock.classList.toggle('on', scrollY > innerHeight * .45); const l = [...dock.querySelectorAll('.sec')]; let on = null; l.forEach(a => { if ($(a.getAttribute('href')).getBoundingClientRect().top < innerHeight * .5) on = a; }); l.forEach(a => a.classList.toggle('here', a === on)); };
 addEventListener('scroll', where, {passive:true}); where();
 
+/* ===== חלונית הסבר ===== */
+const info = $('#info');
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-i]');
+  if (b) { const k = b.dataset.i, tool = k.startsWith('../'), a = $('#info-a'); $('#info-i').src = b.dataset.img; $('#info-n').textContent = b.dataset.n; $('#info-t').textContent = INFO[k]; a.hidden = !tool; if (tool) a.href = k; else a.removeAttribute('href'); info.showModal(); info.scrollTop = 0; return; }
+  if (e.target === info || e.target.closest('#info .shut')) info.close();
+});
+
 /* ===== הכלים: בוחרים כלי והמסך מתחלף ===== */
 const steps = $$('.pick'), shots = [...$('#dev').children]; let cur = -1;
 function tool(i){ if (i === cur) return; cur = i; steps.forEach((s, k) => { s.classList.toggle('on', k === i); s.firstElementChild.setAttribute('aria-expanded', k === i); }); shots.forEach((s, k) => { s.classList.toggle('was', k < i); s.classList.toggle('on', k === i); }); }
@@ -581,7 +618,7 @@ if (h) addEventListener('load', () => goTo(h, false));
 let auto = !calm; const kit = $('#kit'), show = $('.show');
 steps.forEach((s, i) => s.firstElementChild.addEventListener('click', () => { auto = false; tool(i); }));
 let hold = false; show.addEventListener('pointerenter', () => { hold = true; }); show.addEventListener('pointerleave', () => { hold = false; }); show.addEventListener('focusin', () => { auto = false; });
-setInterval(() => { const q = kit.getBoundingClientRect(); if (auto && !hold && !menu.open && Math.abs(q.top) < innerHeight * .4) tool((cur + 1) % steps.length); }, 4500);
+setInterval(() => { const q = kit.getBoundingClientRect(); if (auto && !hold && !menu.open && !info.open && Math.abs(q.top) < innerHeight * .4) tool((cur + 1) % steps.length); }, 4500);
 
 const crew = $('#crew'); if (!crew.hidden) { const k = crew.querySelector('.kids'); k.src = k.dataset.src; }
 
